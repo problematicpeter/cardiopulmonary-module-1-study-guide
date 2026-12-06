@@ -35,7 +35,13 @@
   .tab.on{border-color:var(--accent);color:var(--accent)}
   .objfull{color:var(--muted);font-size:14px;margin:2px 0 0}
   .goal{background:#1d2a27;border:1px solid #2f5b52;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+  .lesson{font-size:15.5px}
   .lesson ul{margin:8px 0 14px;padding-left:20px}
+  .lesson h3{font-size:17px;font-weight:600;color:var(--accent);margin:26px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+  .lesson p{margin:8px 0 12px}
+  .keybox{background:#1d2a27;border:1px solid #2f5b52;border-radius:10px;padding:10px 16px;margin:22px 0 8px}
+  .keybox .lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  .keybox ul{margin:4px 0 2px}
   .lesson li{margin:6px 0}
   .lesson b{color:#fff}
   table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 16px}
@@ -788,317 +794,709 @@ const OBJ = [
 ];
 const TITLES = ["Upper airway structures","Breathing vs. respiration","Filter, warm, humidify","Upper airway histology","Upper airway conditions","The larynx","Bronchoscopy","Artificial airways","Lower airway structures","Lower airway histology","Cartilaginous vs. noncartilaginous","Why intubate","ETT markings","Nose-to-alveoli order","Lower airway conditions","Cranial nerves for breathing"];
 
-// lesson blocks: ["ul", [..]] | ["t", {h:[..], r:[[..]]}] | ["pic", key] | ["watch", [..]]
+// lesson blocks: ["p",html] | ["h",title] | ["ul",[..]] | ["t",{h:[..],r:[[..]]}] | ["pic",key] | ["watch",[..]] | ["key",[..]]
 const LESSONS = [
-{g:"Know every structure from the nostrils down to the larynx, and the job of each.", b:[
- ["ul",[
-  "<b>Upper airway</b> = nose, nasal cavity, oral cavity, and pharynx (everything above the larynx). The <b>larynx</b> is the dividing line.",
-  "<b>Nose:</b> air enters the <b>nares</b> (nostrils), then the <b>nasal vestibule</b>, then the nasal cavity. The <b>septum</b> (bone + cartilage) splits it left and right. <b>Conchae</b> (= turbinates) are curled shelves on the side wall: inferior (largest), middle, superior.",
-  "<b>Paranasal sinuses</b> (FSEM): frontal, sphenoid, ethmoid, maxillary. They lighten the skull, add resonance to the voice, and make mucus.",
-  "<b>Oral cavity:</b> lips, teeth (20 baby, 32 adult), tongue (largest organ in the mouth), hard and soft palate, uvula, palatine tonsils. <b>Waldeyer's ring</b> = adenoids + tubal, palatine, and lingual tonsils (lymph tissue guarding the throat).",
-  "<b>Pharynx</b> (throat) runs from the base of the skull to the <b>cricoid cartilage</b>. Three parts, top to bottom (N-O-L):"]],
- ["t",{h:["Part","Where it is","Remember"],r:[["Nasopharynx","Behind the nose","Adenoids; Eustachian tube openings"],["Oropharynx","Soft palate to top of epiglottis","The part you can see; vallecula (tube-placement landmark)"],["Laryngopharynx","Top of epiglottis to bottom of cricoid, then esophagus","Protects against aspiration"]]}],
- ["ul",["<b>Swallowing</b> has 3 phases: oral, pharyngeal, esophageal. Breathing pauses briefly (<b>deglutition apnea</b>). The <b>gag reflex</b> squeezes the throat when something touches the back of the mouth."]],
+// ======================= 1. UPPER AIRWAY STRUCTURES =======================
+{g:"Know every structure from the nostrils down to the larynx: where it is, what it looks like, and what it does.", b:[
+ ["p","The <b>upper airway</b> is the first place outside air touches the inside of your body. It includes the <b>nose</b>, <b>nasal cavity</b>, <b>oral cavity</b> (mouth), and <b>pharynx</b> (throat). The <b>larynx</b> (voice box) is the dividing line: everything above it is upper airway, and everything below it is lower airway."],
+ ["p","This one small space does many jobs at once. It carries air, cleans and conditions air, and handles smell, taste, chewing, swallowing, and speech. That's why so many structures are packed in here, and why air and food share part of the same path."],
  ["pic","headsag"],
- ["watch",["Vibrissae (nose hairs) are NOT the same as cilia.","Conchae and turbinates are the same thing."]]
-]},
-{g:"Three words that sound alike but mean different things.", b:[
- ["t",{h:["Word","Meaning","Where"],r:[["Breathing","Air moving in and out of the body","Airways and lungs"],["Ventilation","Mechanical movement of air in and out (a ventilator)","Tube + machine"],["Respiration","Gas exchange at the cell level: O2 delivered, CO2 removed","Every cell"]]}],
- ["pic","bvr"],["pic","torso"],
- ["ul",["In this course they are <b>not interchangeable</b>.","<b>Inhalation</b> (inspiration) = air in. <b>Exhalation</b> (expiration) = air out.","The <b>diaphragm</b> is the main breathing muscle. The <b>phrenic nerve</b> (C3, C4, C5) tells it to contract.","Memory trick: breathing and ventilation both move air. Respiration is the cell part."]]
-]},
-{g:"The nose conditions the air before it reaches the lungs.", b:[
+ ["h","The nose and nasal cavity"],
  ["ul",[
-  "<b>3 jobs:</b> filter, warm, humidify (plus smell and speech).",
-  "<b>Filtering:</b> vibrissae trap big particles. Mucus (the sticky gel layer) traps smaller ones. Cilia (beating in the watery sol layer) sweep it toward the throat. That's the <b>mucociliary escalator</b>.",
-  "<b>Warming and humidifying:</b> the conchae add surface area, so air spends more time touching a warm, moist lining.",
-  "<b>Isothermic saturation boundary:</b> 2-3 generations below the carina, air is at body temperature (37 C) and fully saturated with water. Mouth breathing or cold air pushes it lower.",
-  "Mouth breathing skips the nose's filtering and conditioning.",
-  "Second line of defense: adenoids and tonsils (lymph tissue)."]],
- ["pic","mucociliary"],["pic","headsag"],
- ["watch",["Cilia sit in the sol layer. The gel layer rides on top."]]
-]},
-{g:"Know which lining goes where, and why.", b:[
- ["t",{h:["Where","Lining"],r:[["First third of the nose","Stratified squamous (tough)"],["Rest of nose + nasopharynx","Pseudostratified ciliated columnar + goblet cells"],["Laryngopharynx","Nonciliated stratified squamous"]]}],
+  "<b>Nares</b> = the two openings on the outside of the nose (nostrils). They lead into the <b>nasal vestibules</b>, the small entry chambers just inside. The slides use 'nostrils' and 'nasal vestibules' for the opening air enters through.",
+  "<b>Nasal septum</b> = the wall down the middle that splits the nose into left and right sides. It's made of <b>bone and cartilage</b>.",
+  "<b>Nasal cavity</b> = the hollow space behind the nose. It runs from the nostrils back to where it opens into the throat above the mouth.",
+  "<b>External nose framework:</b> the nasal bones, the frontal processes of the maxillae (upper jaw bones), and 5 cartilages (2 lateral nasal, greater alar, lesser alar, septal).",
+  "<b>Bones that build the cavity:</b> the <b>cribriform plate</b> of the ethmoid bone forms the roof (smell nerve fibers pass through its tiny holes). The palatine bone and the palatine process of the maxilla form the floor, which is the <b>hard palate</b>, the same bone that is the roof of your mouth. The <b>vomer</b> forms the back of the septum."]],
+ ["p","<b>Nasal conchae</b> are thin, curled bones that stick out from the side walls into the nasal cavity. Their other name is <b>nasal turbinates</b>. They work like radiator fins: they add surface area, so incoming air touches more warm, wet lining."],
+ ["t",{h:["Concha","Size","Main job"],r:[["Inferior","Largest; runs along the lower side wall","Directs airflow; the main filtering and humidifying surface"],["Middle","Smaller","Protects the sinus openings"],["Superior","Smallest; sits above the middle","Protects the smell (olfactory) nerve tissue"]]}],
+ ["ul",["<b>Smell:</b> smell receptor nerve cells sit in the <b>olfactory epithelium</b> on the roof of the nasal cavity, about 7 cm in. Humans have about 6 million smell receptors (a dog has about 300 million) and can tell apart at least 1 trillion odors."]],
+ ["h","The paranasal sinuses"],
+ ["p","A <b>sinus</b> is any hollow cavity inside a bone. The <b>paranasal sinuses</b> ('para' = beside, so 'beside the nose') are air-filled spaces on each side of the face and skull. They <b>drain into the nasal cavity</b> through a passage called the <b>ostiomeatal complex</b>. Each one is named after the bone it sits in."],
+ ["t",{h:["Sinus","Where"],r:[["Frontal","Forehead, above the eyes"],["Maxillary","Cheeks (the largest sinuses)"],["Ethmoid","Between the eyes"],["Sphenoid","Deep, behind the nasal cavity"]]}],
+ ["ul",["<b>3 jobs:</b> make the head lighter, act as a <b>resonance</b> (echo) chamber for the voice, and <b>produce mucus</b> to keep the nose moist.","Lined with pseudostratified ciliated columnar epithelium (the cleaning lining, covered in Lesson 4)."]],
+ ["h","The oral cavity (mouth)"],
+ ["p","The oral cavity includes the <b>vestibule, teeth, tongue, hard palate, soft palate, palatoglossal arch, palatine tonsils, palatopharyngeal arch, and uvula</b>."],
  ["ul",[
-  "<b>Epithelium</b> = the cell layer covering a surface.",
-  "<b>Squamous</b> = flat. <b>Cuboidal</b> = cube. <b>Columnar</b> = tall. <b>Simple</b> = 1 layer. <b>Stratified</b> = many layers.",
-  "<b>Pseudostratified</b> = one layer that LOOKS layered (nuclei at different heights).",
-  "<b>Keratinized</b> = dry, tough surface. <b>Nonkeratinized</b> = wet lining.",
-  "<b>Goblet cells</b> make mucus. <b>Cilia</b> move it.",
-  "Rule of thumb: tough layered lining where there's wear; cilia + mucus where air needs cleaning."]],
- ["pic","epithelium"]
-]},
-{g:"Recognize the conditions of the nose, sinuses, mouth, and throat.", b:[
- ["t",{h:["Condition","What it is","Key point"],r:[
-  ["Rhinitis","Inflamed nasal lining","Allergic, nonallergic, or infectious"],
-  ["Sinusitis","Inflamed sinuses","Bacterial, fungal, or viral"],
-  ["Epistaxis","Nosebleed","Anterior = septum, common: sit up, lean forward, pinch 5-10 min. Posterior = back of nose, older adults: do NOT pinch"],
-  ["Nasal polyps","Noncancerous bead-like growths","Chronic inflammation, allergies, asthma"],
-  ["Alar collapse","Nostrils visibly close on inhale","Different from nasal valve collapse (narrowest part of nasal airway; snoring, sleep apnea)"],
-  ["Nasal flaring","Nostrils widen when breathing","Sign of respiratory distress, especially newborns"],
-  ["Anosmia / hypo- / hyperosmia","No / less / more sense of smell",""],
-  ["Ankyloglossia","Tongue-tie","Short or thick frenulum"],
-  ["Oral candidiasis","Thrush","Candida albicans (yeast)"],
-  ["Dysphagia","Trouble swallowing","Obstruction, muscle disease, stroke"],
-  ["Tonsillitis","Infected palatine tonsils","Antibiotics or tonsillectomy"],
-  ["Peritonsillar abscess","Pus pocket beside a tonsil","Quinsy = the same infection pushing the uvula sideways. Emergency"],
-  ["Otitis media","Middle ear infection",""],
-  ["Valsalva maneuver","Forced exhale against a closed airway to pop the ears","Can change heart rate and blood pressure"]]}]
-]},
-{g:"The voice box: it protects the airway, keeps it open, and makes your voice.", b:[
+  "<b>Vestibule</b> = the space between your lips and cheeks on the outside and your gums and teeth on the inside. The teeth are the border between the vestibule and the main mouth.",
+  "<b>Teeth:</b> children have <b>20 deciduous</b> (baby) teeth. Adults have <b>32 permanent</b> teeth: in EACH jaw, 4 incisors, 2 canines, 4 premolars, and 6 molars.",
+  "<b>Alveolar ridges</b> = the bony parts of the jaw behind the teeth that hold the tooth sockets. 'Alveolus' means small cavity, the same word used later for the lungs' air sacs.",
+  "<b>Hard palate</b> = the bony front part of the roof of the mouth. <b>Soft palate</b> = the muscular back part. The <b>uvula</b> is the fleshy, cone-shaped piece hanging from the middle of the soft palate.",
+  "<b>Palatine arches</b> = two folds of soft tissue on each side of the back of the mouth, running from the soft palate down the sides. The <b>palatoglossal arch</b> is the OUTER (front) one and goes to the tongue (glossa = tongue). The <b>palatopharyngeal arch</b> is the INNER (back) one and goes to the pharynx. The <b>palatine tonsils</b> sit between the two arches."]],
+ ["p","The <b>tongue</b> is the <b>largest organ in the mouth</b>. It handles taste, speech, moving food around, and mixing in saliva while you chew. The <b>lingual frenulum</b> is the strip of tissue tying the underside of the tongue to the floor of the mouth. Taste comes mostly from <b>taste buds</b> in the <b>papillae</b> (the bumps on the tongue). Adults have about 2,000-4,000 taste buds. There are five tastes: sweet, sour, salty, bitter, and umami. 'Spicy' isn't a taste; capsaicin sets off pain receptors."],
+ ["t",{h:["Tongue muscles","Where","What they do","Names"],r:[["Extrinsic","Start OUTSIDE the tongue (on bone) and attach to it","Move the tongue in and out, side to side","Genioglossus, hyoglossus, styloglossus, palatoglossus"],["Intrinsic (4 paired)","Entirely INSIDE the tongue","Change the tongue's SHAPE (speech, chewing, swallowing)","Superior longitudinal, inferior longitudinal, transverse, vertical"]]}],
+ ["p","Name trick: extrinsic tongue muscles all end in <b>-glossus</b>, and the first part says what bone they attach to (genio = chin, hyo = hyoid bone, stylo = styloid process of the skull, palato = palate). Intrinsic muscle names just describe which way the fibers run (longitudinal, transverse, vertical)."],
+ ["p","<b>Waldeyer's ring</b> is a ring of <b>lymphoid tissue</b> (immune tissue) around the entrance to the throat. It's the second line of defense: it catches germs that get past the nose."],
+ ["t",{h:["Part of Waldeyer's ring","Where"],r:[["Pharyngeal tonsils (adenoids)","Center rear of the nasopharynx"],["2 tubal tonsils","Next to the Eustachian tube openings"],["2 palatine tonsils","Each side of the oropharynx, between the arches"],["Lingual tonsils","Back third of the tongue"]]}],
+ ["h","Clinical focus: types of muscle"],
+ ["t",{h:["Type","Striated?","Control","Where"],r:[["Skeletal","Yes (striped)","Voluntary","Attached to bones, eyes"],["Cardiac","Yes","Involuntary; autorhythmicity (sets its own beat)","Heart"],["Smooth","No","Involuntary","Walls of blood vessels and organs (stomach, bladder, airways)"]]}],
+ ["ul",["<b>Extrinsic</b> muscles sit on the OUTSIDE (superficial). <b>Intrinsic</b> muscles sit DEEP inside a structure. This applies to the tongue and the larynx."]],
+ ["h","The pharynx (throat)"],
+ ["p","The pharynx runs from the <b>base of the skull</b> down to the <b>cricoid cartilage</b>. It's the shared hallway for air and food. It has three parts, top to bottom: <b>N-O-L</b>."],
+ ["t",{h:["Part","Runs from / to","Key contents","Lining"],r:[["Nasopharynx","Back of the nasal cavity to the soft palate","Adenoids (upper rear); Eustachian tube openings","Pseudostratified ciliated columnar"],["Oropharynx","Soft palate to the top of the epiglottis","The part you see when you say 'ahh'; palatine tonsils; vallecula","Stratified squamous"],["Laryngopharynx","Top of the epiglottis to the bottom of the cricoid, then becomes the esophagus","Piriform recesses; prevents aspiration","Nonciliated stratified squamous"]]}],
  ["ul",[
-  "Sits below the hyoid bone at about C3-C6. It is the transition between upper and lower airway.",
-  "<b>3 single cartilages:</b> thyroid (largest), cricoid (the ONLY full ring), epiglottis. <b>3 paired:</b> arytenoid, corniculate, cuneiform."]],
- ["pic","headsag"],["pic","larynx"],
- ["t",{h:["Muscle","What it does"],r:[["Posterior cricoarytenoid","OPENS the glottis (the only opener)"],["Lateral cricoarytenoid","Closes the glottis"],["Transverse arytenoid","Pulls the folds together, closes"],["Cricothyroid","Tightens the folds, raises pitch"],["Thyroarytenoid","Relaxes the vocal ligaments"]]}],
+  "<b>Adenoids</b> (pharyngeal tonsils): if enlarged, they can block the nasal airway.",
+  "<b>Eustachian tubes</b> (also called <b>pharyngotympanic tubes</b>) connect the nasopharynx to the <b>middle ear</b>, so ear pressure can match the outside air. Near the throat end they're lined with pseudostratified columnar epithelium with goblet cells, which changes to middle ear mucosa closer to the ear.",
+  "<b>Vallecula epiglottica</b> = a small groove behind the root of the tongue and in front of the epiglottis. It's a key <b>landmark when placing a breathing tube</b>: the tip of a curved laryngoscope blade sits here.",
+  "<b>Piriform recess</b> = a pocket on each side of the opening of the larynx, in the lower laryngopharynx. Its borders are the aryepiglottic fold on the inside and the thyroid cartilage and thyrohyoid membrane on the outside. It's an important marker for <b>cancer staging</b>."]],
+ ["t",{h:["Pharynx muscles","Names","Job","Nerve"],r:[["Circular (constrictors)","Superior (oropharynx), middle and inferior (laryngopharynx) pharyngeal constrictors","Squeeze in rings to push food into the esophagus","Vagus (CN X)"],["Longitudinal","Stylopharyngeus","Lift the larynx and widen the pharynx during swallowing","Glossopharyngeal (CN IX)"],["Longitudinal","Palatopharyngeus, salpingopharyngeus","Same; salpingopharyngeus also opens and closes the Eustachian tubes","Vagus (CN X)"]]}],
+ ["h","Swallowing"],
+ ["t",{h:["Phase","What happens"],r:[["Oral preparatory + oral transit","You chew food into a ball (bolus), then the tongue pushes it to the back of the mouth"],["Pharyngeal","The soft palate is TENSED (tensor palatini) and LIFTED (levator palatini) to seal off the nasopharynx so food can't go up the nose. The larynx rises, the epiglottis folds down over it, the vocal cords close, and breathing stops briefly: deglutition apnea"],["Esophageal","Muscle waves carry the food down the esophagus to the stomach"]]}],
+ ["ul",["<b>Deglutition apnea</b> = the short pause in breathing during a swallow (deglutition = swallowing, apnea = no breathing). It keeps food out of the airway.","<b>Gag (pharyngeal) reflex</b> = the back of the throat contracts when something touches the back of the hard or soft palate or the oropharynx. It protects against choking and aspiration."]],
+ ["watch",["Vibrissae (nose hairs) are NOT cilia.","Conchae = turbinates (same thing).","Palatoglossal = OUTER arch (to the tongue). Palatopharyngeal = INNER arch (to the pharynx).","Extrinsic tongue muscles end in -glossus. Intrinsic ones are longitudinal, transverse, vertical."]],
+ ["key",["Upper airway = nose, nasal cavity, oral cavity, pharynx. Larynx = dividing line.","Conchae (turbinates): inferior = largest.","Sinuses: frontal, maxillary, ethmoid, sphenoid; lighten head, voice resonance, mucus.","Adult teeth: 32. Alveolar ridges hold tooth sockets.","Waldeyer's ring: adenoids, tubal, palatine, lingual tonsils.","Pharynx: base of skull to cricoid; naso (adenoids, Eustachian), oro (vallecula), laryngo (piriform recess).","Soft palate closes the nasopharynx during swallowing (tensor + levator palatini)."]]
+]},
+
+// ======================= 2. BREATHING VS RESPIRATION =======================
+{g:"Three words that sound alike but mean different things. Know which is which.", b:[
+ ["p","In everyday speech people use 'breathing,' 'respiration,' and 'ventilation' as if they mean the same thing. In respiratory care they <b>are not interchangeable</b>, and exam questions test exactly this."],
+ ["t",{h:["Term","Definition","Think of it as"],r:[["Breathing","The process of moving air INTO (inhaling) and OUT OF (exhaling) the body","Air in, air out"],["Ventilation","The MECHANICAL movement of air into and out of the body","The physical act of moving air, like a ventilator does"],["Respiration","Gas exchange at the CELLULAR level: oxygen is made available to the body's cells, and carbon dioxide and other by-products are removed","What the cells do with the gases"]]}],
+ ["pic","bvr"],
+ ["p","<b>Example:</b> a patient on a ventilator isn't breathing on their own, but they are being <b>ventilated</b>. Their cells are still doing <b>respiration</b>, taking in O2 and getting rid of CO2. Breathing and ventilation are about moving air. Respiration is about the gases being used and swapped."],
+ ["h","Where air goes"],
+ ["ul",[
+  "Air moves in and out through the <b>conducting airways</b>, which include the upper AND lower airway down to the terminal bronchioles. They carry air but don't exchange gas.",
+  "Gas exchange happens in the <b>respiratory zone</b>: respiratory bronchioles, alveolar ducts, and alveoli. Respiration happens mainly in the grape-like clusters at the end, the <b>alveoli</b>.",
+  "Along the way, air is warmed, filtered, and humidified. Oxygen is pulled out, and carbon dioxide is removed."]],
+ ["pic","torso"],
+ ["h","The muscle and nerve that drive breathing"],
+ ["ul",[
+  "<b>Inhalation</b> (inspiration) = air in. <b>Exhalation</b> (expiration) = air out.",
+  "The <b>diaphragm</b> is the main breathing muscle. It's a dome under the lungs. When it contracts, it flattens and pulls down, the chest space gets bigger, and air flows in. When it relaxes, it domes back up and air flows out.",
+  "The <b>phrenic nerve</b> tells the diaphragm to contract. It comes from nerve roots <b>C3, C4, C5</b> ('C3, 4, 5 keeps the diaphragm alive')."]],
+ ["pic","diaphragm"],
+ ["h","Clinical focus: sign vs. symptom"],
+ ["t",{h:["","Definition","Examples"],r:[["Sign","OBJECTIVE: can be seen and measured","Heart rate, blood pressure, nasal flaring"],["Symptom","SUBJECTIVE: reported by the patient","Feeling hot, faint, short of breath"]]}],
+ ["watch",["Breathing and ventilation both move air. Respiration = the cell-level gas swap.","Conducting zone carries air only; the respiratory zone exchanges gas."]],
+ ["key",["Breathing = moving air in and out.","Ventilation = mechanical movement of air in and out.","Respiration = gas exchange at the cellular level.","Diaphragm = main muscle; phrenic nerve C3-C5.","Sign = objective; symptom = subjective."]]
+]},
+
+// ======================= 3. FILTER, WARM, HUMIDIFY =======================
+{g:"Understand how the nose cleans, warms, and moistens air before it reaches the lungs, and what happens when the nose is bypassed.", b:[
+ ["p","Outside air is often cold, dry, and dirty. The lungs need air that's at <b>body temperature (37 C)</b>, <b>fully saturated with water vapor</b>, and <b>clean</b>. Dry or cold air irritates the airway lining and slows the cilia. The nose and nasal cavity do this conditioning: they <b>warm, humidify, and filter</b> incoming air. (The nose also handles smell and helps with speech.)"],
+ ["h","Step 1: Filtering"],
+ ["t",{h:["Defense","Where","What it catches"],r:[["Vibrissae","Hairs inside the nostrils; visible to the naked eye","LARGE particles, stopped right at the entrance"],["Turbulence from the conchae","Nasal cavity","The curled conchae make air swirl, so particles hit the sticky mucus and get stuck"],["Mucus blanket","Lining of the nose and airways","Smaller particles, germs, toxins"],["Cilia","Tiny hairs on the lining cells, beating in the sol layer","Sweep the dirty mucus toward the throat to be swallowed or coughed out"],["Lymphoid tissue (Waldeyer's ring)","Tonsils and adenoids","Germs that get past the nose"]]}],
+ ["h","The mucus layer and the mucociliary escalator"],
+ ["p","The airways are coated with mucus, which is mostly <b>water plus mucins</b> (sticky, sugar-coated proteins). Mucins are made by <b>goblet cells</b> and <b>submucosal glands</b>. The mucus has <b>two layers</b>:"],
+ ["t",{h:["Layer","Position","Texture","Job"],r:[["Gel layer","TOP (upper)","Thick and sticky","Traps dust, germs, toxins"],["Sol layer","BOTTOM (lower), against the cells","Thin and watery","The cilia sit and beat here; the watery layer lets them move freely"]]}],
+ ["p","The cilia beat in a coordinated wave, like a crowd doing 'the wave.' Each stroke pushes the gel layer, and everything stuck in it, up and out of the lungs toward the throat. This conveyor belt is called the <b>mucociliary escalator</b> (or <b>mucociliary clearance</b>). Coughing helps it along."],
+ ["pic","mucociliary"],
+ ["h","Step 2 and 3: Warming and humidifying"],
+ ["ul",[
+  "The nasal lining sits on the <b>nasal submucosa</b>, a layer full of nerves, <b>capillaries</b>, and mucus glands. Warm blood flowing close to the surface heats the air.",
+  "The wet mucus surface adds water vapor to the air (humidifies it).",
+  "The <b>conchae</b> add surface area and slow the air down, so it touches more warm, wet lining for longer."]],
+ ["pic","headsag"],
+ ["h","The isothermic saturation boundary (ISB)"],
+ ["p","By about <b>2-3 generations below the carina</b>, inhaled air has reached <b>body temperature (37 C)</b> and is <b>fully saturated</b> with water vapor. This point is the <b>isothermic saturation boundary</b>. Below it, temperature and humidity stay <b>constant</b>. 'Iso' = equal, 'thermic' = heat, 'saturation' = holding all the water it can."],
+ ["ul",[
+  "<b>Mouth breathing</b> or breathing <b>cold, dry air</b> pushes the ISB LOWER (deeper) into the lungs, because the nose isn't doing its share of the work.",
+  "A breathing tube (ETT or tracheostomy) bypasses the nose and mouth completely. This is why patients on ventilators need the air warmed and humidified for them.",
+  "Dry nose can come from hot or cold dry air, Sjogren syndrome, or medicines like antihistamines and decongestants."]],
+ ["watch",["Vibrissae = visible nose hairs at the entrance. Cilia = microscopic hairs on cells.","Gel = top. Sol = bottom, where the cilia beat.","The nose does NOT absorb oxygen or remove CO2. That happens in the alveoli."]],
+ ["key",["Nose: warms, humidifies, filters (plus smell and speech).","Vibrissae trap large particles.","Mucus: gel layer on top, sol layer underneath; cilia beat in the sol layer.","Mucociliary escalator moves mucus up and out.","ISB: air reaches 37 C and full saturation; stays constant below it. Mouth breathing or cold air moves it lower."]]
+]},
+
+// ======================= 4. UPPER AIRWAY HISTOLOGY =======================
+{g:"Know the types of lining (epithelium), how they're named, and which one is found where in the upper airway.", b:[
+ ["p","<b>Histology</b> = the study of tissues under a microscope. <b>Epithelium</b> is the layer of cells that lines or covers a surface or cavity. Your airway is lined with different types depending on what each area has to handle: rubbing from food, or cleaning air."],
+ ["h","How epithelium is named"],
+ ["p","The name has two parts: <b>how many layers</b> and <b>what shape</b> the top cells are."],
+ ["t",{h:["Word","Meaning"],r:[["Simple","ONE layer of cells"],["Stratified","MANY layers stacked up"],["Pseudostratified","ONE layer that LOOKS layered, because the nuclei sit at different heights (pseudo = false)"],["Squamous","Flat, plate-like cells (squama = scale)"],["Cuboidal","Cube-shaped cells, as tall as they are wide"],["Columnar","Tall cells, taller than wide, like columns"],["Ciliated","Cells topped with cilia (hairlike projections)"]]}],
+ ["pic","epithelium"],
+ ["t",{h:["Type","Good for","Where (whole airway)"],r:[["Stratified squamous, keratinized","Dead outer layers full of keratin; a DRY covering that resists severe rubbing. Also called cornified","Skin, very front of the nose"],["Stratified squamous, nonkeratinized","A WET lining that resists moderate rubbing","Front third of the nose, oropharynx, laryngopharynx"],["Pseudostratified ciliated columnar + goblet cells","Cleaning: goblet cells make mucus, cilia sweep it","Back two-thirds of the nose, sinuses, nasopharynx, trachea, bronchi"],["Cuboidal","Small airways where cilia and mucus cells fade out","Bronchioles, terminal bronchioles"],["Simple squamous","Very thin, so gas crosses easily","Alveoli"]]}],
+ ["h","Upper airway, region by region"],
+ ["t",{h:["Region","Lining","Why"],r:[["First 1/3 of nasal cavity","Stratified squamous","Takes the most wear at the entrance"],["Back 2/3 of nasal cavity","Pseudostratified ciliated columnar with goblet cells","Cleans and humidifies air"],["Paranasal sinuses","Pseudostratified ciliated columnar","Make mucus and move it out"],["Nasopharynx (and adenoids)","Pseudostratified ciliated columnar","Still air-only"],["Eustachian tube opening","Pseudostratified columnar with goblet cells, changing to middle ear mucosa toward the ear",""],["Laryngopharynx","Nonciliated stratified squamous","Food rubs through here"]]}],
+ ["ul",[
+  "<b>Goblet cells</b> are cup-shaped cells scattered in the lining that make <b>mucus</b>. <b>Cilia</b> move it. They work as a team.",
+  "Under the epithelium is the <b>basement membrane</b> (a thin anchoring sheet), then the <b>nasal submucosa</b> with nerves, capillaries, and mucus glands.",
+  "The <b>olfactory epithelium</b> (smell) sits on the roof of the nasal cavity.",
+  "Rule of thumb: <b>tough layered lining where food or friction hits</b>; <b>cilia + mucus where air needs cleaning</b>; <b>thin flat cells where gas has to cross</b>."]],
+ ["watch",["Pseudostratified is ONE layer, not many.","Keratinized = dry and tough. Nonkeratinized = wet.","The laryngopharynx is NOT ciliated."]],
+ ["key",["Nose: first 1/3 stratified squamous; back 2/3 pseudostratified ciliated columnar + goblet cells.","Nasopharynx: pseudostratified ciliated columnar.","Laryngopharynx: nonciliated stratified squamous.","Goblet cells make mucus; cilia move it."]]
+]},
+
+// ======================= 5. UPPER AIRWAY CONDITIONS =======================
+{g:"Recognize the problems of the nose, sinuses, mouth, and throat: what each is, what causes it, and key facts.", b:[
+ ["h","Conditions of the nose"],
+ ["ul",[
+  "<b>Nasal congestion:</b> the mucus layer in the nose is overabundant. It can dull smell and taste. Congestion is usually a <b>sign of a bigger problem</b> and should be assessed before treating.",
+  "<b>Dry nose:</b> from hot or cold dry air, <b>Sjogren syndrome</b>, or medicines like <b>antihistamines and decongestants</b>.",
+  "<b>Nasal flaring:</b> the nostrils widen while breathing. It can happen at any age but is mostly used as an assessment in <b>newborns and children</b>. It's a <b>sign of respiratory distress</b> (asthma, nasal obstruction, pneumonia).",
+  "<b>Nasal polyps:</b> <b>noncancerous, bead-shaped growths</b> in the nasal cavity or sinuses. Cause unclear; linked to chronic inflammation, asthma, and allergies. Risk factors: <b>cystic fibrosis</b> and <b>Churg-Strauss syndrome</b>. Symptoms: runny nose, congestion, postnasal drip, loss of smell or taste, upper teeth pain, snoring, facial pressure.",
+  "<b>Alar collapse:</b> the nostrils VISIBLY close when breathing in. <b>Nasal valve collapse:</b> happens DEEPER, at the <b>nasal valve, the narrowest part of the nasal airway</b>, from narrowness or weakness. Both are linked to <b>snoring and sleep apnea</b>; treatment is <b>CPAP</b> or surgery. Finding the exact location matters for choosing treatment.",
+  "<b>Rhinitis:</b> inflammation of the nasal mucous membranes ('rhino' = nose). Can be <b>allergic, nonallergic, or infectious</b>. Complications: ear infections, nasal polyps, sinusitis.",
+  "<b>Smell problems:</b> <b>anosmia</b> = no sense of smell (aging, viral infections, sinus disease, head trauma). <b>Hyposmia</b> = reduced smell (allergies, polyps). <b>Hyperosmia</b> = increased smell (pregnancy, migraines)."]],
+ ["h","Epistaxis (nosebleed)"],
+ ["p","The nose has lots of blood vessels, so it bleeds easily. Nosebleeds are most common in <b>children ages 2-10</b> and <b>adults ages 50-80</b>, in the <b>morning</b>, and in <b>winter</b> when the air is dry."],
+ ["t",{h:["","Anterior (front)","Posterior (back)"],r:[["How common","MOST common","Less common"],["Source","A blood vessel on the nasal SEPTUM","LARGER vessels in the back of the nasopharynx"],["Who","Anyone","More likely in the ELDERLY (children possible)"],["Causes","Trauma, nose picking, dry hot air, allergies, infections, hard nose blowing, foreign body, deviated or perforated septum, nasal surgery; blood thinners (warfarin, heparin, LMWH, DOACs like apixaban and rivaroxaban), NSAIDs, aspirin, cocaine","Bleeding disorders, medicines, nasal or sinus surgery"],["First aid","Sit up, LEAN FORWARD, pinch the soft part of the nose 5-10 min, breathe through the mouth","Do NOT pinch (blood runs down the throat); get medical care"]]}],
+ ["ul",["Liver disease, kidney disease, platelet disorders, and inherited clotting disorders can also cause nosebleeds.","<b>Hypertension</b> may AGGRAVATE a nosebleed but is <b>not the initial cause</b>."]],
+ ["h","Conditions of the sinuses"],
+ ["ul",["<b>Sinusitis:</b> inflammation of one or more sinuses, from bacterial, fungal, or viral infection. <b>Acute</b> sinusitis lasts <b>10 days to 8 weeks</b>; it can also be chronic. Symptoms: blocked nose, discolored discharge, postnasal drip, headache, pressure around the eyes, cheeks, and forehead that gets worse when bending over, tooth or jaw pain."]],
+ ["h","Conditions of the mouth"],
+ ["ul",["<b>Ankyloglossia</b> (tongue-tie): the lingual frenulum is unusually <b>short or thick</b>. Usually diagnosed and treated in <b>infants</b>. (ankylo = stiff, glossa = tongue)","<b>Cold-stimulus headache</b> ('ice cream headache'): sharp, stabbing forehead pain after sudden extreme cold or something cold crossing the roof of the mouth.","<b>Oral candidiasis</b> (thrush): an infection caused by the <b>fungus Candida albicans</b>."]],
+ ["h","Conditions of the pharynx and ear"],
+ ["ul",[
+  "<b>Tonsillitis:</b> infection of the <b>palatine tonsils</b> by bacteria or viruses; acute or chronic; the adenoids may be infected too. Treated with antibiotics or surgery (tonsillectomy and/or adenoidectomy).",
+  "<b>Peritonsillar abscess:</b> a tonsil infection that spreads and forms a pus pocket (abscess) in the tissue around the tonsil ('peri' = around).",
+  "<b>Quinsy:</b> a <b>deviation (pushing aside) of the uvula</b> caused by a palatine tonsil infection. A <b>medical emergency</b>: it can block the airway or disrupt swallowing and cause aspiration. Treated with <b>IV antibiotics</b> and <b>incision and drainage</b>.",
+  "<b>Otitis media:</b> <b>middle ear</b> infection. Germs reach the middle ear through the Eustachian tube. Symptoms: pain, fever, a bulging or red eardrum, fluid behind the eardrum.",
+  "<b>Dysphagia:</b> difficulty swallowing, from a blockage in the pharynx or esophagus, muscle disease, stroke, or brain disease. It can lead to aspiration.",
+  "<b>Hyperactive gag reflex:</b> a heightened pharyngeal reflex that may or may not be learned.",
+  "<b>Valsalva maneuver:</b> forcibly breathing out against a closed airway (pinch nose, close mouth, push) to <b>equalize middle-ear pressure</b>, as in flying or diving. The pressure change in the chest can change <b>heart rate and blood pressure</b>.",
+  "<b>Airway edema</b> (swelling): from allergy, trauma, infection, toxic gas, or <b>hereditary angioedema (HAE)</b>. Upper airway swelling is <b>potentially life-threatening</b>."]],
+ ["watch",["Anterior nosebleed = septum, common, pinch. Posterior = back, elderly, do NOT pinch.","Peritonsillar abscess = the pus pocket. Quinsy = the uvula pushed to one side. Emergency.","Thrush = a fungus (Candida albicans), not a bacterium."]],
+ ["key",["Epistaxis peaks: ages 2-10 and 50-80, mornings, winter.","Anterior = septum; posterior = larger back vessels, elderly.","Polyps = noncancerous; linked to CF and Churg-Strauss.","Nasal flaring = respiratory distress sign in newborns.","Acute sinusitis: 10 days to 8 weeks.","Quinsy = uvula deviation from tonsil infection; IV antibiotics + drainage."]]
+]},
+
+// ======================= 6. THE LARYNX =======================
+{g:"The voice box: its location, cartilages, muscles, functions, and conditions.", b:[
+ ["p","The <b>larynx</b> (voice box) is the transition point from the upper to the lower airway. It sits in the <b>front of the neck</b>, <b>below the hyoid bone</b>, between vertebrae <b>C3 and C6</b>."],
+ ["t",{h:["The larynx's 3 functions","How"],r:[["Protects the airway during swallowing","The larynx rises, the epiglottis covers the opening, and the vocal cords close"],["Keeps the airway open (patency)","The cartilage framework holds it open"],["Supports vocalization (voice)","Air passing over the vocal cords makes them vibrate"]]}],
+ ["p","The opening into the larynx is the <b>aditus</b>. Its borders: the <b>epiglottis</b> in front, the <b>aryepiglottic folds</b> on each side, and the <b>interarytenoid fold</b> at the back and bottom."],
+ ["pic","headsag"],
+ ["h","The cartilages: 3 single, 3 paired"],
+ ["t",{h:["Cartilage","Single or paired","Details"],r:[
+  ["Thyroid","Single","LARGEST. Two rectangular plates (laminae) fused in the front midline; the bump is the Adam's apple"],
+  ["Cricoid","Single","Below the thyroid. The ONLY laryngeal cartilage that COMPLETELY encircles the airway (a full ring)"],
+  ["Epiglottis","Single","Leaf-shaped flap behind the root of the tongue and the hyoid, just above the aditus. Folds down to cover the larynx during swallowing"],
+  ["Arytenoid","Paired","Pyramid-shaped, with an apex, a base, three sides, a vocal process (inside, where the vocal cord attaches), and a muscular process (outside, where muscles attach)"],
+  ["Corniculate","Paired","Small cone-shaped cartilages ON TOP of the arytenoids, inside the aryepiglottic folds. Also called the cartilages of Santorini"],
+  ["Cuneiform","Paired","Rod-shaped nodules at the edge of the aryepiglottic folds, above and in front of the corniculates"]]}],
+ ["pic","larynx"],
+ ["h","The vocal cords and glottis"],
+ ["p","The <b>vocal cords</b> (vocal folds) stretch from the front of the thyroid cartilage to the arytenoids at the back. The gap between them is the <b>glottis</b> (rima glottidis). <b>Abduct</b> = move the cords APART (opens the glottis for breathing). <b>Adduct</b> = move them TOGETHER (closes it for swallowing and voice)."],
  ["pic","vocalcords"],
+ ["h","Intrinsic muscles (inside the larynx)"],
+ ["t",{h:["Muscle","Runs from / to","Action"],r:[
+  ["Cricothyroid","Front-side of the cricoid to the lower edge of the thyroid","Tightens and thins the vocal folds; raises pitch"],
+  ["Thyroarytenoid","Inside angle of the thyroid to the arytenoid","Relaxes the vocal ligaments"],
+  ["Posterior cricoarytenoid","Back of the cricoid to the arytenoid","Rotates the arytenoids OUTWARD: ABDUCTS the folds and OPENS the glottis (the only opener)"],
+  ["Lateral cricoarytenoid","Arch of the cricoid to the arytenoid","Rotates the arytenoids INWARD: ADDUCTS the folds and CLOSES the glottis"],
+  ["Oblique arytenoids","Back of one arytenoid to the opposite arytenoid","Move the folds closer together or farther apart"],
+  ["Transverse arytenoid","One arytenoid straight across to the other","Pulls the arytenoids and folds together: CLOSES the glottis"]]}],
+ ["p","Name trick: each name says where the muscle runs from and to. 'Crico-arytenoid' = cricoid to arytenoid. 'Posterior' = the back one (opens); 'lateral' = the side one (closes)."],
+ ["h","Extrinsic muscles and ligaments (outside the larynx)"],
  ["ul",[
-  "<b>Laryngospasm</b> (vocal cords spasm) is NOT <b>bronchospasm</b> (bronchiole muscle tightens).",
-  "<b>Croup:</b> viral (often parainfluenza), barking cough, inspiratory stridor. <b>Epiglottitis:</b> swollen epiglottis that can block the airway. Emergency.",
-  "<b>Laryngitis</b> (chronic if over 3 weeks). <b>Laryngeal edema</b> (common after ETT removal). <b>VCD</b> (cords snap shut, mistaken for asthma, treated with speech therapy)."]]
+  "<b>Suprahyoid group</b> ('supra' = above the hyoid): four sets of muscles that work WITH the stylopharyngeus to <b>LIFT the hyoid</b> and <b>widen the esophagus</b> during swallowing.",
+  "<b>Infrahyoid group</b> ('infra' = below): four sets that <b>DEPRESS (lower) the hyoid and larynx</b> during swallowing and speech.",
+  "Intrinsic ligament: the cricothyroid ligament. Extrinsic ligaments: median and lateral thyrohyoid ligaments, hyoepiglottic ligament, cricotracheal ligament, median cricothyroid ligament."]],
+ ["h","Conditions of the larynx"],
+ ["t",{h:["Condition","What it is","Key facts"],r:[
+  ["Croup","Infection of the vocal cords, trachea, and/or bronchi; also called inspiratory stridor","Viral or bacterial, but MOST often human parainfluenza viruses (HPIVs). Barking cough, high-pitched noise breathing in"],
+  ["Epiglottitis","Inflammation of the epiglottis","Life-threatening: swelling can block the airway. In adults: Streptococcus pneumoniae and group A, B, C strep. Also trauma"],
+  ["Laryngitis","Inflammation of the larynx","Acute: virus, bacteria, or vocal strain. Chronic (over 3 weeks): irritants, allergens, smoke, GERD, sinusitis, smoking, voice overuse"],
+  ["Laryngeal edema","Abnormal fluid build-up in the larynx","A common cause of airway obstruction AFTER an endotracheal tube is removed (trauma from the tube)"],
+  ["Laryngospasm","Spasm or contraction of the vocal cords","Triggers: trauma, GERD, anxiety, stress. NOT the same as bronchospasm (bronchiole muscle contraction)"],
+  ["Vocal cord dysfunction (VCD)","Paroxysmal (sudden, episodic) ADDUCTION of the vocal cords that restricts the airway","Often misdiagnosed as asthma. Confirmed by directly watching the cords move. Treatment: speech therapy"],
+  ["Airway edema","Swelling of the airway","Allergy, trauma, infection, toxic gases, hereditary angioedema. Potentially life-threatening"]]}],
+ ["watch",["Thyroid = largest. Cricoid = only complete ring.","Posterior cricoarytenoid is the ONLY muscle that opens the glottis.","Laryngospasm = vocal cords. Bronchospasm = bronchioles.","Corniculate = cartilages of Santorini."]],
+ ["key",["Location: front of neck, below the hyoid, C3-C6.","Functions: protect the airway, keep it open, voice.","3 single (thyroid, cricoid, epiglottis) + 3 paired (arytenoid, corniculate, cuneiform).","Cricothyroid raises pitch; thyroarytenoid relaxes.","Croup = HPIV; laryngeal edema after extubation; VCD treated with speech therapy."]]
 ]},
-{g:"A camera in the airways.", b:[
+
+// ======================= 7. BRONCHOSCOPY =======================
+{g:"Know what a bronchoscopy is, why it's done, and how sputum is collected and tested.", b:[
+ ["p","<b>Bronchoscopy</b> is a procedure where a scope with a <b>camera and light</b> is used to look at the airways and lungs. 'Broncho' = bronchus (airway), 'scopy' = viewing. The tool is a <b>bronchoscope</b>."],
+ ["h","How it's done"],
  ["ul",[
-  "<b>Bronchoscope</b> = flexible or rigid fiberoptic scope with a light and camera. It goes through the nose or mouth into the trachea, bronchi, and bronchioles.",
-  "<b>Uses:</b> look at the airways, take <b>tissue samples</b>, do a <b>bronchial lavage</b> (wash with fluid and collect it), and help place an endotracheal tube.",
-  "<b>Sputum</b> (mucus from the lungs) is tested by <b>culture</b> (looking for infection) or <b>cytology</b> (looking for cancer cells). Collected by cough, hypertonic saline aerosol, tracheal aspiration, or bronchoscopy.",
-  "Name check: broncho- = bronchus, -scopy = viewing."]]
+  "There are two kinds of bronchoscope: <b>flexible</b> (a thin, bendable fiberoptic tube; the usual kind) and <b>rigid</b> (a straight, stiff tube, used for things like removing larger objects or controlling bleeding).",
+  "It's passed through the <b>nose or mouth</b>, down past the vocal cords, into the <b>trachea, bronchi, and bronchioles</b>."]],
+ ["h","What it's used for"],
+ ["t",{h:["Use","Meaning"],r:[["Visualize the airways","Look directly for blockages, tumors, bleeding, or damage"],["Tissue samples (biopsy)","Take a small piece of tissue to test"],["Bronchial lavage","Wash a part of the lung with fluid, then suction it back and send it to the lab (lavage = washing)"],["Help with intubation","Guide an endotracheal tube into place in difficult airways (fiberoptic intubation). Special oral airways (Williams, Ovassapian, Berman intubating) are made to let the scope pass through"]]}],
+ ["h","Clinical focus: sputum"],
+ ["p","<b>Sputum</b> is the mucus made by the <b>submucosal glands and goblet cells</b> of the lungs, the stuff coughed up from the lower airway. Labs can test it two ways:"],
+ ["t",{h:["Test","Looks for","Remember"],r:[["Sputum culture","INFECTION (bacteria or fungi)","Culture = grow germs"],["Sputum cytology","CANCER cells and other lung conditions","Cyto = cell; it examines the cells themselves"]]}],
+ ["ul",["<b>Ways to collect a sputum sample:</b> ask the patient to cough; give an <b>aerosol treatment with hypertonic saline</b> (salty mist) to trigger a cough; <b>tracheal aspiration</b> (suctioning from the trachea); or collect it during a <b>bronchoscopy</b>."]],
+ ["watch",["Culture = infection. Cytology = cancer.","Bronchoscopy is a procedure, not a lab test. Arterial blood gases test blood, not sputum."]],
+ ["key",["Bronchoscope: flexible or rigid, camera + light, through nose or mouth.","Uses: see the airways, biopsy, bronchial lavage, help with intubation.","Sputum culture = infection; cytology = cancer.","Collect sputum: cough, hypertonic saline aerosol, tracheal aspiration, bronchoscopy."]]
 ]},
-{g:"Why and when each airway is used.", b:[
- ["ul",["<b>Why use one:</b> bypass the upper airway, relieve obstruction, allow suctioning, prevent aspiration, and give a route for mechanical ventilation."]],
- ["t",{h:["Airway","Where it goes","Key point"],r:[
-  ["Nasopharyngeal airway (nasal trumpet)","Through the nose into the throat","Soft tube with a flared end"],
-  ["Oropharyngeal airway","In the mouth, over the tongue","UNCONSCIOUS patients only (Guedel, Berman types)"],
-  ["Supraglottic (LMA, SALT)","Sits above the vocal cords","Bag ventilation when intubation or bag-mask fails"],
-  ["Endotracheal tube (ETT)","Mouth or nose, past the cords, into the trachea","Ventilation and protection from aspiration"],
-  ["Tracheostomy tube","Through a surgical opening (stoma) in the neck","Cuffed or uncuffed; can be capped or have a speaking valve"]]}],
- ["ul",["<b>Laryngoscope</b> = handle + light + blade to see the larynx. <b>Macintosh = curved</b> blade. <b>Miller = straight</b> blade.","<b>Stylet</b> = thin rod inside the ETT to stiffen and guide it."]],
- ["watch",["OPA = out cold. If the patient can gag, an OPA is the wrong choice."]]
-]},
-{g:"From the trachea to the alveoli, in order, with the numbers.", b:[
- ["ul",[
-  "The lower airway starts below the larynx and branches like an upside-down tree (<b>tracheobronchial tree</b>).",
-  "<b>Trachea:</b> starts about C6, 16-20 C-shaped cartilage rings open at the back, closed by the <b>trachealis</b> muscle. The esophagus sits right behind it.",
-  "<b>Carina</b> (about T5) = where the trachea splits. Generation 1.",
-  "<b>Main stem bronchi:</b> right = wider, shorter, steeper (20-30 degrees). Left = narrower, longer (45-55 degrees). Tubes and aspirated food slip into the RIGHT.",
-  "<b>Lungs:</b> right = 3 lobes, left = 2 lobes. Each lobe gets a lobar bronchus, which branches into segmental, then subsegmental."]],
- ["pic","torso"],["pic","lungs"],["pic","carina"],["pic","axial"],
- ["t",{h:["Level","Generation","Zone"],r:[["Carina / main stem","1","Conducting"],["Lobar to subsegmental","2 to about 9","Conducting (has cartilage)"],["Bronchioles","10-15","Conducting (no cartilage)"],["Terminal bronchioles","16-19","End of conducting zone"],["Respiratory bronchioles","20-23","Respiratory"],["Alveolar ducts","24-27","Respiratory"],["Alveolar sacs","28","Respiratory"]]}],
- ["pic","tree"],
- ["ul",["<b>Alveoli:</b> about 480 million in an adult. The <b>acinus</b> is where the respiratory zone starts."]]
-]},
-{g:"What the lining and the alveolar cells look like and do.", b:[
- ["t",{h:["Where","Lining"],r:[["Trachea + bronchi","Pseudostratified ciliated columnar + goblet cells"],["Terminal bronchioles","Cuboidal. Cilia and mucus cells disappear; club cells appear"],["Alveoli","Simple squamous (type I cells)"]]}],
- ["ul",["<b>Mucous membrane</b> layers: epithelium, basement membrane, <b>lamina propria</b> (loose connective tissue with vessels, nerves, glands). Submucosal glands and goblet cells make the mucus."]],
- ["t",{h:["Cell","Job"],r:[["Type I","Flat; about 95% of the surface; gas exchange"],["Type II","Makes surfactant; replaces dead type I cells"],["Type III (brush)","Function unknown, maybe a chemical sensor"],["Alveolar macrophage","Eats bacteria and particles"],["Fibroblast","Repairs lung tissue (too much = fibrosis)"],["Club (Clara) cell","Nonciliated secretory cell in terminal bronchioles"]]}],
- ["pic","alveolus"],
- ["ul",["<b>Surfactant</b> (phospholipids + proteins; main one <b>DPPC / lecithin</b>) keeps alveoli from collapsing. <b>PG</b> in amniotic fluid = fetal lung maturity.","<b>Pores of Kohn</b> = openings between neighboring alveoli. <b>Pulmonary interstitium</b> = support tissue around alveoli and capillaries."]]
-]},
-{g:"Where the cartilage is, and what happens when it's gone.", b:[
- ["t",{h:["Type","Airways"],r:[["Cartilaginous","Trachea, main stem, lobar, segmental, subsegmental bronchi"],["Noncartilaginous","Bronchioles and alveolar ducts"]]}],
- ["ul",[
-  "Cartilage thins as you go down (plate-like by the lobar bronchi) and is <b>gone at the bronchioles</b>.",
-  "No cartilage = <b>smooth muscle</b> controls the opening. Contract = narrower (constrict). Relax = wider (dilate).",
-  "<b>Bronchospasm</b> = bronchiole muscle tightens. Bronchioles can also collapse under high intrapleural pressure.",
-  "Zones: the conducting zone includes cartilaginous airways AND bronchioles. The respiratory zone has no cartilage."]],
- ["pic","tree"]
-]},
-{g:"Why a patient needs an ETT, and what can go wrong.", b:[
- ["ul",[
-  "<b>Reasons:</b> keep the airway open, allow mechanical ventilation, prevent aspiration, allow suctioning and clearance of secretions, bypass an upper airway obstruction.",
-  "The <b>ETT</b> goes through the nose or mouth, past the vocal cords, into the trachea. The tip sits <b>4-6 cm above the carina</b>.",
-  "<b>Too deep:</b> it slips into the right main stem. The right lung overinflates and the left lung collapses (atelectasis).",
-  "<b>In the esophagus:</b> life-threatening. Air goes to the stomach (distension, vomiting, aspiration). Always confirm placement with a chest x-ray.",
-  "The <b>cuff</b> seals the airway. A leak around it means microaspiration and pneumonia risk.",
-  "Young children usually get <b>uncuffed</b> tubes (the narrowest point is at the cricoid; cuffs may cause stenosis)."]],
+
+// ======================= 8. ARTIFICIAL AIRWAYS =======================
+{g:"Know each artificial airway, what it looks like, where it goes, and who it's for.", b:[
+ ["p","An <b>artificial airway</b> is a device that <b>bypasses the upper airway</b>. There are four reasons to use one:"],
+ ["ul",["Prevent or relieve <b>airway obstruction</b>","Give access for <b>suctioning</b> or removing mucus","Prevent <b>aspiration</b> (stuff going into the lungs)","Provide a route for <b>mechanical ventilation</b>"]],
+ ["h","Nasopharyngeal airway (NPA, 'nasal trumpet')"],
+ ["ul",["A <b>soft, flexible tube with a flared end</b>, inserted through the <b>nose</b> into the nasopharynx. The flare keeps it from slipping all the way in (it looks like the bell of a trumpet).","Soft and gentle, so it's usually tolerated by patients who still have some gag reflex."]],
+ ["h","Oropharyngeal airway (OPA)"],
+ ["ul",["A <b>curved plastic</b> device with a <b>flange that rests against the teeth</b>. It goes in the mouth and curves over the tongue.","Used to keep the airway open in an <b>UNCONSCIOUS</b> patient whose <b>tongue might fall back and block the airway</b>.","Also used to make <b>suctioning</b> through the mouth easier in an unconscious or semiconscious patient, and to keep them from <b>biting their tongue</b>.","A conscious patient would gag on it."]],
+ ["t",{h:["OPA type","Design","Use"],r:[["Berman airway","TWO lateral (side) air channels or grooves open to the mouth","Air passes along the sides"],["Guedel airway","ONE internal tube-like passage","Air passes through the center tube"],["Williams airway intubator","Enclosed upper channel, open lower channel","Aid for fiberoptic intubation"],["Ovassapian airway","Closed upper part, curved open part","Used during intubation and bronchoscopy; the scope or ETT fits inside, with some air passing around it"],["Berman intubating airway","Large central channel","Mainly for fiberoptic intubation and bronchoscopy"]]}],
+ ["h","Supraglottic airways"],
+ ["ul",["'Supra' = above, 'glottic' = the glottis: they sit ABOVE the vocal cords and don't go into the trachea.","Examples: the <b>laryngeal mask airway (LMA)</b> and the <b>supraglottic airway laryngopharyngeal tube (SALT)</b>.","Used to give <b>manual ventilation with a resuscitation bag</b>: in place of intubation, when <b>intubation attempts have failed</b>, or when <b>bag-mask ventilation has failed</b>."]],
+ ["h","Endotracheal tube (ETT)"],
+ ["ul",["A <b>firm yet flexible, curved tube</b> inserted through the <b>nose or mouth</b>, passed <b>through the vocal cords</b>, and into the <b>trachea</b>.","Placing it is called <b>intubation</b>. Indications: keep the airway <b>open (patent)</b>, allow <b>mechanical ventilation</b>, and <b>prevent aspiration</b>.","A <b>stylet</b> is a thin, flexible rod placed INSIDE the ETT during intubation to give it stability and shape."]],
  ["pic","ett"],
- ["t",{h:["Age","ETT size (inside diameter, mm)"],r:[["Premature","2.5-3.0 uncuffed"],["Full-term","3.0-3.5 uncuffed"],["6 months - 1 year","3.0-4.5 uncuffed"],["1-6 years","4.5-5.5 uncuffed"],["6-10 years","5.5-6.5 uncuffed or cuffed"],["10 years - adolescent","6.5-8.0 cuffed"],["Adolescent / adult","7.0-9.0 cuffed"]]}]
+ ["h","Laryngoscope"],
+ ["ul",["Used to <b>see the larynx</b> and insert the ETT through the mouth.","<b>3 parts:</b> a light source, a handle, and a blade.","<b>Macintosh</b> = <b>curved</b> blade: its tip goes into the vallecula and lifts the epiglottis indirectly. <b>Miller</b> = <b>straight</b> blade: it lifts the epiglottis directly. (Memory: Mac = curved like a Mac's rounded corners; Miller = straight.)"]],
+ ["h","Tracheostomy tube"],
+ ["ul",["Inserted through a <b>surgical incision into the trachea</b> (in the neck) to help <b>ventilation or clear secretions</b>. Usually for long-term needs.","The opening visible on the neck is the <b>stoma</b> ('-ostomy' = a surgically made opening).","Comes <b>cuffed</b> (a balloon seals the trachea) or <b>uncuffed</b>.","When it's no longer needed, it can be <b>capped</b> or replaced with a <b>speaking valve</b>."]],
+ ["watch",["OPA = for an unconscious patient only. If they can gag, it's the wrong choice.","Berman = 2 side channels. Guedel = 1 internal tube.","Macintosh = curved. Miller = straight.","A stylet goes inside the ETT; it's not a separate airway."]],
+ ["key",["Purposes: relieve obstruction, suctioning, prevent aspiration, mechanical ventilation.","NPA = nasal trumpet, soft with a flared end.","OPA = curved, flange on the teeth, unconscious only.","Supraglottic (LMA, SALT) = above the cords, bag ventilation when intubation or bag-mask fails.","ETT: through the cords into the trachea. Trach: through a stoma in the neck."]]
 ]},
-{g:"What the printing and parts of an ETT mean.", b:[
- ["t",{h:["Marking","Meaning"],r:[["Size","Internal diameter in mm"],["Depth marks","In cm, for placement"],["Oral / nasal cut mark","Where to cut for oral vs. nasal use"],["IT","Implant tested: safe in living tissue"],["Z79","Meets ANSI Z79 committee requirements"],["Do Not Reuse","Single use"],["Radiopaque blue line","Shows on x-ray to check position"]]}],
- ["t",{h:["Part","Job"],r:[["Cuff","Balloon that seals the airway"],["Pilot balloon","Outside the patient; inflates the cuff and shows it's inflated"],["Murphy eye","Side hole near the tip; backup vent if the main opening blocks"],["Subglottic suction port","Hole above the cuff for suctioning"],["Left-facing bevel tip","Helps you see the vocal cords"],["15 mm connector","Standard fit to the ventilator or bag"]]}],
- ["pic","ett"]
-]},
-{g:"Memorize the path in order.", b:[
+
+// ======================= 9. LOWER AIRWAY STRUCTURES =======================
+{g:"Every structure from the trachea to the alveoli, in order, with the numbers.", b:[
+ ["p","The <b>lower airway</b> is everything below the larynx. It <b>bifurcates</b> (splits in two) over and over, branching like an upside-down tree, so it's called the <b>tracheobronchial tree</b>. Each split is a new <b>generation</b>. The lower airway gives access to the lungs: <b>5 lobes</b>, 3 on the right and 2 on the left."],
+ ["pic","torso"],
+ ["h","Two zones"],
+ ["t",{h:["Zone","Includes","Job"],r:[["Conducting zone","From the larynx to the END of the terminal bronchioles","Carries air; no gas exchange"],["Transitional zone","The change from terminal to respiratory bronchioles",""],["Respiratory zone","Respiratory bronchioles, alveolar ducts, alveoli","Gas exchange"]]}],
+ ["h","The trachea (windpipe)"],
  ["ul",[
-  "Nose / mouth, then nasal / oral cavity, then <b>pharynx</b> (naso, oro, laryngo), then <b>larynx</b>.",
-  "Then <b>trachea</b>, <b>carina</b>, <b>main stem bronchi</b>, <b>lobar</b>, <b>segmental</b>, <b>subsegmental</b> bronchi.",
-  "Then <b>bronchioles</b>, <b>terminal bronchioles</b>, <b>respiratory bronchioles</b>.",
-  "Then <b>alveolar ducts</b>, <b>alveolar sacs</b>, <b>alveoli</b>.",
-  "Chunk it: upper (nose, mouth, pharynx), larynx, big tubes (trachea, bronchi), small tubes (bronchioles), air sacs.",
-  "The conducting zone ends at the terminal bronchioles. The respiratory zone begins after that."]],
- ["pic","airpath"],["pic","torso"],["pic","tree"]
-]},
-{g:"Recognize the lower airway conditions and how they differ.", b:[
- ["t",{h:["Condition","What it is","Key point"],r:[
-  ["Tracheal agenesis","Born without a trachea (or a very underdeveloped one)",""],
-  ["Tracheoesophageal fistula (TEF)","Abnormal opening between trachea and esophagus",""],
-  ["Tracheomalacia","Weak, floppy tracheal walls",""],
-  ["Tracheal stenosis","Narrowed trachea",""],
-  ["Atelectasis","Collapsed lung tissue","Example: ETT too deep collapses the left lung"],
-  ["Pneumonia","Lung infection","Bacteria, viruses, or fungi. Fever, chills, cough"],
-  ["Pulmonary edema","Fluid in the airways","Heart failure, kidney failure, altitude, injury"],
-  ["ARDS","Severe inflammatory lung injury","From pneumonia, sepsis, severe bleeding"],
-  ["Asthma","Chronic airway inflammation","Wheeze, cough, chest tightness; airflow varies"],
-  ["Bronchiolitis","Bronchiole infection in young kids","Often RSV"],
-  ["Bronchiectasis","Thickened, damaged bronchi","Repeated infection, cystic fibrosis"],
-  ["COPD","Preventable airflow limitation from noxious particles or gases","Includes chronic bronchitis and emphysema"],
-  ["Chronic bronchitis","COPD type","Cough with sputum for 3+ months"],
-  ["Emphysema","COPD type","Alveolar walls destroyed, lost elastic recoil. Over 1 cm = bulla"]]}],
- ["watch",["Pneumonia = germs. Pulmonary edema = fluid.","Bronchitis = airway mucus problem. Emphysema = alveolar wall damage."]]
-]},
-{g:"12 pairs, 3 types, and the two big ones for breathing (IX and X).", b:[
+  "The large airway right below the larynx, starting at about <b>C6</b>.",
+  "Held open by <b>16-20 C-shaped rings of hyaline cartilage</b>. The open part of each C faces the <b>back (posterior)</b>.",
+  "The open back is closed by a membrane holding a smooth muscle, the <b>trachealis</b>. It <b>constricts the trachea</b> so air is pushed out with more force, as in a cough.",
+  "The <b>esophagus</b> sits directly behind that membrane. The open back of the rings lets the esophagus bulge forward when you swallow food.",
+  "Lined with pseudostratified ciliated columnar epithelium and goblet cells."]],
+ ["pic","trachearing"],
+ ["h","The carina and main stem bronchi"],
  ["ul",[
-  "12 pairs (I-XII) come off the brain stem. Each is <b>sensory</b> (feeling to the brain), <b>motor</b> (brain to muscles), or <b>mixed</b>.",
-  "Sensory only: <b>I, II, VIII</b>. Motor only: <b>IV, VI, XI, XII</b>. Mixed (tied to breathing): <b>III, V, VII, IX, X</b>.",
-  "Mnemonic: <b>On old Olympus's towering top a Finn and German viewed some hops.</b>",
-  "<b>Vagus (X):</b> heart, lungs, pharynx, larynx, trachea, bronchi, gut. The longest cranial nerve. <b>Glossopharyngeal (IX):</b> taste, swallowing, saliva, reflex control of blood pressure and breathing.",
-  "<b>Phrenic nerve</b> (not a cranial nerve): runs the diaphragm. Roots C3, C4, C5.",
-  "<b>Afferent</b> = toward the brain (Arrive). <b>Efferent</b> = away from the brain (Exit)."]],
- ["t",{h:["#","Nerve","Type","What it does"],r:[
-  ["I","Olfactory","Sensory","Smell"],["II","Optic","Sensory","Vision"],["III","Oculomotor","Mixed","Eye muscles; constricts the pupils"],["IV","Trochlear","Motor","Eye movement"],["V","Trigeminal","Mixed","Muscles of head and face, chewing"],["VI","Abducens","Motor","Eye movement"],["VII","Facial","Mixed","Facial expression, taste, tear and salivary glands"],["VIII","Vestibulocochlear","Sensory","Hearing and balance"],["IX","Glossopharyngeal","Mixed","Taste, swallowing, saliva, BP and breathing reflex"],["X","Vagus","Mixed","Heart, lungs, pharynx, larynx, gut"],["XI","Spinal accessory","Motor","Shoulder movement"],["XII","Hypoglossal","Motor","Tongue muscles, swallowing"]]}]
+  "The trachea splits into the left and right <b>main stem bronchi</b> at the <b>carina</b>, at about the level of the <b>fifth thoracic vertebra (T5)</b>. On the front of the chest, that's the level of the <b>second costal cartilage</b> and the <b>Angle of Louis</b> (sternal angle, the bump where the upper sternum meets its body). This first split is <b>generation 1</b>.",
+  "Both main stem bronchi are held open by <b>C-shaped cartilage rings</b>, like the trachea."]],
+ ["t",{h:["","Right main stem","Left main stem"],r:[["Width","WIDER","Narrower"],["Length","SHORTER","Longer"],["Angle from vertical","20-30 degrees (steeper, more straight down)","45-55 degrees (sharper turn)"],["Why","It feeds 3 lobes","It feeds 2 lobes; the heart takes up room on the left"],["Clinical","Higher risk of ASPIRATION, and the ETT slips in here if pushed too deep",""]]}],
+ ["pic","carina"],
+ ["pic","axial"],
+ ["h","Lobar, segmental, and subsegmental bronchi"],
+ ["ul",["<b>Generation 2</b> starts where the main stem bronchi split into <b>lobar bronchi</b>, one per lobe. Here the cartilage changes from C-rings to <b>plates</b>.","Right: <b>upper, middle, lower</b> lobar bronchi. Left: <b>upper and lower</b>.","These keep splitting into <b>segmental</b>, then <b>subsegmental</b> bronchi (still with cartilage)."]],
+ ["pic","lungs"],
+ ["h","Bronchioles and terminal bronchioles"],
+ ["ul",[
+  "<b>Bronchioles</b> = generations <b>10-15</b>, less than <b>1 mm</b> wide, with <b>NO cartilage</b>. They're wrapped in <b>spiral smooth muscle</b>. Contract = narrower (constrict). Relax = wider (dilate). Rising pressure in the chest (intrapleural pressure) can squeeze them shut.",
+  "<b>Terminal bronchioles</b> = generations <b>16-19</b>, about <b>0.5 mm</b> wide. They're the <b>END of the conducting zone</b> and the end of the tracheobronchial tree proper. Here the cilia and mucus cells disappear, the lining becomes cuboidal, and two new structures appear: <b>club cells</b> and <b>canals of Lambert</b>.",
+  "<b>Canals of Lambert</b> = small channels that provide <b>alternate pathways between bronchioles and their neighboring alveoli</b>. Air can still reach alveoli if the small airway leading to them is blocked."]],
+ ["h","The respiratory zone"],
+ ["t",{h:["Structure","Generation"],r:[["Respiratory bronchioles","20-23"],["Alveolar ducts","24-27"],["Alveolar sacs","28"]]}],
+ ["ul",[
+  "<b>Acinus</b> = the area where terminal bronchioles change into respiratory bronchioles. <b>The respiratory zone begins at the acinus.</b> One acinus has about 3 generations of respiratory bronchioles, 3 generations of alveolar ducts, and 15-20 grape-like clusters of alveolar sacs.",
+  "<b>Alveolus</b> = a single tiny air sac, about <b>0.2 mm</b> across. An adult has about <b>480 million</b> (range 274-790 million).",
+  "<b>Pores of Kohn</b> = openings in the walls BETWEEN neighboring alveoli that give air an alternate route (alveolus to alveolus)."]],
+ ["pic","acinus"],
+ ["pic","tree"],
+ ["watch",["Canals of Lambert = bronchiole to alveolus. Pores of Kohn = alveolus to alveolus.","Right main stem: wider, shorter, steeper. Food and tubes go RIGHT.","Terminal bronchioles end the conducting zone; the acinus starts the respiratory zone."]],
+ ["key",["Trachea: starts C6; 16-20 C-shaped hyaline rings open at the back; trachealis; esophagus behind.","Carina: T5, second costal cartilage, Angle of Louis; generation 1.","Right main stem 20-30 degrees; left 45-55 degrees.","Lobar = generation 2, plates. Bronchioles 10-15, under 1 mm, no cartilage. Terminal 16-19, 0.5 mm.","Respiratory bronchioles 20-23, ducts 24-27, sacs 28. About 480 million alveoli, 0.2 mm each."]]
+]},
+
+// ======================= 10. LOWER AIRWAY HISTOLOGY =======================
+{g:"What the lining, mucous membranes, and alveolar cells of the lower airway look like and do.", b:[
+ ["h","Mucous membranes (mucosae)"],
+ ["p","<b>Mucous membranes</b> line every body cavity that touches the outside world, including the airways. They protect the body from debris and toxins. They're built the same way everywhere:"],
+ ["t",{h:["Layer","What it is"],r:[["Epithelium","The surface cell layer, with or without goblet cells"],["Basement membrane","A thin sheet the epithelium sits on"],["Lamina propria","Thin, loose (areolar) connective tissue with blood vessels, nerves, and sometimes glands. In the lungs it connects directly to the pulmonary parenchyma (the lung tissue itself)"]]}],
+ ["p","Airway mucus is mostly <b>water and mucins</b>, made by the <b>submucosal glands</b> and <b>goblet cells</b>. It has a watery <b>sol layer</b> on the bottom and a thick <b>gel layer</b> on top. <b>Cilia</b> sit in the sol layer and beat in a wave to move mucus <b>up and out</b> of the lungs. Mucus traps toxins and debris, which are cleared by ciliary beating and coughing. This is the <b>mucociliary escalator</b> (mucociliary clearance)."],
+ ["pic","mucociliary"],
+ ["h","How the lining changes going down"],
+ ["t",{h:["Level","Lining","What changes"],r:[["Trachea and bronchi","Pseudostratified ciliated columnar + goblet cells","Full cleaning system"],["Bronchioles","Cuboidal","Getting thinner and simpler"],["Terminal bronchioles","Cuboidal","Cilia and mucus cells DISAPPEAR; club cells and canals of Lambert appear"],["Alveoli","Simple squamous (type I cells)","Paper-thin for gas exchange"]]}],
+ ["pic","epithelium"],
+ ["h","Club cells"],
+ ["ul",["Also called <b>Clara cells</b> and <b>nonciliated nonmucous secretory cells</b> of the bronchiolar epithelium. They're embedded in the lining of the terminal bronchioles.","They're <b>cube-shaped (cuboidal)</b>, packed with <b>mitochondria</b>, and <b>secrete several proteins</b>. They're thought to help regulate <b>pulmonary homeostasis</b> (keeping the lungs stable) in both <b>acute and chronic inflammation</b>."]],
+ ["h","Alveolar cells"],
+ ["t",{h:["Cell","Also called","Job"],r:[
+  ["Type I","Squamous pneumocytes","Flat cells covering about 95% of the alveolar surface; the main site of gas exchange"],
+  ["Type II","Granular pneumocytes","Make SURFACTANT. When type I cells die, type II cells replace them and then convert into type I cells"],
+  ["Type III","Brush cells","Function unknown. Unmyelinated nerve cells are linked to them, so they may be chemoreceptors (chemical sensors)"],
+  ["Alveolar macrophages","Scavenger mononuclear phagocytes","Remove foreign particles and bacteria by phagocytosis (ingesting and killing them). If there are too many bacteria, they call in the inflammatory response"],
+  ["Fibroblasts","","Lung repair; too much activity causes fibrosis (scarring)"]]}],
+ ["p","There is <b>no 'type IV' alveolar cell</b>. If you see it on a test, it's the wrong answer."],
+ ["pic","alveolus"],
+ ["h","Surfactant"],
+ ["ul",[
+  "A mix of <b>phospholipids and proteins</b> that coats the inside of the alveoli. It <b>prevents alveolar collapse at low lung volumes</b> and helps keep the airways open during normal breathing.",
+  "The main phospholipid is <b>dipalmitoylphosphatidylcholine (DPPC)</b>, also called <b>lecithin</b>.",
+  "Also in surfactant: <b>surfactant proteins SP-A, SP-B, SP-C, SP-D</b>, and neutral lipids, mainly <b>cholesterol</b>.",
+  "<b>Phosphatidylglycerol (PG)</b> is one of the most significant phospholipids. Its level in <b>amniotic fluid</b> predicts <b>newborn lung maturity</b>."]],
+ ["h","Pulmonary interstitium and air channels"],
+ ["ul",["<b>Pulmonary interstitium</b> = the support tissues around the alveoli: the alveolar epithelium, the pulmonary capillary endothelium, the basement membrane, and the tissue around blood vessels and lymph vessels (perivascular and perilymphatic tissue).","<b>Pores of Kohn</b> = openings between alveoli. <b>Canals of Lambert</b> = channels between bronchioles and nearby alveoli. Both give air alternate routes."]],
+ ["watch",["Type I = gas exchange (95%). Type II = surfactant. Type III = brush, unknown. No type IV.","Club cells = no cilia, no mucus; protein-secreting cells in the terminal bronchioles."]],
+ ["key",["Mucosa: epithelium, basement membrane, lamina propria.","Trachea: pseudostratified ciliated columnar + goblet cells.","Terminal bronchioles: cuboidal, no cilia or mucus cells; club cells appear.","Surfactant: DPPC (lecithin), SP-A to SP-D, cholesterol; PG = fetal lung maturity marker."]]
+]},
+
+// ======================= 11. CARTILAGINOUS VS NONCARTILAGINOUS =======================
+{g:"Where cartilage is, why it matters, and what controls the airways once it's gone.", b:[
+ ["p","At the top of the tracheobronchial tree, the outer layer of the airway wall is <b>cartilage</b>. Cartilage is stiff, so it <b>holds the big airways open</b> no matter how pressure changes in the chest. Going down the tree, the cartilage gets <b>thinner and thinner</b> until it <b>completely disappears at the bronchioles</b>."],
+ ["t",{h:["Airway","Generation","Cartilage","Zone"],r:[["Trachea","0","16-20 C-shaped rings","Conducting"],["Main stem bronchi","1","C-shaped rings","Conducting"],["Lobar bronchi","2","Plates","Conducting"],["Segmental, subsegmental bronchi","3 to about 9","Smaller plates","Conducting"],["Bronchioles","10-15","NONE; spiral smooth muscle","Conducting"],["Terminal bronchioles","16-19","NONE","End of conducting"],["Respiratory bronchioles","20-23","NONE","Respiratory"],["Alveolar ducts","24-27","NONE","Respiratory"]]}],
+ ["ul",["<b>Cartilaginous airways:</b> trachea, main stem bronchi, lobar bronchi, segmental bronchi, subsegmental bronchi.","<b>Noncartilaginous airways:</b> bronchioles and alveolar ducts."]],
+ ["pic","tree"],
+ ["h","What happens without cartilage"],
+ ["ul",[
+  "With no cartilage, the bronchioles depend on <b>smooth muscle</b> to stay open (patent). The muscle wraps around them in a spiral.",
+  "<b>Smooth muscle contracts</b> = the airway narrows or collapses (<b>bronchoconstriction</b>). If it happens suddenly and strongly, it's a <b>bronchospasm</b>, as in an asthma attack.",
+  "<b>Smooth muscle relaxes</b> = the airway widens (<b>bronchodilation</b>).",
+  "The bronchioles also depend on <b>intrapleural (intrathoracic) pressure</b>. When pressure in the chest rises, it can squeeze these soft airways shut."]],
+ ["p","Zones don't match cartilage exactly: the conducting zone includes the cartilaginous airways AND the bronchioles and terminal bronchioles (no cartilage). The respiratory zone has no cartilage at all."],
+ ["watch",["Cartilage is GONE at the bronchioles, not at the terminal bronchioles or alveoli.","Alveolar ducts are noncartilaginous.","Bronchospasm happens where there's smooth muscle and no cartilage: the bronchioles."]],
+ ["key",["Cartilaginous: trachea, main stem, lobar, segmental, subsegmental bronchi.","Noncartilaginous: bronchioles, alveolar ducts.","C-rings become plates at the lobar bronchi, then disappear at the bronchioles.","Without cartilage, smooth muscle and chest pressure control the airway."]]
+]},
+
+// ======================= 12. WHY INTUBATE =======================
+{g:"Why a patient gets an endotracheal tube, how it's placed, where it should sit, and what goes wrong.", b:[
+ ["p","<b>Endotracheal intubation</b> is placing an endotracheal tube (ETT) into the airway to help <b>ventilation</b> and the <b>clearance of secretions</b>. 'Endo' = inside, 'tracheal' = trachea: a tube inside the trachea."],
+ ["h","Reasons to intubate"],
+ ["ul",["Keep the airway <b>open (patent)</b>","Allow <b>mechanical ventilation</b> (a machine breathes for the patient)","<b>Prevent aspiration</b> of stomach contents, blood, or saliva into the lungs","Allow <b>suctioning</b> and <b>clearance of secretions</b>","Bypass an <b>upper airway obstruction</b>"]],
+ ["h","How it's placed"],
+ ["ul",["A <b>laryngoscope</b> (light + handle + blade) lifts the tongue and epiglottis so the vocal cords can be seen.","A <b>stylet</b> inside the ETT keeps it stiff and shaped.","The tube goes through the mouth (or nose), <b>between the vocal cords</b>, and into the trachea. The <b>cuff</b> is inflated to seal the airway.","Placement is confirmed with a <b>chest x-ray</b>: the <b>radiopaque blue line</b> in the tube shows up on the film."]],
+ ["pic","ett"],
+ ["h","Where the tip should sit"],
+ ["p","The tip should be <b>about 4-6 cm above the carina</b>. Too high and it can slip out through the vocal cords. Too low and it goes down one bronchus."],
+ ["t",{h:["Misplacement","What happens"],r:[["Too deep","It slides into the RIGHT main stem bronchus (wider, steeper). Only the right lung gets air: RIGHT lung HYPERINFLATION and LEFT lung ATELECTASIS (collapse)"],["In the esophagus","Life-threatening. Air goes to the stomach instead of the lungs: stomach distension, vomiting and aspiration risk, and the swollen stomach pushes on the diaphragm"],["Cuff leak","Fluid leaks around the cuff into the lungs (microaspiration): infection and pneumonia risk"],["After removal","Laryngeal edema can block the airway"]]}],
+ ["h","Tube size"],
+ ["p","ETT <b>'size' = the INTERNAL diameter in millimeters</b>. A size 8 tube is 8 mm wide on the inside."],
+ ["t",{h:["Age","Size (mm)"],r:[["Premature infant","2.5-3.0 uncuffed"],["Full-term infant","3.0-3.5 uncuffed"],["6 months - 1 year","3.0-4.5 uncuffed"],["1-6 years","4.5-5.5 uncuffed"],["6-10 years","5.5-6.5 uncuffed or cuffed"],["10 years - adolescent","6.5-8.0 cuffed"],["Adolescents and adults","7.0-9.0 cuffed"]]}],
+ ["ul",["Young children traditionally get <b>uncuffed</b> tubes. Their narrowest airway point is at the <b>cricoid</b> ring, which seals around the tube, and a cuff could injure the trachea and cause <b>tracheal stenosis</b>. Cuffed pediatric tubes do exist.","If a patient needs a tube long-term, a <b>tracheostomy</b> may be done instead."]],
+ ["watch",["Too deep = RIGHT lung overinflates, LEFT lung collapses.","Size = INSIDE diameter, not outside.","Confirm with a chest x-ray (radiopaque line)."]],
+ ["key",["Intubation = to help ventilation and clear secretions.","Indications: patency, mechanical ventilation, prevent aspiration.","Tip 4-6 cm above the carina.","Adults 7.0-9.0 cuffed; kids under about 6-10 years usually uncuffed."]]
+]},
+
+// ======================= 13. ETT MARKINGS =======================
+{g:"Know every marking and part on an endotracheal tube and what it's for.", b:[
+ ["p","Modern ETTs are made of flexible <b>polyvinyl chloride (PVC)</b>, have a slight curve, and come printed with markings. Each marking or part has a specific purpose."],
+ ["h","Printed markings"],
+ ["t",{h:["Marking","Meaning"],r:[["Manufacturer ID","Who made it"],["Size","The INTERNAL diameter in mm"],["Depth marks","Centimeter marks along the tube, used to check how deep it is (placement)"],["Oral / nasal cut mark","Where to cut the tube for oral vs. nasal use"],["Do Not Reuse","Single-use only"],["IT","Implant tested: safe in living tissue, no toxic effects"],["Z79","Meets the requirements of the American National Standards Institute (ANSI) Z79 committee"]]}],
+ ["h","Parts of the tube"],
+ ["t",{h:["Part","What it does"],r:[
+  ["Radiopaque blue line","Embedded line that shows up on chest x-ray to check the tube's position"],
+  ["Left-facing bevel tip","The tip is cut at a slant facing left; this improves the view of the vocal cords during placement"],
+  ["Soft (Autramatic) tip","Gentler on the trachea"],
+  ["Murphy eye","A side hole near the tip, opposite the bevel. It acts as a backup vent if the main opening gets blocked. Named for Francis Murphy"],
+  ["Cuff","Balloon near the far end. Inflated to seal the airway so air and fluid can't pass around the tube. A leak around it means microaspiration and pneumonia risk"],
+  ["Cuff inflation lumen, pilot balloon, one-way valve","Air is pushed through the one-way pilot valve, through a thin inflation lumen, into the cuff. The pilot balloon, at the outside end, shows whether the cuff is inflated"],
+  ["Subglottic suction port","An extra opening above the cuff to suction secretions that pool there"],
+  ["15 mm connector","Standard-size fitting so any adult (and most pediatric) tubes connect to a ventilator or resuscitation bag"]]}],
+ ["pic","ett"],
+ ["watch",["IT = implant tested (not 'intubation technique').","Z79 = a safety standard (ANSI), not a length.","The pilot balloon sits OUTSIDE the patient; the cuff sits INSIDE the trachea."]],
+ ["key",["Size = internal diameter in mm; depth marks in cm.","IT = implant tested; Z79 = ANSI standard.","Murphy eye = backup side hole; radiopaque line = x-ray check.","Cuff seals; pilot balloon shows cuff inflation; 15 mm connector is standard."]]
+]},
+
+// ======================= 14. NOSE TO ALVEOLI =======================
+{g:"Memorize the path air takes, in order, and what each stop does.", b:[
+ ["p","Air moving into the body follows one path. Knowing it in order is a guaranteed exam question."],
+ ["t",{h:["#","Structure","What happens there"],r:[
+  ["1","Nose or mouth","Air enters. The nose filters, warms, and humidifies; the mouth doesn't"],
+  ["2","Nasal cavity or oral cavity","Conchae swirl the air; mucus traps particles"],
+  ["3","Pharynx (naso, oro, laryngo)","The shared hallway for air and food"],
+  ["4","Larynx","Voice box; the dividing line; the epiglottis guards it"],
+  ["5","Trachea","Windpipe, C-rings, starts at C6"],
+  ["6","Carina","The split at T5 (generation 1)"],
+  ["7","Main stem bronchi","Right and left"],
+  ["8","Lobar bronchi","One per lobe (generation 2)"],
+  ["9","Segmental bronchi","Feed lung segments"],
+  ["10","Subsegmental bronchi","Last airways with cartilage"],
+  ["11","Bronchioles","Generations 10-15, no cartilage"],
+  ["12","Terminal bronchioles","Generations 16-19, end of the conducting zone"],
+  ["13","Respiratory bronchioles","Generations 20-23, start of gas exchange"],
+  ["14","Alveolar ducts","Generations 24-27"],
+  ["15","Alveolar sacs","Generation 28"],
+  ["16","Alveoli","Gas exchange with the blood"]]}],
+ ["pic","airpath"],
+ ["pic","torso"],
+ ["ul",["Chunk it: <b>upper</b> (nose, mouth, pharynx), then the <b>larynx</b>, then the <b>big tubes</b> (trachea, bronchi), then the <b>small tubes</b> (bronchioles), then the <b>air sacs</b>.","The conducting zone ends at the terminal bronchioles. The respiratory zone starts after them, at the acinus.","Memory trick: tubes get smaller in name too. Bronchi, then bronchi-OLES (little bronchi), then alveoli."]],
+ ["pic","tree"],
+ ["watch",["Pharynx comes BEFORE the larynx.","Bronchi come BEFORE bronchioles. Alveolar ducts come BEFORE alveolar sacs."]],
+ ["key",["Nose/mouth, nasal/oral cavity, pharynx, larynx, trachea, main stem, lobar, segmental, subsegmental bronchi, bronchioles, terminal bronchioles, (respiratory bronchioles), alveolar ducts, alveolar sacs, alveoli."]]
+]},
+
+// ======================= 15. LOWER AIRWAY CONDITIONS =======================
+{g:"Recognize the conditions of the trachea, airways, and alveoli, and tell similar ones apart.", b:[
+ ["h","Conditions of the trachea"],
+ ["t",{h:["Condition","What it is","Key facts"],r:[
+  ["Tracheal agenesis / atresia","Congenital: born WITHOUT a trachea (agenesis) or with a badly underdeveloped one (atresia)","'A-genesis' = no formation"],
+  ["Tracheoesophageal fistula (TEF)","An abnormal opening between the trachea and the esophagus (or another part of the digestive tract)","Often occurs with esophageal atresia (EA), where the upper esophagus doesn't connect to the lower esophagus or stomach"],
+  ["Tracheomalacia","Weak, limp (floppy) tracheal walls","'-malacia' = softening; congenital or acquired"],
+  ["Tracheal stenosis","Narrowing of the trachea","'Stenosis' = narrowing; congenital or acquired (for example, from a cuffed tube)"]]}],
+ ["h","Conditions of the lower airway and alveoli"],
+ ["t",{h:["Condition","What it is","Key facts"],r:[
+  ["ARDS (acute respiratory distress syndrome)","A progressive inflammatory lung condition","From DIRECT lung injury (pneumonia) or INDIRECT injury (sepsis, severe bleeding)"],
+  ["Asthma","A heterogeneous (varied) disease with chronic airway inflammation","Variable EXPIRATORY airflow limitation; episodes of wheezing, dyspnea (shortness of breath), chest tightness, cough"],
+  ["Bronchiolitis","Infection of the bronchioles","Common in children; often caused by RSV (respiratory syncytial virus)"],
+  ["Bronchiectasis","Chronic thickening and damage of the bronchial walls from inflammation and infection","Adults: after lung infections or diseases like cystic fibrosis"],
+  ["COPD","A preventable disease with airflow limitation from airway and/or alveolar damage, usually from noxious particles or gases (like smoke)","Persistent dyspnea, cough, sputum. Caused by small airway disease (bronchiolitis) plus parenchymal damage (emphysema)"],
+  ["Chronic bronchitis","A type of COPD","Chronic cough and sputum production for 3 or more months"],
+  ["Emphysema","A type of COPD","Alveolar walls destroyed WITHOUT fibrosis; loss of elastic recoil (lungs can't spring back to push air out)"],
+  ["Bulla / bleb","An alveolus worn so large it's over 1 cm across","Result of emphysema"],
+  ["Pneumonia","Inflammation, usually from infection, with congestion","Bacteria, viruses, or fungi; one or both lungs. Fatigue, shortness of breath, cough with or without mucus, fever, sweating or chills, chest pain"],
+  ["Pulmonary edema","Fluid in the airways that restricts ventilation and blocks respiration","Heart failure, kidney failure, high altitude, lung injury. Frothy or blood-tinged mucus, trouble speaking"],
+  ["Atelectasis","Collapse of lung tissue","Example: the left lung collapses when an ETT goes too deep"]]}],
+ ["watch",["Pneumonia = infection. Pulmonary edema = fluid (often from heart failure).","Chronic bronchitis = airway mucus problem (cough + sputum 3+ months). Emphysema = alveolar walls destroyed.","Bronchiolitis = kids, RSV. Bronchiectasis = thickened, damaged bronchi."]],
+ ["key",["TEF often comes with esophageal atresia.","ARDS: direct (pneumonia) or indirect (sepsis, bleeding) injury.","Bronchiolitis = RSV.","Chronic bronchitis: cough + sputum 3+ months. Emphysema: wall destruction, lost recoil; over 1 cm = bulla or bleb.","Pulmonary edema: frothy or blood-tinged sputum."]]
+]},
+
+// ======================= 16. CRANIAL NERVES =======================
+{g:"The 12 cranial nerves: their types and jobs, plus the phrenic nerve that drives the diaphragm.", b:[
+ ["p","Many airway functions (swallowing, gagging, tongue movement, voice, heart rate, breathing reflexes) are controlled by the <b>cranial nerves</b>. There are <b>12 pairs</b>, numbered with Roman numerals <b>I-XII</b>. The slides say they originate in the <b>pons and medulla</b> of the brain stem."],
+ ["t",{h:["Type","Meaning","Nerves"],r:[["Sensory","Carries feeling TO the brain","I, II, VIII"],["Motor","Carries commands FROM the brain to muscles","IV, VI, XI, XII"],["Mixed (both)","Sensory and motor; tied to breathing","III, V, VII, IX, X"]]}],
+ ["p","<b>Mnemonic</b> (first letters, in order): <b>On Old Olympus's Towering Top A Finn And German Viewed Some Hops</b> = Olfactory, Optic, Oculomotor, Trochlear, Trigeminal, Abducens, Facial, Auditory (vestibulocochlear), Glossopharyngeal, Vagus, Spinal accessory, Hypoglossal."],
+ ["t",{h:["#","Nerve","Type","Function","Exits skull through"],r:[
+  ["I","Olfactory","Sensory","Smell","Cribriform plate"],
+  ["II","Optic","Sensory","Vision","Optic canal"],
+  ["III","Oculomotor","Mixed","Most eye muscles; constricts the pupils","Superior orbital fissure"],
+  ["IV","Trochlear","Motor","Eye movement (superior oblique)","Superior orbital fissure"],
+  ["V","Trigeminal","Mixed","Muscles of the head and face, chewing; 3 branches (ophthalmic, maxillary, mandibular)","Superior orbital fissure, foramen rotundum, foramen ovale"],
+  ["VI","Abducens","Motor","Eye movement (lateral rectus)","Superior orbital fissure"],
+  ["VII","Facial","Mixed","Facial expression, taste, tear and salivary glands, mucous glands of the mouth and nose","Internal acoustic meatus"],
+  ["VIII","Vestibulocochlear (auditory)","Sensory","Hearing and balance","Internal acoustic meatus"],
+  ["IX","Glossopharyngeal","Mixed","Taste, tongue movement, swallowing, saliva, reflex control of blood pressure and breathing","Jugular foramen"],
+  ["X","Vagus","Mixed","Heart, lungs, pharynx, larynx, trachea, bronchi, GI tract","Jugular foramen"],
+  ["XI","Spinal accessory","Motor","Shoulder movement (sternocleidomastoid, trapezius)","Jugular foramen"],
+  ["XII","Hypoglossal","Motor","Tongue muscles (except palatoglossus), swallowing","Hypoglossal canal"]]}],
+ ["h","The big ones for breathing"],
+ ["ul",[
+  "<b>Vagus (X):</b> the <b>longest cranial nerve</b>. 'Vagus' means wandering: it runs from the brain stem down through the neck (in the carotid sheath with the internal jugular vein and common carotid artery) to the heart, lungs, airways, and gut. It runs the pharyngeal constrictor muscles and the larynx.",
+  "<b>Glossopharyngeal (IX):</b> 'glosso' = tongue, 'pharyngeal' = throat. Taste, swallowing, saliva, and <b>reflex control of blood pressure and breathing</b>. It runs the stylopharyngeus muscle.",
+  "<b>Spinal accessory (XI):</b> the ONLY cranial nerve that both <b>enters and exits the skull</b>.",
+  "<b>Hypoglossal (XII):</b> 'hypo' = under, 'glossal' = tongue. It runs every tongue muscle except palatoglossus (which the vagus handles)."]],
+ ["h","Afferent vs. efferent"],
+ ["ul",["<b>Afferent</b> = sensory: signals travel TOWARD the brain and spinal cord (A = Arrive).","<b>Efferent</b> = motor: signals travel AWAY from the brain to cause action (E = Exit).","<b>Association neurons</b> (interneurons) bridge the two; afferent and efferent neurons don't connect directly."]],
+ ["h","Clinical focus: the phrenic nerve"],
+ ["ul",[
+  "The <b>phrenic nerve</b> is NOT a cranial nerve. It's both <b>sensory and motor</b>, it controls the <b>diaphragm</b>, and it supports breathing.",
+  "It comes from the spinal column: the <b>ventral rami of the C3, C4, and C5 nerve roots</b>, part of the <b>cervical plexus</b>. ('C3, 4, 5 keeps the diaphragm alive.')",
+  "The <b>left</b> phrenic nerve passes the left subclavian artery, the aortic arch, the left auricle, and the left ventricle, then goes to the left half of the diaphragm.",
+  "The <b>right</b> phrenic nerve passes the superior vena cava, right atrium, right ventricle, and inferior vena cava, then goes through the <b>vena caval foramen</b> to the right half of the diaphragm."]],
+ ["pic","diaphragm"],
+ ["watch",["Phrenic is a SPINAL nerve (C3-C5), not cranial.","Sensory only: I, II, VIII. Motor only: IV, VI, XI, XII. Everything else is mixed.","XI = the only nerve that enters AND exits the skull."]],
+ ["key",["12 pairs, from the pons and medulla; sensory, motor, or mixed.","Mixed (breathing): III, V, VII, IX, X.","Vagus = longest; heart, lungs, airway, gut.","IX: taste, swallowing, BP and breathing reflexes.","Phrenic: ventral rami of C3, C4, C5; sensory + motor; diaphragm."]]
 ]}
 ];
 
-// quiz item: [question, CORRECT answer, wrong, wrong, wrong, explanation]
+// quiz item: [question, CORRECT answer, wrong answers..., explanation]  (2-4 options; True/False keeps its order)
 const QUIZ = [
-[ // 1
- ["Which structure splits the nasal cavity into left and right sides?","Nasal septum","Concha","Vestibule","Uvula","The septum (bone + cartilage) is the wall down the middle of the nose."],
- ["Where are the adenoids and the Eustachian tube openings?","Nasopharynx","Oropharynx","Laryngopharynx","Larynx","Naso- = nose. The nasopharynx is the top part of the throat, behind the nose."],
- ["Which is NOT a paranasal sinus?","Mandibular","Frontal","Ethmoid","Sphenoid","The four are frontal, sphenoid, ethmoid, and maxillary (FSEM)."],
- ["The vallecula is a landmark used when placing a breathing tube. Which part of the pharynx is it in?","Oropharynx","Nasopharynx","Laryngopharynx","Esophagus","The oropharynx runs from the soft palate to the top of the epiglottis, and the vallecula sits there."],
- ["Breathing briefly pauses during a swallow. What is this called?","Deglutition apnea","Dysphagia","Valsalva maneuver","Laryngospasm","Deglutition = swallowing. Apnea = no breathing."],
- ["Which structure marks the dividing line between the upper and lower airway?","Larynx","Pharynx","Trachea","Carina","Upper airway = above the larynx. Lower airway = from the trachea down."],
- ["The pharynx runs from the base of the skull down to which cartilage?","Cricoid","Thyroid","Epiglottis","Arytenoid","It ends at the cricoid, where the laryngopharynx becomes the esophagus."]
+[ // 1 upper airway structures
+ ["The nasal conchae are thin bones that extend into the nasal cavity and increase its surface area. What is another name for these structures?","The turbinates","The hyoid","The maxillae","The frontal processes","Conchae = turbinates. They add surface area to warm, humidify, and filter air."],
+ ["Which concha is the largest?","Inferior","Middle","Superior","They are all the same size","The inferior concha is largest and does most of the filtering and humidifying. The superior is smallest and protects the smell tissue."],
+ ["The intrinsic muscles of the tongue include which of the following?","The inferior longitudinal muscles","The frenulum","The genioglossus muscles","The hyoglossus muscle","Intrinsic (inside the tongue): superior and inferior longitudinal, transverse, vertical. Genioglossus and hyoglossus are extrinsic. The frenulum isn't a muscle."],
+ ["Which tongue muscles move the tongue in and out and side to side?","Extrinsic muscles","Intrinsic muscles","Pharyngeal constrictors","Infrahyoid muscles","Extrinsic tongue muscles (genioglossus, hyoglossus, styloglossus, palatoglossus) move the tongue. Intrinsic muscles change its shape."],
+ ["Which of the following structures is a part of Waldeyer's ring?","The pharyngeal tonsils (adenoids)","The palatine arches","The Eustachian tubes","The palatopharyngeal arch","Waldeyer's ring = adenoids, 2 tubal tonsils, 2 palatine tonsils, lingual tonsils."],
+ ["During swallowing, the soft palate is tensed by the tensor palatini and then elevated by the levator palatini to close the:","Nasopharynx","Larynx","Oropharynx","Laryngopharynx","Lifting the soft palate seals off the nasopharynx so food can't go up into the nose."],
+ ["The bony portions of the jaw behind the teeth that hold the tooth sockets are known as the:","Alveolar ridges","Uvula","Partial septum","Vestibule","Alveolar ridges hold the tooth sockets. 'Alveolus' means small cavity."],
+ ["How many permanent teeth does an adult have?","32","20","28","36","Adults have 32 permanent teeth. Children have 20 deciduous teeth."],
+ ["The space between the lips, cheeks, gums, and teeth is the:","Vestibule","Vallecula","Piriform recess","Nasal vestibule","In the mouth, the vestibule is the space outside the teeth."],
+ ["Which arch is the OUTER (front) palatine arch?","Palatoglossal arch","Palatopharyngeal arch","Aryepiglottic fold","Interarytenoid fold","Palatoglossal = outer, goes to the tongue. Palatopharyngeal = inner. The palatine tonsils sit between them."],
+ ["Which is NOT a paranasal sinus?","Mandibular","Frontal","Ethmoid","Sphenoid","The four paranasal sinuses are frontal, sphenoid, ethmoid, and maxillary."],
+ ["Which is a function of the paranasal sinuses?","Lighten the weight of the head","Gas exchange","Absorb oxygen","Make surfactant","Sinuses lighten the head, give the voice resonance, and make mucus."],
+ ["The nasal septum is made of:","Bone and cartilage","Only cartilage","Only bone","Smooth muscle","The septum is a partition of bone and cartilage that splits the nose left and right."],
+ ["The adenoids and the Eustachian tube openings are found in the:","Nasopharynx","Oropharynx","Laryngopharynx","Larynx","The nasopharynx runs from the back of the nasal cavity to the soft palate."],
+ ["The vallecula epiglottica is an important landmark used when:","Placing a breathing tube into the trachea","Taking a sputum sample","Treating a nosebleed","Inserting a nasal trumpet","The curved laryngoscope blade tip sits in the vallecula during intubation."],
+ ["The pharynx extends from the base of the skull to the:","Cricoid cartilage","Thyroid cartilage","Carina","Hyoid bone","At the cricoid, the laryngopharynx becomes the esophagus."],
+ ["The pharyngeal constrictor muscles are innervated by which nerve?","Vagus (CN X)","Glossopharyngeal (CN IX)","Hypoglossal (CN XII)","Facial (CN VII)","The circular constrictors are run by the vagus. The stylopharyngeus is the one run by CN IX."],
+ ["Which muscle opens and closes the Eustachian tubes to equalize middle ear pressure?","Salpingopharyngeus","Stylopharyngeus","Genioglossus","Cricothyroid","The salpingopharyngeus (a longitudinal pharynx muscle, CN X) also works the Eustachian tubes."],
+ ["The piriform recess is an important anatomic marker for:","Cancer staging","Intubation depth","Sinus drainage","Fetal lung maturity","The piriform recesses sit beside the larynx opening in the laryngopharynx and are used in cancer staging."],
+ ["The brief pause in breathing during a swallow is called:","Deglutition apnea","Dysphagia","Valsalva maneuver","Laryngospasm","Deglutition = swallowing. Apnea = no breathing."]
 ],
-[ // 2
- ["Gas exchange at the cellular level (O2 delivered, CO2 removed) is called:","Respiration","Breathing","Ventilation","Inspiration","In this course respiration means the cell-level part."],
- ["A patient's air is being moved in and out by a machine. Which term fits best?","Ventilation","Respiration","Perfusion","Aspiration","Ventilation = mechanical movement of air in and out."],
- ["Breathing is best defined as:","Moving air into and out of the body","Oxygen entering body cells","Mechanical movement of air only","Carbon dioxide leaving the cells","Breathing is the movement of air. The cell part is respiration."],
- ["Which statement is true about breathing, respiration, and ventilation?","They are not interchangeable in clinical practice","They all mean the same thing","Ventilation always means cell-level gas exchange","Respiration means moving air in and out","The lecture stresses these are three different things."],
- ["What is the main muscle of breathing?","Diaphragm","Trachealis","Cricothyroid","Uvula","The diaphragm is the dome-shaped muscle under the lungs."]
+[ // 2 breathing vs respiration
+ ["Gas exchange at the cellular level, by which oxygen is made available to cells and CO2 is removed, is called:","Respiration","Breathing","Ventilation","Inspiration","In this course, respiration = the cell-level gas exchange."],
+ ["The mechanical movement of air into and out of the body is:","Ventilation","Respiration","Perfusion","Diffusion","Ventilation = mechanical movement of air."],
+ ["Breathing is defined as:","Moving air into and out of the body","Gas exchange at the cells","Blood flow through the lungs","Carbon dioxide leaving the cells","Breathing = inhaling and exhaling."],
+ ["True or false? The terms breathing, respiration, and ventilation are interchangeable.","False","True","They are NOT interchangeable. Each means something different."],
+ ["Which statement about a patient on a ventilator is correct?","They are being ventilated, and their cells are still carrying out respiration","They are not carrying out respiration","They are breathing on their own","Ventilation and respiration mean the same thing here","The machine ventilates; the cells still exchange gases."],
+ ["The conducting airways:","Carry air but do not exchange gas","Are the main site of gas exchange","Include only the upper airway","Begin at the alveoli","Conducting airways run from the nose to the terminal bronchioles and only carry air."],
+ ["Gas exchange occurs in the:","Respiratory zone","Conducting zone","Nasopharynx","Trachea","Respiratory bronchioles, alveolar ducts, and alveoli."],
+ ["What is the main muscle of breathing?","Diaphragm","Trachealis","Cricothyroid","Sternocleidomastoid","When the diaphragm contracts and flattens, air flows in."],
+ ["Which is a SIGN (not a symptom)?","Blood pressure","Feeling faint","Feeling hot","Feeling short of breath","A sign is objective and measurable. A symptom is reported by the patient."],
+ ["A symptom is:","A subjective measure reported by the patient","An objective, measurable finding","Always a lab value","The same as a sign","Example: the patient says they feel hot."]
 ],
-[ // 3
- ["Which structure traps large particles in the nose?","Vibrissae","Cilia","Goblet cells","Alveolar macrophages","Vibrissae (nose hairs) catch big particles. Cilia are lower down and sweep mucus."],
- ["What do the nasal conchae (turbinates) do?","Add surface area to warm and humidify air","Make the voice louder","Close the airway when swallowing","Make surfactant","More surface area means more contact with the warm, moist lining."],
- ["In the mucociliary escalator, where do the cilia beat?","In the thin sol layer","In the gel layer","In the lamina propria","Inside the goblet cells","Cilia sit in the watery sol layer and push the gel layer along."],
- ["The isothermic saturation boundary is the point where inhaled air:","Reaches body temperature and is fully humidified","Splits into two bronchi","Enters the alveoli","Loses all its oxygen","Iso = equal, thermic = heat. About 2-3 generations below the carina."],
- ["What happens to the isothermic saturation boundary with mouth breathing or cold air?","It moves lower in the airway","It moves up into the nose","It disappears","Nothing changes","The nose isn't doing the work, so the airway has to condition the air farther down."],
- ["Which list gives the three jobs the nose does to inhaled air?","Filters, warms, humidifies","Cools, dries, speeds up","Filters, cools, dries","Warms, dries, speeds up","F-W-H: filter, warm, humidify."]
+[ // 3 filter, warm, humidify
+ ["In addition to providing sensory receptors for smell and aiding in speech, the nose:","Warms, humidifies, and filters the incoming air","Removes carbon dioxide from the body","Is lined with simple squamous epithelium","Absorbs oxygen from the air","The nose conditions air. Gas exchange happens in the alveoli."],
+ ["Hair-like structures that capture large particles, keep them out of the airways, and are visible to the naked eye are called:","Vibrissae","Mucosal filaments","Cilia","Follicular","Vibrissae are the visible nose hairs. Cilia are microscopic."],
+ ["The mucus secreted by the mucous membranes of the nose has two layers. The lower layer is the:","Sol layer","Bronchial mucosa","Olfactory mucosa","Gel layer","Sol = lower, watery; the cilia beat there. Gel = upper, sticky."],
+ ["The point at which gas temperature and humidity remain constant in the tracheobronchial tree is called the:","Isothermic saturation boundary","Humidification gradient","Heated humidification point","Airway humidification boundary","At the ISB, air is at 37 C and fully saturated."],
+ ["At the isothermic saturation boundary, inspired air is:","At body temperature and fully saturated with water vapor","Cold and dry","At room temperature","Free of oxygen","Below the ISB, temperature and humidity stay constant."],
+ ["What happens to the isothermic saturation boundary with mouth breathing or cold, dry air?","It shifts lower in the airway","It moves up into the nose","It disappears","Nothing changes","The nose isn't conditioning the air, so the airway has to do it farther down."],
+ ["Where do the cilia sit and beat?","In the sol layer","In the gel layer","In the lamina propria","On top of the gel layer","The watery sol layer lets the cilia move freely."],
+ ["Airway mucus is made mostly of:","Water and mucins","Surfactant","Keratin","Red blood cells","Mucins are sticky, sugar-coated proteins from goblet cells and submucosal glands."],
+ ["Which cells secrete the mucins that make up the mucus layer?","Goblet cells and submucosal glands","Type I cells","Alveolar macrophages","Fibroblasts","Goblet cells and submucosal glands make the mucus."],
+ ["The process of moving trapped toxins and debris up and out of the lungs is called:","The mucociliary escalator","The Valsalva maneuver","Deglutition apnea","Bronchial lavage","Cilia beat in a wave to carry mucus up, also called mucociliary clearance."],
+ ["How do the nasal conchae help condition air?","They add surface area and create turbulence so air touches more warm, moist lining","They absorb oxygen","They make surfactant","They close the nasopharynx during swallowing","More surface and swirling air means better warming, humidifying, and filtering."],
+ ["Which is a cause of a dry nose?","Antihistamines and decongestants","Nasal polyps","Sinusitis","Excess mucus","Also hot or cold dry air and Sjogren syndrome."]
 ],
-[ // 4
- ["What lines the first third of the nasal cavity?","Stratified squamous epithelium","Pseudostratified ciliated columnar","Simple squamous","Cuboidal","The front of the nose takes the most wear, so it has a tough layered lining."],
- ["What lines the nasopharynx?","Pseudostratified ciliated columnar epithelium","Stratified squamous","Simple squamous","Cuboidal","Same cleaning lining as most of the airway."],
- ["What lines the laryngopharynx?","Nonciliated stratified squamous","Ciliated columnar","Cuboidal","Simple squamous","Food passes through here, so it's a tough layered lining."],
- ["Why is it called 'pseudostratified'?","It's one layer that looks layered because nuclei sit at different heights","It has many true layers","It has no nuclei","It is made of flat cells","Pseudo = false. It fakes looking layered."],
- ["What do goblet cells do?","Make mucus","Beat to move mucus","Make surfactant","Eat bacteria","Goblet cells make mucus. Cilia move it."],
- ["Keratinized epithelium is best described as:","Dry, tough, abrasion-resistant surface","A wet moist lining","One layer of flat cells","A lining covered in cilia","Keratin is the same protein as in skin and nails."]
+[ // 4 upper airway histology
+ ["What lines the first third of the nasal cavity?","Stratified squamous epithelium","Pseudostratified ciliated columnar epithelium","Simple squamous epithelium","Cuboidal epithelium","The entrance takes the most wear, so it has a tough layered lining."],
+ ["What lines the remaining two-thirds of the nasal cavity?","Pseudostratified columnar ciliated epithelium with goblet cells","Stratified squamous epithelium","Simple squamous epithelium","Keratinized epithelium","This is the cleaning lining: goblet cells make mucus, cilia sweep it."],
+ ["What lines the nasopharynx?","Pseudostratified ciliated columnar epithelium","Nonciliated stratified squamous","Simple squamous","Cuboidal","The nasopharynx carries air only, so it has the cleaning lining."],
+ ["The laryngopharynx is lined with:","Nonciliated stratified squamous epithelium","Pseudostratified ciliated columnar epithelium","Simple squamous epithelium","Cuboidal epithelium","Food rubs through here, so it needs a tough layered lining."],
+ ["Epithelium with one layer of cells that looks like more than one layer because of where the nuclei sit is:","Pseudostratified columnar epithelium","Stratified squamous epithelium","Simple squamous epithelium","Cuboidal epithelium","Pseudo = false. It fakes being layered."],
+ ["Epithelium with dead squamous cells and lots of keratin, acting as a dry covering that withstands severe abrasion, is:","Keratinized epithelium","Nonkeratinized epithelium","Ciliated epithelium","Pseudostratified epithelium","Also called cornified epithelium."],
+ ["Nonkeratinized stratified squamous epithelium:","Serves as a wet lining that withstands moderate abrasion","Is a dry covering for severe abrasion","Is a single layer of flat cells","Is covered with cilia","Nonkeratinized = wet, moderate wear."],
+ ["Epithelium with cells taller than they are wide is:","Columnar","Cuboidal","Squamous","Stratified","Columnar cells look like rows of columns."],
+ ["What do goblet cells do?","Secrete mucus","Beat to move mucus","Make surfactant","Exchange gases","Goblet cells make mucus. Cilia move it."],
+ ["Smell receptor cells are found in the:","Olfactory epithelium on the roof of the nasal cavity","Floor of the nasal cavity","Vestibule of the mouth","Laryngopharynx","They sit about 7 cm in, on the roof."]
 ],
-[ // 5
- ["First aid for an ANTERIOR nosebleed:","Sit up, lean forward, pinch the nose for 5-10 minutes","Lie flat and tilt the head back","Pack the nose with gauze and leave it","Blow the nose hard","Leaning forward keeps blood out of the throat. Pinching puts pressure on the septum."],
- ["Which nosebleed should NOT be treated by pinching?","Posterior","Anterior","One caused by nose-picking","One caused by dry air","Posterior bleeds come from larger vessels in the back of the nose, so pinching won't reach them."],
- ["Oral thrush is caused by:","Candida albicans","Streptococcus pneumoniae","Parainfluenza virus","RSV","Thrush is a yeast (fungal) infection."],
- ["Ankyloglossia is:","Tongue-tie from a short or thick frenulum","Difficulty swallowing","Cold-stimulus headache","A swollen uvula","Ankylo = stiff, glossa = tongue."],
- ["Quinsy refers to:","A peritonsillar abscess that pushes the uvula to one side","A middle ear infection","Inflammation of the sinuses","A nosebleed from the septum","It's an emergency needing IV antibiotics and drainage."],
- ["Nostrils widening with each breath, especially in a newborn, is called:","Nasal flaring, a sign of respiratory distress","Alar collapse","Nasal polyps","Anosmia","Flaring means the baby is working hard to breathe."],
- ["Anosmia means:","Loss of the sense of smell","Reduced sense of smell","Increased sense of smell","A nosebleed","an- = without, osme = smell."]
+[ // 5 upper airway conditions
+ ["Which type of nosebleed is most common?","Anterior","Posterior","Septal posterior","Sinus","Anterior nosebleeds come from a vessel on the nasal septum."],
+ ["Posterior nosebleeds come from:","Larger vessels in the back of the nasopharynx","A vessel on the front of the septum","The sinuses","The nasal vestibule","They're more likely in the elderly."],
+ ["Nosebleeds are most often seen in which age groups?","Children 2-10 and adults 50-80","Teens 13-19 only","Adults 20-40","Infants under 1","Also more common in the morning and in winter."],
+ ["Which statement about hypertension and nosebleeds is correct?","It may aggravate a nosebleed but usually is not the initial cause","It is the most common cause","It never affects nosebleeds","It only causes posterior nosebleeds","High blood pressure can make bleeding worse but doesn't start it."],
+ ["First aid for an ANTERIOR nosebleed:","Sit up, lean forward, pinch the nose for 5-10 minutes","Lie flat and tilt the head back","Pinch the nose for 30 seconds","Blow the nose hard","Leaning forward keeps blood out of the throat."],
+ ["Which medication may cause an anterior nosebleed?","Warfarin","Albuterol","Insulin","Amoxicillin","Blood thinners (warfarin, heparin, DOACs), NSAIDs, aspirin, and cocaine."],
+ ["Nasal flaring is most commonly used as an assessment in:","Newborns","Elderly adults","Athletes","Pregnant women","It's a sign of respiratory distress."],
+ ["Nasal polyps are:","Noncancerous, bead-shaped growths","Cancerous tumors","Blood clots","Bone spurs","Linked to inflammation, asthma, allergies, cystic fibrosis, and Churg-Strauss."],
+ ["The visible closing of the nostrils during breathing is:","Alar collapse","Nasal valve collapse","Nasal flaring","Epistaxis","Nasal valve collapse happens deeper, at the narrowest part of the nasal airway."],
+ ["The narrowest part of the nasal airway is the:","Nasal valve","Nasal vestibule","Nares","Choana","Nasal valve collapse happens here; linked to snoring and sleep apnea."],
+ ["Acute sinusitis lasts:","10 days to 8 weeks","1-2 days","6 months or more","Exactly 3 weeks","It can also be chronic."],
+ ["Oral thrush is caused by:","Candida albicans","Streptococcus pneumoniae","Parainfluenza virus","RSV","Thrush (oral candidiasis) is a fungal infection."],
+ ["Ankyloglossia is:","Tongue-tie from an unusually short or thick lingual frenulum","Difficulty swallowing","An ice cream headache","A swollen uvula","Usually diagnosed and treated in infants."],
+ ["Quinsy is:","A deviation of the uvula caused by a palatine tonsil infection","A middle ear infection","A nosebleed","An inflamed sinus","It's a medical emergency: IV antibiotics plus incision and drainage."],
+ ["A peritonsillar abscess is:","A tonsil infection that spreads and forms an abscess in the surrounding tissue","An infection of the middle ear","Swelling of the epiglottis","A fungal infection of the mouth","Peri = around the tonsil."],
+ ["Otitis media is an infection of the:","Middle ear","Sinuses","Tonsils","Larynx","Symptoms: pain, fever, bulging or red eardrum, fluid behind the eardrum."],
+ ["Forcibly exhaling against a closed airway to normalize middle-ear pressure is the:","Valsalva maneuver","Gag reflex","Deglutition apnea","Heimlich maneuver","It can also change heart rate and blood pressure."],
+ ["Upper airway edema should be regarded as:","Potentially life-threatening","Always harmless","A symptom only","Only a dental problem","Causes include allergy, trauma, infection, toxic gas, and hereditary angioedema."],
+ ["Dysphagia means:","Difficulty swallowing","Difficulty speaking","Loss of smell","Nosebleed","Causes include obstruction, muscle disease, and stroke."]
 ],
-[ // 6
- ["Which larynx cartilage is the ONLY one that completely encircles the airway?","Cricoid","Thyroid","Epiglottis","Arytenoid","The cricoid is the full ring. Thyroid is the largest."],
- ["Which muscle OPENS the glottis?","Posterior cricoarytenoid","Lateral cricoarytenoid","Transverse arytenoid","Thyroarytenoid","It's the only opener. The others close or change tension."],
- ["Which muscle tightens the vocal folds and raises pitch?","Cricothyroid","Thyroarytenoid","Posterior cricoarytenoid","Lateral cricoarytenoid","Cricothyroid = tight = higher pitch."],
- ["A spasm of the vocal cords is called:","Laryngospasm","Bronchospasm","Croup","Stridor","Larynx + spasm. Bronchospasm is the bronchiole muscles."],
- ["Which condition is a swollen epiglottis that can block the airway?","Epiglottitis","Croup","Laryngitis","Tonsillitis","Epiglottis + itis. It's an emergency."],
- ["Which is NOT a function of the larynx?","Gas exchange","Protecting the airway while swallowing","Making the voice","Keeping the airway open","Gas exchange happens in the alveoli."],
- ["Laryngeal edema is most commonly seen after:","Removal of an endotracheal tube","A nosebleed","Eating spicy food","A tooth extraction","The tube irritates the larynx and it swells."]
+[ // 6 larynx
+ ["Also known as inspiratory stridor, croup is an infection of the vocal cords, trachea, and/or bronchi. It is most often caused by:","Human parainfluenza viruses (HPIVs)","Group A streptococcal infections","Group B streptococcal infections","The Epstein-Barr virus","Croup can be viral or bacterial, but HPIVs are the most common cause."],
+ ["The larynx is located between which vertebrae?","C3 and C6","C1 and C2","T1 and T5","C6 and T1","It sits in the front of the neck, below the hyoid bone."],
+ ["The inlet of the larynx is called the:","Aditus","Glottis","Vallecula","Piriform recess","It's bordered by the epiglottis, the aryepiglottic folds, and the interarytenoid fold."],
+ ["Which laryngeal cartilage is the ONLY one that completely encircles the airway?","Cricoid","Thyroid","Epiglottis","Arytenoid","The cricoid is a full ring. The thyroid is the largest."],
+ ["The largest cartilage in the larynx is the:","Thyroid","Cricoid","Arytenoid","Cuneiform","Two rectangular laminae fused in the front."],
+ ["Which are the PAIRED cartilages of the larynx?","Arytenoid, corniculate, cuneiform","Thyroid, cricoid, epiglottis","Arytenoid, thyroid, cricoid","Epiglottis, cuneiform, cricoid","Single: thyroid, cricoid, epiglottis. Paired: arytenoid, corniculate, cuneiform."],
+ ["The corniculate cartilages are also known as the:","Cartilages of Santorini","Cartilages of Kohn","Cartilages of Lambert","Cartilages of Murphy","Small cone-shaped cartilages on top of the arytenoids."],
+ ["Pyramid-shaped cartilages with a vocal process and a muscular process are the:","Arytenoid cartilages","Cuneiform cartilages","Corniculate cartilages","Thyroid laminae","The vocal cord attaches to the vocal process."],
+ ["Which muscle abducts the vocal folds and opens the glottis?","Posterior cricoarytenoid","Lateral cricoarytenoid","Transverse arytenoid","Thyroarytenoid","It's the only muscle that opens the glottis."],
+ ["Which muscle tightens and thins the vocal folds to raise pitch?","Cricothyroid","Thyroarytenoid","Posterior cricoarytenoid","Oblique arytenoid","Tighter folds vibrate faster, so the pitch goes up."],
+ ["The thyroarytenoid muscle's primary action is to:","Relax the vocal ligaments","Open the glottis","Lift the hyoid","Tighten the vocal folds","It runs from the thyroid to the arytenoid."],
+ ["Which extrinsic muscle group lifts the hyoid and widens the esophagus during swallowing?","Suprahyoid group","Infrahyoid group","Pharyngeal constrictors","Intrinsic laryngeal muscles","Supra = above. They work with the stylopharyngeus."],
+ ["Which is NOT a function of the larynx?","Gas exchange","Protecting the airway during swallowing","Keeping the airway open","Vocalization","Gas exchange happens in the alveoli."],
+ ["Common causes of epiglottitis in adults include:","Streptococcus pneumoniae and groups A, B, and C strep","Candida albicans","RSV","Human parainfluenza virus","Epiglottitis is life-threatening because swelling can block the airway."],
+ ["Chronic laryngitis lasts longer than:","3 weeks","3 days","6 months","1 year","Causes: irritants, smoke, GERD, sinusitis, smoking, voice overuse."],
+ ["A common cause of airway obstruction after an endotracheal tube is removed is:","Laryngeal edema","Laryngospasm","Croup","Quinsy","Trauma from the tube causes fluid buildup in the larynx."],
+ ["Laryngospasm should not be confused with bronchospasm, which is:","Contraction of the muscles in the walls of the bronchioles","Spasm of the vocal cords","Swelling of the epiglottis","Inflammation of the larynx","Laryngospasm = vocal cords. Bronchospasm = bronchioles."],
+ ["Vocal cord dysfunction (VCD) is often misdiagnosed as:","Asthma","Croup","Pneumonia","Sinusitis","It's paroxysmal adduction of the cords. Treatment: speech therapy."],
+ ["The treatment of choice for vocal cord dysfunction is usually:","Speech therapy","Tracheostomy","Antibiotics","Surgery on the epiglottis","Diagnosis is confirmed by watching the vocal cords move directly."]
 ],
-[ // 7
- ["A flexible fiberoptic scope with a light and camera, passed into the trachea and bronchi, is a:","Bronchoscope","Stylet","Pilot balloon","Murphy eye","Broncho- = bronchus, -scope = tool for looking."],
- ["Bronchial lavage means:","Washing the airway with fluid and collecting it for testing","Removing a tumor","Placing a tube in the trachea","Suctioning the mouth","Lavage = washing."],
- ["Which is a use of bronchoscopy?","Take tissue samples","Measure blood pressure","Check hearing","Listen to the heart","Other uses: see the airways, lavage, help with intubation."],
- ["A bronchoscope usually enters through the:","Nose or mouth","Chest wall","Ear","Neck incision only","It follows the airway down."],
- ["A sputum culture is mainly used to look for:","Infection","Cancer","Fetal lung maturity","Heart failure","Culture grows germs."],
- ["Sputum cytology is mainly used to look for:","Cancer cells","Infection","Fractures","Allergies","Cyto = cell. It looks at the cells themselves."]
+[ // 7 bronchoscopy
+ ["Which of the following laboratory tests is used to detect some types of cancer or other lung conditions?","Sputum cytology","Arterial blood gases","Mucus cultures","Bronchoscopy","Cytology examines the cells. Culture looks for infection. Bronchoscopy is a procedure, not a lab test."],
+ ["A sputum culture is used to assess for:","Infection by bacteria or fungi","Cancer cells","Fetal lung maturity","Blood oxygen levels","Culture = grow the germs."],
+ ["Bronchoscopy uses:","A fiberoptic scope with a camera and light","An x-ray only","A blood test","A stethoscope","The scope can be flexible or rigid."],
+ ["A bronchoscope is passed through the:","Nose or mouth","Chest wall","Neck stoma only","Esophagus","It goes into the trachea, bronchi, and bronchioles."],
+ ["Washing an area of the lung with fluid and collecting it during bronchoscopy is:","Bronchial lavage","Biopsy","Tracheal aspiration","Intubation","Lavage = washing."],
+ ["Which is NOT a use of bronchoscopy?","Measuring blood pressure","Visualizing the airways","Taking tissue samples","Helping with endotracheal intubation","Bronchoscopy is for the airways."],
+ ["Sputum is mucus produced by the:","Submucosal glands and goblet cells of the lungs","Salivary glands","Type I alveolar cells","Sinuses only","Sputum comes from the lower airway."],
+ ["Which solution can be given as an aerosol to stimulate a cough for a sputum sample?","Hypertonic saline","Surfactant","Lidocaine","Sterile water only","Other ways: ask the patient to cough, tracheal aspiration, bronchoscopy."],
+ ["Which is a way to collect a sputum sample?","Tracheal aspiration","Arterial puncture","Lumbar puncture","Urine sample","Also coughing, hypertonic saline aerosol, and bronchoscopy."]
 ],
-[ // 8
- ["Which artificial airway is for UNCONSCIOUS patients only?","Oropharyngeal airway","Nasopharyngeal airway","Tracheostomy tube","Supraglottic airway","A conscious patient would gag on an OPA."],
- ["The 'nasal trumpet' is another name for the:","Nasopharyngeal airway","Oropharyngeal airway","Laryngeal mask airway","Tracheostomy tube","It's a soft tube with a flared end through the nose."],
- ["A tracheostomy tube is placed through the:","Stoma in the neck","Mouth","Nose","Ear","Stoma = the surgical opening."],
- ["Which laryngoscope blade is curved?","Macintosh","Miller","Guedel","Berman","Macintosh = curved. Miller = straight."],
- ["Supraglottic airways such as the LMA are used when:","Intubation or bag-mask ventilation fails","The patient is awake and eating","A tracheostomy is already in place","The patient needs a nosebleed treated","They sit above the vocal cords to allow bag ventilation."],
- ["What is a stylet?","A thin rod inside the ETT to stiffen and guide it","A balloon that seals the airway","A hole near the tube tip","A suction port","It helps steer the tube during placement."],
- ["Which is NOT a reason to use an artificial airway?","Treating a broken arm","Relieving an obstruction","Allowing suctioning","Preventing aspiration","Artificial airways are for airway and ventilation problems."]
+[ // 8 artificial airways
+ ["Which oral airway has one internal tube-like passage that allows for air movement?","The Guedel airway","The Berman airway","The Abducens airway","The Ovassapian airway","Guedel = one internal tube. Berman = two side channels."],
+ ["The Berman airway has:","Two lateral air channels or grooves","One internal tube-like passage","An enclosed upper channel and open lower channel","A cuff","Air passes along the sides."],
+ ["Which airway has a closed upper portion and a curved open portion and is used during intubation and bronchoscopy?","Ovassapian airway","Guedel airway","Berman airway","Nasal trumpet","The scope or ETT fits inside the open central portion."],
+ ["The Williams airway intubator has an enclosed upper channel and an open lower channel. It is often used as:","An aid in fiberoptic intubation","A long-term airway","A nasal airway","A tracheostomy replacement","It guides the scope or tube."],
+ ["Oropharyngeal airways are used to maintain a patent airway in a patient who is:","Unconscious","Fully awake","Eating","Talking","A conscious patient would gag. The OPA keeps the tongue from blocking the airway."],
+ ["An oropharyngeal airway has a flange that rests against the:","Teeth","Nostrils","Vocal cords","Carina","The curved body goes over the tongue."],
+ ["Nasopharyngeal airways are also called:","Nasal trumpets","Guedel airways","Supraglottic airways","Stoma tubes","Soft, flexible tubes with a flared end."],
+ ["Supraglottic airways such as the LMA and SALT are used to:","Deliver manual ventilation with a resuscitation bag","Replace the trachea","Suction the sinuses","Treat nosebleeds","Used in place of intubation, or when intubation or bag-mask ventilation fails."],
+ ["A thin, flexible rod placed inside an endotracheal tube to give it stability is a:","Stylet","Laryngoscope","Pilot balloon","Murphy eye","It shapes and stiffens the tube during intubation."],
+ ["What are the three parts of a laryngoscope?","Light source, handle, blade","Cuff, pilot balloon, connector","Stylet, tube, cuff","Scope, camera, suction","It's used to see the larynx during intubation."],
+ ["A Macintosh blade is:","Curved","Straight","Inflatable","Flexible","Miller = straight."],
+ ["The opening on the neck for a tracheostomy tube is the:","Stoma","Aditus","Nares","Glottis","-ostomy = a surgically made opening."],
+ ["When a tracheostomy tube is no longer needed, it may be:","Capped or replaced with a speaking valve","Left uncuffed forever","Converted to a nasal trumpet","Moved to the nose","This lets the patient breathe and speak through the upper airway."],
+ ["Which is NOT a reason to use an artificial airway?","Treat a sinus infection","Relieve an obstruction","Allow suctioning","Prevent aspiration","Artificial airways also provide a route for mechanical ventilation."]
 ],
-[ // 9
- ["Where does the trachea split into the left and right main stem bronchi?","Carina","Glottis","Vallecula","Acinus","Carina = keel. It's at about T5."],
- ["Which main stem bronchus is wider, shorter, and steeper?","Right","Left","Both are the same","Neither","That's why tubes and aspirated material slip into the right."],
- ["How many C-shaped rings does the trachea have?","16-20","6-8","30-40","2-4","The open side faces the back."],
- ["The right lung has ___ lobes and the left lung has ___.","3, 2","2, 3","3, 3","2, 2","The left lung is smaller to make room for the heart."],
- ["Terminal bronchioles (generations 16-19) mark the end of:","The conducting zone","The respiratory zone","The upper airway","The trachea","After them, gas exchange can start."],
- ["Which structure marks the start of the respiratory zone?","Acinus","Carina","Larynx","Main stem bronchus","The acinus is the cluster of respiratory bronchioles, ducts, and alveolar sacs."],
- ["The trachealis muscle is located:","Across the open back of the C-shaped rings","Around the vocal cords","In the diaphragm","In the alveolar wall","It closes the gap and helps force air out in a cough."]
+[ // 9 lower airway structures
+ ["True or false? The trachea extends until it splits into the main stem bronchi at the carina, which is at the level of the fifth thoracic vertebra, the second costal cartilage, and externally at the Angle of Louis.","True","False","The carina sits at T5, the 2nd costal cartilage, and the Angle of Louis (sternal angle)."],
+ ["Which structures provide alternate pathways between some bronchioles and their adjacent alveoli?","Canals of Lambert","Pores of Kohn","Alveolar ducts","Clara cells","Canals of Lambert = bronchiole to alveolus. Pores of Kohn = alveolus to alveolus."],
+ ["Openings between neighboring alveoli that provide alternate circulation of air are the:","Pores of Kohn","Canals of Lambert","Murphy eyes","Alveolar ridges","They let air move from one alveolus to the next."],
+ ["The trachea begins at about the level of:","C6","C1","T5","T10","It runs from below the larynx to the carina at T5."],
+ ["How many C-shaped cartilage rings does the trachea have?","16-20","6-8","30-40","2-4","They're made of hyaline cartilage."],
+ ["The open part of the tracheal C-rings faces:","The back (posterior)","The front (anterior)","The left side","The right side","The esophagus sits right behind it."],
+ ["The smooth muscle that completes the tracheal rings and constricts the trachea for a forceful cough is the:","Trachealis","Cricothyroid","Diaphragm","Stylopharyngeus","It sits in the membrane at the back of the rings."],
+ ["Which main stem bronchus is wider, shorter, and steeper?","Right","Left","Both are identical","Neither; they are symmetric","That's why aspiration and deep ETTs go right."],
+ ["The left main stem bronchus branches at an angle of about:","45-55 degrees","20-30 degrees","5-10 degrees","90 degrees","The right is 20-30 degrees."],
+ ["The branching of the trachea at the carina is which generation of the tracheobronchial tree?","First","Second","Tenth","Sixteenth","Lobar bronchi start generation 2."],
+ ["Where do the cartilage rings change into plate-like structures?","Lobar bronchi","Trachea","Main stem bronchi","Alveolar ducts","Lobar bronchi = generation 2."],
+ ["The bronchioles occur at which generations?","10-15","1-3","16-19","20-23","Under 1 mm, no cartilage."],
+ ["Terminal bronchioles occur at generations 16-19 and are about what diameter?","0.5 mm","5 mm","1 cm","0.02 mm","They're the end of the conducting zone."],
+ ["The respiratory zone begins at the level of the:","Acinus","Carina","Larynx","Lobar bronchi","The acinus is where terminal bronchioles change into respiratory bronchioles."],
+ ["Alveolar ducts are at generations:","24-27","20-23","28","10-15","Respiratory bronchioles 20-23, alveolar sacs 28."],
+ ["The estimated mean number of alveoli in an adult is:","480 million","48 million","4.8 billion","48,000","Range 274-790 million."],
+ ["How many lobes do the lungs have in total?","5","4","6","3","3 on the right, 2 on the left."]
 ],
-[ // 10
- ["Which alveolar cell makes surfactant?","Type II","Type I","Macrophage","Fibroblast","Type II cells also replace damaged type I cells."],
- ["Type I alveolar cells cover about what share of the alveolar surface?","95%","50%","5%","25%","They're flat, so gas crosses easily."],
- ["What lines the terminal bronchioles?","Cuboidal epithelium","Pseudostratified ciliated columnar","Stratified squamous","Simple squamous","Cilia and mucus cells disappear here."],
- ["Phosphatidylglycerol (PG) in amniotic fluid is a marker of:","Fetal lung maturity","Pneumonia","Asthma","Heart failure","PG shows the fetal lungs are making surfactant."],
- ["What do alveolar macrophages do?","Eat bacteria and particles","Make surfactant","Beat to move mucus","Make scar tissue","Macro = large, phage = eat."],
- ["Pores of Kohn are:","Openings between neighboring alveoli","Openings in the vocal cords","Holes in the ETT","Gaps in the nasal septum","They let air move between alveoli."],
- ["The main phospholipid in surfactant is:","DPPC (lecithin)","Keratin","Mucin","Collagen","DPPC = dipalmitoylphosphatidylcholine."]
+[ // 10 lower airway histology
+ ["_____ are cubical cells with a large number of mitochondria that secrete several proteins and are believed to help regulate pulmonary homeostasis in acute and chronic inflammation.","Club cells","Pores of Kohn","Type I cells","Type II cells","Club (Clara) cells are cuboidal secretory cells in the terminal bronchioles."],
+ ["Which of the following cells is NOT located in the alveolar epithelium?","Type IV cells, also known as hair cells","Type I cells, also called squamous pneumocytes","Type II cells, also known as granular pneumocytes","Type III cells, also known as brush cells","Only types I, II, and III exist in the alveolus."],
+ ["What is the trachea lined with?","Pseudostratified ciliated columnar epithelium","Stratified ciliated columnar epithelium","Cuboidal epithelium","Stratified squamous epithelium","Plus goblet cells."],
+ ["Club cells are also known as:","Clara cells","Brush cells","Goblet cells","Granular pneumocytes","Also called nonciliated nonmucous secretory cells."],
+ ["What happens to the lining at the terminal bronchioles?","Cilia and mucus cells disappear and the epithelium becomes cuboidal","It becomes stratified squamous","Goblet cells increase","It becomes keratinized","Club cells and canals of Lambert appear here."],
+ ["Type I alveolar cells:","Cover about 95% of the alveolar surface and are the main site of gas exchange","Make surfactant","Eat bacteria","Repair lung tissue","They're flat, so gas crosses easily."],
+ ["Which cells replace type I cells when they die?","Type II cells","Type III cells","Fibroblasts","Club cells","Type II cells then convert into type I cells."],
+ ["Type II cells are also known as:","Granular pneumocytes","Squamous pneumocytes","Brush cells","Clara cells","They make surfactant."],
+ ["Type III cells (brush cells) may have what function?","Chemoreceptor","Gas exchange","Making surfactant","Making mucus","Their function is unknown, but unmyelinated nerve cells are linked to them."],
+ ["Scavenger mononuclear phagocytes that remove foreign particles and bacteria from the alveolus are:","Alveolar macrophages","Fibroblasts","Club cells","Type I cells","They ingest and kill bacteria."],
+ ["The principal phospholipid in surfactant is:","Dipalmitoylphosphatidylcholine (DPPC), or lecithin","Phosphatidylglycerol only","Cholesterol","Keratin","Surfactant also contains SP-A, SP-B, SP-C, SP-D, and cholesterol."],
+ ["The concentration of phosphatidylglycerol (PG) in amniotic fluid predicts:","Neonatal lung maturity","Maternal blood pressure","Fetal heart rate","Infection","PG shows the fetal lungs are making surfactant."],
+ ["Surfactant prevents:","Alveolar collapse at low lung volumes","Infection","Bleeding","Mucus production","It keeps alveoli open."],
+ ["The thin layer of loose connective tissue in a mucous membrane is the:","Lamina propria","Basement membrane","Epithelium","Pleura","It holds blood vessels, nerves, and glands. In the lungs it connects to the parenchyma."],
+ ["Which tissue is part of the pulmonary interstitium?","Pulmonary capillary endothelium","Vocal cords","Tracheal cartilage","Nasal conchae","Also alveolar epithelium, basement membrane, and perivascular and perilymphatic tissue."],
+ ["Which cells play a role in lung repair and fibrosis?","Fibroblasts","Type I cells","Brush cells","Goblet cells","Too much fibroblast activity causes scarring."]
 ],
-[ // 11
- ["Which airways have NO cartilage?","Bronchioles","Main stem bronchi","Segmental bronchi","Trachea","Cartilage is gone at the bronchioles."],
- ["Cartilaginous airways include:","Trachea through subsegmental bronchi","Bronchioles and alveolar ducts","Only the trachea","Only the larynx","Bronchioles and alveolar ducts are the noncartilaginous ones."],
- ["Without cartilage, what controls whether a bronchiole stays open?","Smooth muscle","Skeletal muscle","The diaphragm only","Mucus","Contract = narrower. Relax = wider."],
- ["When the bronchiole muscles tighten and narrow the airway, it's called:","Bronchospasm","Laryngospasm","Atelectasis","Edema","Bronchus + spasm."],
- ["Where does cartilage disappear completely?","At the bronchioles","At the carina","At the larynx","At the lobar bronchi","It gets thinner and plate-like going down, then is gone."],
- ["The tracheal rings are shaped like:","A C, open at the back","An O, fully closed","A C, open at the front","Flat plates","The open back lets the esophagus expand when swallowing."]
+[ // 11 cartilaginous vs noncartilaginous
+ ["Which airways have NO cartilage?","Bronchioles and alveolar ducts","Main stem bronchi","Segmental bronchi","Trachea","Cartilage disappears at the bronchioles."],
+ ["The cartilaginous airways are:","Trachea, main stem, lobar, segmental, and subsegmental bronchi","Bronchioles and alveolar ducts","Only the trachea","Only the larynx","Bronchioles and alveolar ducts are noncartilaginous."],
+ ["At what level does cartilage completely disappear?","Bronchioles","Carina","Lobar bronchi","Alveoli","It thins going down and is gone at the bronchioles."],
+ ["Without supporting cartilage, what keeps the bronchioles open?","Smooth muscle activity","Skeletal muscle","Hyaline rings","Surfactant only","Contraction narrows them; relaxation widens them."],
+ ["Contraction of the bronchiole smooth muscle causes the airway to:","Constrict or collapse","Dilate","Grow cartilage","Exchange more gas","Relaxation causes bronchodilation."],
+ ["As intrapleural pressure rises in the chest, the bronchioles may:","Be squeezed and collapse","Grow larger","Gain cartilage","Make more surfactant","They have no cartilage to resist pressure."],
+ ["Bronchospasm is a contraction of the muscles in the walls of the:","Bronchioles","Vocal cords","Trachea","Esophagus","It happens where smooth muscle controls the airway."],
+ ["The bronchioles are surrounded by:","Spiral smooth muscles","C-shaped cartilage rings","Cartilage plates","Skeletal muscle","The muscle wraps around them in a spiral."]
 ],
-[ // 12
- ["Where should the tip of an ETT sit?","4-6 cm above the carina","At the vocal cords","In the right main stem","In the esophagus","Too high and it can pop out. Too low and it enters one bronchus."],
- ["If an ETT is pushed too deep, it usually ends up in the:","Right main stem bronchus","Left main stem bronchus","Esophagus","Pharynx","The right bronchus is wider and steeper."],
- ["A too-deep ETT can cause:","Right lung overinflation and left lung atelectasis","Both lungs overinflated","Right lung collapse only","A nosebleed","Only the right lung gets air, so the left lung collapses."],
- ["An ETT placed in the esophagus is:","Life-threatening, because air goes to the stomach","Normal placement","Safe if the cuff is inflated","Better for ventilation","The lungs get no air. Confirm placement with a chest x-ray."],
- ["Which is a reason for endotracheal intubation?","Allow mechanical ventilation and clear secretions","Treat a sore throat","Cure asthma","Replace the diaphragm","Other reasons: keep the airway open, prevent aspiration."],
- ["Why are uncuffed ETTs traditionally used in young children?","The narrowest part of the airway is at the cricoid and a cuff may cause stenosis","Their airways have no cartilage","Cuffs don't come in small sizes","Children don't need an airway seal","Cuffed pediatric tubes exist, but uncuffed is the traditional choice."]
+[ // 12 why intubate
+ ["The placement of an endotracheal tube to facilitate ventilation and the clearance of secretions is known as:","Endotracheal intubation","Tracheostomy","Bronchoscopy","Lavage","Endo = inside; a tube inside the trachea."],
+ ["Where should the tip of an endotracheal tube be positioned?","About 4-6 cm above the carina","At the vocal cords","In the right main stem bronchus","10 cm below the carina","Too high can slip out; too low enters a bronchus."],
+ ["If an ETT advances too far, it usually enters the:","Right main stem bronchus","Left main stem bronchus","Esophagus","Pharynx","The right is wider and steeper."],
+ ["An ETT in the right main stem bronchus causes:","Hyperinflation of the right lung and atelectasis of the left lung","Atelectasis of both lungs","Hyperinflation of the left lung","No change","Only the right lung gets air."],
+ ["Which is an indication for endotracheal intubation?","To prevent aspiration","To treat a nosebleed","To cure asthma","To measure sputum","Also airway patency and mechanical ventilation."],
+ ["An ETT placed in the esophagus is:","Life-threatening, because air goes to the stomach","Normal placement","Safe if the cuff is inflated","Preferred for children","It causes stomach distension and aspiration risk. Confirm with a chest x-ray."],
+ ["The 'size' of an endotracheal tube refers to its:","Internal diameter in mm","External diameter in mm","Length in cm","Cuff volume","A size 8 tube = 8 mm internal diameter."],
+ ["The recommended ETT size for adolescents and adults is:","7.0-9.0 cuffed","2.5-3.0 uncuffed","4.5-5.5 uncuffed","10-12 cuffed","Adolescents and adults get cuffed tubes."],
+ ["The recommended ETT size for a full-term infant is:","3.0-3.5 uncuffed","2.5-3.0 uncuffed","4.5-5.5 uncuffed","7.0-9.0 cuffed","Premature infants: 2.5-3.0."],
+ ["Why are uncuffed tubes traditionally used in young children?","The airway is narrowest at the cricoid, and a cuff may cause tracheal stenosis","Children don't need a seal","Cuffed tubes don't come in small sizes","Their tracheas have no cartilage","Cuffed pediatric tubes do exist."],
+ ["How is ETT placement confirmed?","Chest x-ray showing the radiopaque line","Sputum culture","Listening to the voice","Taste test","The radiopaque blue line shows on the film."]
 ],
-[ // 13
- ["The size printed on an ETT refers to its:","Internal diameter in mm","Outer diameter in mm","Length in cm","Cuff pressure","Adult sizes are about 7.0-9.0."],
- ["'IT' printed on an ETT means:","Implant tested (safe in living tissue)","Intubation technique","Inner tube","Infection tested","The plastic won't harm tissue."],
- ["'Z79' printed on an ETT means:","It meets the ANSI Z79 committee requirements","It is 79 mm long","It is a cuffed tube","It is for children only","It's a safety standard."],
- ["What is the Murphy eye?","A side hole near the tip that acts as a backup vent","The cuff","A depth mark","The pilot balloon","If the main opening blocks, air can still flow."],
- ["Why does an ETT have a radiopaque blue line?","It shows on a chest x-ray so the position can be checked","It marks the cuff","It shows the size","It's decoration","Radiopaque = shows up on x-ray."],
- ["What does the pilot balloon do?","Inflates the cuff and shows whether it's inflated","Suctions secretions","Connects to the ventilator","Marks the depth","Pilot = guide or indicator."],
- ["The standard connector size on adult ETTs is:","15 mm","5 mm","30 mm","2 mm","The standard fit lets any ETT attach to a ventilator or bag."]
+[ // 13 ETT markings
+ ["'IT' printed on an endotracheal tube means:","Implant tested","Intubation technique","Internal tube","Infection tested","It's safe in living tissue with no toxic effects."],
+ ["'Z79' printed on an ETT means:","It meets the American National Standards Institute Z79 committee requirements","It is 79 mm long","It is for size 7.9 patients","It is uncuffed","It's a safety standard."],
+ ["The Murphy eye is:","A hole near the tip that acts as a vent if the main opening is blocked","The cuff","The pilot balloon","A depth mark","It's opposite the bevel. Named for Francis Murphy."],
+ ["The radiopaque blue line on an ETT is used to:","See the tube's position on a chest x-ray","Mark the cuff","Show the size","Show where to cut","Radiopaque = shows up on x-ray."],
+ ["Why does an ETT have a left-facing bevel tip?","To improve visualization of the vocal cords","To make it cheaper","To fit the ventilator","To mark depth","The slanted tip helps you see past it during placement."],
+ ["How is the ETT cuff inflated?","Through the pilot valve and pilot balloon via the cuff inflation lumen","Through the Murphy eye","Through the 15 mm connector","It inflates by itself","The pilot balloon outside shows whether the cuff is inflated."],
+ ["A leak around the ETT cuff increases the risk of:","Microaspiration and pneumonia","Nosebleed","Tracheal agenesis","Croup","The cuff should seal the airway."],
+ ["The subglottic suction port is:","An extra opening above the cuff for suctioning","The main opening at the tip","The connector to the ventilator","The pilot balloon","It suctions secretions pooling above the cuff."],
+ ["The standard ETT connector size is:","15 mm","5 mm","22 mm","8 mm","Standardized so tubes always fit a ventilator or bag."],
+ ["Depth marks on an ETT are in:","Centimeters","Millimeters of diameter","Inches","Milliliters","They're used to check placement depth."],
+ ["Modern ETTs are made of:","Polyvinyl chloride (PVC)","Rubber","Metal","Glass","Flexible, with an embedded radiopaque line."]
 ],
-[ // 14
- ["Which is the correct order?","Nose, pharynx, larynx, trachea, bronchi, bronchioles, alveoli","Nose, larynx, pharynx, trachea, bronchi, alveoli, bronchioles","Pharynx, nose, larynx, trachea, alveoli, bronchi, bronchioles","Nose, pharynx, trachea, larynx, bronchi, bronchioles, alveoli","Throat first, then the voice box, then the windpipe."],
- ["Right after the larynx comes the:","Trachea","Pharynx","Carina","Bronchiole","Larynx, then trachea, then carina."],
- ["Which comes right after the main stem bronchi?","Lobar bronchi","Bronchioles","Alveoli","Trachea","Main stem, lobar, segmental, subsegmental."],
+[ // 14 nose to alveoli
+ ["Which is the correct order of air flow?","Nose, pharynx, larynx, trachea, bronchi, bronchioles, alveoli","Nose, larynx, pharynx, trachea, bronchi, alveoli, bronchioles","Pharynx, nose, larynx, trachea, alveoli, bronchi, bronchioles","Nose, pharynx, trachea, larynx, bronchi, bronchioles, alveoli","The pharynx comes before the larynx; bronchi before bronchioles."],
+ ["What comes right after the larynx?","Trachea","Pharynx","Carina","Bronchioles","Larynx, then trachea, then carina."],
+ ["What comes right after the main stem bronchi?","Lobar bronchi","Bronchioles","Alveoli","Trachea","Main stem, lobar, segmental, subsegmental."],
+ ["Which comes right after the subsegmental bronchi?","Bronchioles","Lobar bronchi","Alveolar ducts","Carina","The last cartilage airways lead to the bronchioles."],
  ["What comes right after the alveolar ducts?","Alveolar sacs","Terminal bronchioles","Segmental bronchi","Carina","Ducts, then sacs, then alveoli."],
  ["The last structure of the conducting zone is the:","Terminal bronchioles","Alveolar ducts","Alveoli","Respiratory bronchioles","Gas exchange starts after the terminal bronchioles."],
- ["Which structure is shared by the air path and the food path?","Pharynx","Trachea","Bronchiole","Alveolus","Air and food both pass through the throat."]
+ ["Which structure is shared by the air path and the food path?","Pharynx","Trachea","Bronchiole","Alveolus","Air and food both pass through the throat."],
+ ["Which is the correct order?","Terminal bronchioles, respiratory bronchioles, alveolar ducts, alveolar sacs","Alveolar sacs, alveolar ducts, terminal bronchioles, respiratory bronchioles","Respiratory bronchioles, terminal bronchioles, alveolar sacs, alveolar ducts","Alveolar ducts, terminal bronchioles, alveolar sacs, respiratory bronchioles","Terminal (16-19), respiratory (20-23), ducts (24-27), sacs (28)."]
 ],
-[ // 15
- ["Cough with sputum for 3 or more months describes:","Chronic bronchitis","Emphysema","Pneumonia","Asthma","Bronchitis = inflamed bronchi, chronic = long-lasting."],
- ["Destroyed alveolar walls and lost elastic recoil is:","Emphysema","Chronic bronchitis","Bronchiolitis","Pulmonary edema","Emphysema is a COPD type."],
- ["Fluid in the airways from heart failure, kidney failure, or high altitude is:","Pulmonary edema","Pneumonia","Bronchiectasis","Tracheomalacia","Edema = swelling with fluid. Pneumonia is an infection."],
- ["Bronchiolitis in young children is often caused by:","RSV","Candida albicans","Smoking","Cystic fibrosis","RSV = respiratory syncytial virus."],
- ["An abnormal opening between the trachea and esophagus is a:","Tracheoesophageal fistula","Tracheomalacia","Tracheal agenesis","Tracheal stenosis","Fistula = abnormal pipe between two organs."],
- ["Weak, floppy tracheal walls are called:","Tracheomalacia","Tracheal stenosis","Tracheal agenesis","Epistaxis","-malacia = softening."],
- ["A severe inflammatory lung injury from pneumonia, sepsis, or bleeding is:","ARDS","COPD","Asthma","Croup","Acute Respiratory Distress Syndrome."],
- ["COPD is best described as:","A preventable airflow limitation from noxious particles or gases","A lung infection","A nose condition","A reversible allergy only","It includes chronic bronchitis and emphysema."]
+[ // 15 lower airway conditions
+ ["Which condition is a type of COPD characterized by a chronic cough and sputum production for 3 or more months?","Chronic bronchitis","Emphysema","Dyspnea","Pulmonaria","Chronic bronchitis = airway inflammation with mucus."],
+ ["Which term describes the condition where the alveolar walls are worn away until the alveolus is more than 1 cm in diameter?","A pulmonary bulla or bleb","An acinus","The pulmonary parenchyma","An alveolar sac","Bullae come from emphysema."],
+ ["Emphysema is characterized by:","Alveolar wall destruction without fibrosis and loss of elastic recoil","Cough with sputum for 3 months","Fluid in the airways","Infection of the bronchioles","It's a type of COPD."],
+ ["Bronchiolitis is common in children and often caused by:","Respiratory syncytial virus (RSV)","Candida albicans","Smoking","Cystic fibrosis","It's an infection of the bronchioles."],
+ ["ARDS can result from indirect lung injury such as:","Sepsis or severe bleeding","Nasal polyps","Tongue-tie","Otitis media","Direct injury example: pneumonia."],
+ ["Asthma is characterized by:","Chronic airway inflammation and variable expiratory airflow limitation","Alveolar wall destruction","Fluid from heart failure","A missing trachea","Symptoms: wheezing, dyspnea, chest tightness, cough."],
+ ["Thickening of the bronchial walls due to inflammation and infection, often secondary to cystic fibrosis, is:","Bronchiectasis","Bronchiolitis","Tracheomalacia","Emphysema","-ectasis = widening and damage of the bronchi."],
+ ["Fluid in the airways from heart failure, kidney failure, or high altitude that may cause frothy or blood-tinged mucus is:","Pulmonary edema","Pneumonia","Asthma","Chronic bronchitis","Edema = fluid. Pneumonia = infection."],
+ ["Pneumonia can be caused by:","Bacteria, viruses, or fungi","Only bacteria","Only smoking","Only allergies","It can affect one or both lungs."],
+ ["An abnormal opening between the trachea and the esophagus is a:","Tracheoesophageal fistula (TEF)","Tracheomalacia","Tracheal stenosis","Tracheal agenesis","It often occurs with esophageal atresia."],
+ ["Weakness and limpness of the tracheal walls is:","Tracheomalacia","Tracheal stenosis","Tracheal agenesis","Bronchiectasis","-malacia = softening."],
+ ["An infant born without a trachea has:","Tracheal agenesis","Tracheal stenosis","Tracheomalacia","Bronchiolitis","Agenesis = never formed. Atresia = badly underdeveloped."],
+ ["COPD is best described as:","A preventable disease with airflow limitation, usually from noxious particles or gases","A lung infection","A nose condition","A fully reversible allergy","It includes chronic bronchitis and emphysema."]
 ],
-[ // 16
- ["Which is the longest cranial nerve?","Vagus (X)","Optic (II)","Facial (VII)","Hypoglossal (XII)","Vagus means wandering. It runs from the brain to the belly."],
- ["Which nerve controls the diaphragm, and what are its roots?","Phrenic nerve, C3-C5","Vagus nerve, C1-C2","Phrenic nerve, T1-T5","Glossopharyngeal nerve, C6-C8","C3, 4, 5 keep the diaphragm alive."],
+[ // 16 cranial nerves
+ ["Which nerve originates in the spinal column from the ventral rami of the C3, C4, and C5 nerve roots, innervates the diaphragm, and supports breathing?","Phrenic nerve","Spinal accessory nerve","Trigeminal nerve","Hypoglossal nerve","The phrenic nerve is both sensory and motor."],
+ ["According to the slides, the 12 cranial nerves originate in the:","Pons and medulla","Spinal cord","Cerebellum","Cervical plexus","The brain stem."],
+ ["Which is the longest cranial nerve?","Vagus (X)","Optic (II)","Facial (VII)","Hypoglossal (XII)","Vagus means wandering. It runs from the brain stem to the gut."],
  ["Which cranial nerves are sensory only?","I, II, VIII","IV, VI, XI, XII","III, V, VII, IX, X","IX and X","Smell, vision, hearing and balance."],
  ["Which cranial nerves are motor only?","IV, VI, XI, XII","I, II, VIII","III, V, VII, IX, X","I, V, IX","Eye movement (IV, VI), shoulder (XI), tongue (XII)."],
- ["Which two cranial nerves run swallowing, the pharynx, larynx, and lungs?","IX and X","I and II","VI and VII","XI and XII","Glossopharyngeal and vagus."],
- ["'Afferent' means:","Sensory, toward the brain","Motor, away from the brain","Connecting two muscles","Controlling only the heart","Afferent = Arrive. Efferent = Exit."],
- ["In the mnemonic 'On old Olympus's towering top a Finn and German viewed some hops,' 'Finn' stands for:","Facial (VII)","Optic (II)","Vagus (X)","Trochlear (IV)","Each first letter matches a nerve name."]
+ ["Which cranial nerves are mixed and tied to respiration?","III, V, VII, IX, X","I, II, VIII","IV, VI, XI, XII","I, X, XII","Five nerves have mixed function."],
+ ["Which nerve handles taste, swallowing, saliva, and reflex control of blood pressure and breathing?","Glossopharyngeal (IX)","Trochlear (IV)","Abducens (VI)","Olfactory (I)","Glosso = tongue, pharyngeal = throat."],
+ ["Which cranial nerve is the only one to both enter and exit the skull?","Spinal accessory (XI)","Vagus (X)","Hypoglossal (XII)","Facial (VII)","It moves the shoulders (sternocleidomastoid, trapezius)."],
+ ["The hypoglossal nerve (XII) controls:","Tongue muscles (except palatoglossus) and swallowing","Hearing","Smell","Heart rate","Hypo = under, glossal = tongue."],
+ ["'Afferent' neurons carry signals:","Toward the brain (sensory)","Away from the brain (motor)","Only within muscles","Only to the heart","Afferent = Arrive. Efferent = Exit."],
+ ["In 'On old Olympus's towering top a Finn and German viewed some hops,' the word 'German' stands for:","Glossopharyngeal","Vagus","Facial","Hypoglossal","Finn = Facial, And = Auditory, German = Glossopharyngeal, Viewed = Vagus."],
+ ["The right phrenic nerve passes through which opening to reach the diaphragm?","Vena caval foramen","Jugular foramen","Cribriform plate","Foramen ovale","It descends past the SVC, right atrium, right ventricle, and IVC."],
+ ["The vagus nerve exits the skull through the:","Jugular foramen","Cribriform plate","Optic canal","Hypoglossal canal","IX, X, and XI all exit through the jugular foramen."]
 ]
 ];
 
@@ -1131,7 +1529,7 @@ const app = document.getElementById("app");
 let keyH = null;
 function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function mkQ(n, it) { const opts = shuffleArr(it.slice(1, 5)); return {q: it[0], opts, a: opts.indexOf(it[1]), correct: it[1], e: it[5], o: n}; }
+function mkQ(n, it) { const raw = it.slice(1, -1); const opts = (raw.length === 2 && raw.includes("True")) ? ["True", "False"] : shuffleArr(raw); return {q: it[0], opts, a: opts.indexOf(it[1]), correct: it[1], e: it[it.length - 1], o: n}; }
 function allQ(n) { return QUIZ[n - 1].map(it => mkQ(n, it)); }
 function picBox(key) { const b = h("div", "pic"); b.innerHTML = PICS[key].svg; b.appendChild(h("div", "cap", PICS[key].cap + " Original schematic, not to scale.")); return b; }
 function idOf(c) { return c[0] + "|" + c[1]; }
@@ -1152,7 +1550,7 @@ document.addEventListener("keydown", e => { if (keyH && !e.ctrlKey && !e.metaKey
 function renderHome() {
   app.replaceChildren();
   app.appendChild(h("h1", "", "Module 1 Study Guide"));
-  app.appendChild(h("div", "sub", "The Upper and Lower Airways (Ch. 1-2). Pick an objective: read the short lesson, take the quick check, then drill flashcards. Finish with the practice test."));
+  app.appendChild(h("div", "sub", "The Upper and Lower Airways (Ch. 1-2). Pick an objective: read the full lesson, take the quick check, then drill the flashcards. Finish with the practice test."));
   const perfect = Object.keys(ST.best).filter(k => ST.best[k].s === ST.best[k].n).length;
   app.appendChild(h("div", "sub", "<b>" + perfect + " of 16</b> objectives with a perfect quick check."));
   OBJ.forEach((t, i) => {
@@ -1169,8 +1567,9 @@ function renderHome() {
   box.appendChild(h("div", "sub", "Questions from all 16 objectives, mixed. " + (ST.test ? "Best so far: <b>" + ST.test.s + "/" + ST.test.n + "</b>." : "Not taken yet.")));
   const bt = h("div", "btns");
   const b1 = h("button", "pri", "Quick test (25 questions)"); b1.onclick = () => go("#test-25");
+  const b3 = h("button", "", "Medium test (50 questions)"); b3.onclick = () => go("#test-50");
   const b2 = h("button", "", "Full test (" + tot + " questions)"); b2.onclick = () => go("#test-all");
-  bt.append(b1, b2); box.appendChild(bt);
+  bt.append(b1, b3, b2); box.appendChild(bt);
   app.appendChild(box);
   const rs = h("button", "", "Reset all progress"); rs.onclick = () => { if (rs.dataset.c) { ST = {best: {}, known: {}, test: null}; saveST(); renderHome(); } else { rs.dataset.c = "1"; rs.textContent = "Click again to erase all progress"; } };
   app.appendChild(rs);
@@ -1212,7 +1611,10 @@ function lessonView(n, host) {
   const box = h("div", "lesson");
   box.appendChild(h("div", "goal", "<b>Goal:</b> " + L.g));
   L.b.forEach(bl => {
-    if (bl[0] === "ul") { const u = h("ul"); bl[1].forEach(s => u.appendChild(h("li", "", s))); box.appendChild(u); }
+    if (bl[0] === "p") box.appendChild(h("p", "", bl[1]));
+    else if (bl[0] === "h") box.appendChild(h("h3", "", bl[1]));
+    else if (bl[0] === "key") { const w = h("div", "keybox"); w.appendChild(h("div", "lab", "Must know for the test")); const u = h("ul"); bl[1].forEach(s => u.appendChild(h("li", "", s))); w.appendChild(u); box.appendChild(w); }
+    else if (bl[0] === "ul") { const u = h("ul"); bl[1].forEach(s => u.appendChild(h("li", "", s))); box.appendChild(u); }
     else if (bl[0] === "t") {
       const t = h("table", "t"); const hd = h("tr"); bl[1].h.forEach(x => hd.appendChild(h("th", "", x))); t.appendChild(hd);
       bl[1].r.forEach(r => { const tr = h("tr"); r.forEach(x => tr.appendChild(h("td", "", x))); t.appendChild(tr); });
@@ -1375,24 +1777,25 @@ function renderTest() {
   const top = h("div", "top"); const back = h("a", "", "&larr; All objectives"); back.href = "#home"; top.appendChild(back); app.appendChild(top);
   app.appendChild(h("h1", "", "Practice test"));
   const tot = QUIZ.reduce((s, q) => s + q.length, 0);
-  if (p[1] !== "25" && p[1] !== "all") {
+  if (p[1] !== "25" && p[1] !== "50" && p[1] !== "all") {
     app.appendChild(h("div", "sub", "Mixed questions from all 16 objectives. You get instant feedback on every question, and a review of your misses at the end."));
     const bt = h("div", "btns");
     const b1 = h("button", "pri", "Quick test (25 questions)"); b1.onclick = () => go("#test-25");
+    const b3 = h("button", "", "Medium test (50 questions)"); b3.onclick = () => go("#test-50");
     const b2 = h("button", "", "Full test (" + tot + " questions)"); b2.onclick = () => go("#test-all");
-    bt.append(b1, b2); app.appendChild(bt); return;
+    bt.append(b1, b3, b2); app.appendChild(bt); return;
   }
   let pool = [];
   QUIZ.forEach((qs, i) => qs.forEach(it => pool.push(mkQ(i + 1, it))));
   pool = shuffleArr(pool);
-  if (p[1] === "25") pool = pool.slice(0, 25);
+  if (p[1] !== "all") pool = pool.slice(0, +p[1]);
   const host = h("div"); app.appendChild(host);
   runQuiz(host, pool, (score, res) => {
     const pct = Math.round(score / pool.length * 100);
     if (p[1] === "all" && (!ST.test || score / pool.length > ST.test.s / ST.test.n)) { ST.test = {s: score, n: pool.length}; saveST(); }
     host.replaceChildren();
     const box = h("div", "box");
-    box.appendChild(h("div", "sub", p[1] === "all" ? "Full practice test" : "Quick practice test"));
+    box.appendChild(h("div", "sub", p[1] === "all" ? "Full practice test" : p[1] + "-question practice test"));
     box.appendChild(h("div", "score", score + " / " + pool.length + "  (" + pct + "%)"));
     const by = {}; res.forEach(r => { const k = r.q.o; by[k] = by[k] || {s: 0, n: 0}; by[k].n++; if (r.ok) by[k].s++; });
     const t = h("table", "t"); t.appendChild(h("tr", "", "<th>Objective</th><th>Score</th><th></th>"));
