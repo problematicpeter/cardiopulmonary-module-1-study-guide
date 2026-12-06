@@ -105,6 +105,16 @@
   .pic .purple{fill:rgba(169,155,240,.3);stroke:#a99bf0;stroke-width:1.5}
   .pic .red{fill:rgba(224,106,106,.3);stroke:#e06a6a;stroke-width:1.5}
   .pic .hole{fill:#1c1c1c;stroke:#8d8d8d;stroke-width:1.2}
+  .pic.v2 svg{max-height:none;max-width:680px;margin:0 auto;cursor:zoom-in}
+  .pic.v2 text{font-size:15px}
+  .pic.v2 text.m{font-size:13.5px}
+  .pic.v2 text.h{font-size:15.5px}
+  .pic.v2 .o{stroke-width:2}
+  .pic.v2 .gray,.pic.v2 .teal,.pic.v2 .coral,.pic.v2 .blue,.pic.v2 .purple,.pic.v2 .red{stroke-width:2}
+  .zoom{position:fixed;inset:0;background:rgba(8,8,8,.97);z-index:9999;overflow:auto;padding:54px 14px 30px;cursor:zoom-out}
+  .zoom .pic{max-width:1100px;min-width:760px;margin:0 auto;border:0;background:transparent}
+  .zoom .pic.v2 svg{max-width:none;width:100%;cursor:zoom-out}
+  .zoom .zx{position:fixed;top:12px;right:16px;background:#2a2a2a;color:#eee;border:1px solid #555;border-radius:8px;padding:8px 14px;font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}
 
 </style>
 </head>
@@ -114,8 +124,6 @@
 <marker id="aT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#5fc4b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="aC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#e8956b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#6aa7e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<clipPath id="cRL"><path d="M178,52 C178,38 150,30 122,36 C84,44 58,86 54,138 C52,176 66,200 96,202 L174,202 C180,158 180,100 178,52Z"/></clipPath>
-<clipPath id="cLL"><path transform="translate(440,0) scale(-1,1)" d="M178,52 C178,38 150,30 122,36 C84,44 58,86 54,138 C52,176 66,200 96,202 L174,202 C180,158 180,100 178,52Z"/></clipPath>
 </defs></svg>
 <div class="wrap" id="app"></div>
 <script>
@@ -407,346 +415,402 @@ const CI=(x,y,r,c,e)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}" ${e||""
 const EL=(x,y,rx,ry,c,e)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${e||""}/>`;
 const SV=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
 const NUM=(x,y,n)=>CI(x,y,8,"gray")+T(x,y+4,n,"h","middle");
-const RLD="M178,52 C178,38 150,30 122,36 C84,44 58,86 54,138 C52,176 66,200 96,202 L174,202 C180,158 180,100 178,52Z";
-const cluster=(cx,cy)=>[[0,0],[-12,-10],[12,-10],[-12,10],[12,10]].map(d=>CI(cx+d[0],cy+d[1],10,"coral")).join("");
-
-function treePic(){
-  let b="", W=[10,8,6,4.5,3,2];
-  (function br(x,y,d,sp){
-    if(d>5) return;
-    const y2=y+38;
-    const col = d<=4 ? "#5fc4b0" : "#e8956b";
-    if(d===0){ b+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y2}" stroke="${col}" stroke-width="${W[0]}" stroke-linecap="round"/>`; br(x,y2,1,60); return; }
-    [-1,1].forEach(s=>{
-      const x2=x+s*sp;
-      b+=`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${W[d]}" stroke-linecap="round"/>`;
-      if(d===5) b+=CI(x2,y2+3,3,"coral");
-      br(x2,y2,d+1,sp/2);
-    });
-  })(170,12,0,0);
-  const rows=[["Trachea","16-20 C-rings"],["Main stem bronchi","carina = generation 1"],["Lobar, segmental, subsegmental","still have cartilage"],["Bronchioles","gen 10-15, no cartilage"],["Terminal bronchioles","gen 16-19, end of conducting zone"],["Respiratory bronchioles, ducts, sacs","gen 20-28, gas exchange"]];
-  rows.forEach((r,i)=>{ const y=31+i*38; b+=T(302,y-2,r[0],"h")+T(302,y+12,r[1],"m"); });
-  b+=LN(292,14,292,186,"o",'style="stroke:#5fc4b0;stroke-width:3"')+LN(292,190,292,234,"o",'style="stroke:#e8956b;stroke-width:3"');
-  b+=T(8,270,"Teal = conducting zone (air only).  Coral = respiratory zone (gas exchange).","m");
-  return SV(540,280,b);
+// ---------- diagrams (v2): original schematics, large text, labels outside with leader lines ----------
+const PICS=(()=>{
+// ===== Redrawn diagrams v2: original schematics, big text, labels outside with leader lines =====
+const TEAL="#5fc4b0",CORAL="#e8956b",BLUE="#6aa7e8",PURPLE="#a99bf0",RED="#e06a6a",GRAY="#8d8d8d",LEAD="#a0a0a0";
+const S2=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const tx=(x,y,s,c,a)=>`<text class="${c||""}" x="${x}" y="${y}" text-anchor="${a||"start"}">${s}</text>`;
+const pa=(d,c,x)=>`<path class="${c}" d="${d}" ${x||""}/>`;
+const rc=(x,y,w,h,c,r,x2)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||0}" ${x2||""}/>`;
+const el=(x,y,rx,ry,c,x2)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${x2||""}/>`;
+const ci=(x,y,r,c,x2)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}" ${x2||""}/>`;
+const ln=(x1,y1,x2,y2,col,w,x3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w||2}" stroke-linecap="round" ${x3||""}/>`;
+const stroke=(d,col,w,x3)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" ${x3||""}/>`;
+const AR={T:'marker-end="url(#aT)"',C:'marker-end="url(#aC)"',G:'marker-end="url(#aG)"',B:'marker-end="url(#aB)"'};
+// label with leader: point (px,py) -> text at (lx,ly). side 'r' = text starts at lx, 'l' = text ends at lx
+function lab(px,py,side,lx,ly,main,sub,cls,st){
+  const dir=side==="r"?1:-1, el_=lx-dir*(12+(st||0)*8);
+  const d=(Math.abs(py-ly)<1)?`M${px},${py} H${lx-dir*4}`:`M${px},${py} H${el_} V${ly} H${lx-dir*4}`;
+  let s=`<path d="${d}" fill="none" stroke="${LEAD}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${px}" cy="${py}" r="3.2" fill="#d6d6d6"/>`;
+  const a=side==="r"?"start":"end";
+  if(sub) s+=tx(lx,ly-1,main,cls||"h",a)+tx(lx,ly+16,sub,"m",a); else s+=tx(lx,ly+5,main,cls||"",a);
+  return s;
 }
-
-function epiPic(){
-  let b="";
-  const base=(x)=>LN(x,120,x+96,120,"o",'style="stroke-width:3"');
-  const nuc=(x,y)=>EL(x,y,5,3,"gray");
-  let x0=8;
-  // 1 simple squamous
-  b+=base(x0);
-  [2,34,66].forEach(o=>{ b+=RC(x0+o,112,28,8,"blue",3)+nuc(x0+o+14,116); });
-  b+=T(x0+48,142,"Simple","h","middle")+T(x0+48,156,"squamous","h","middle")+T(x0+48,172,"Alveoli","m","middle");
-  // 2 cuboidal
-  x0=114; b+=base(x0);
-  [2,34,66].forEach(o=>{ b+=RC(x0+o,92,28,28,"teal",2)+CI(x0+o+14,106,4,"gray"); });
-  b+=T(x0+48,142,"Cuboidal","h","middle")+T(x0+48,172,"Terminal","m","middle")+T(x0+48,185,"bronchioles","m","middle");
-  // 3 columnar
-  x0=220; b+=base(x0);
-  [4,36,68].forEach(o=>{ b+=RC(x0+o,64,24,56,"coral",2)+EL(x0+o+12,106,6,4,"gray"); });
-  b+=T(x0+48,142,"Columnar","h","middle")+T(x0+48,172,"taller than wide","m","middle");
-  // 4 pseudostratified ciliated
-  x0=326; b+=base(x0);
-  b+=RC(x0+4,64,22,56,"blue",2)+EL(x0+15,78,6,4,"gray");
-  b+=RC(x0+30,86,22,34,"blue",2)+EL(x0+41,108,6,4,"gray");
-  b+=RC(x0+56,64,22,56,"blue",2)+EL(x0+67,92,6,4,"gray");
-  b+=PA(`M${x0+82},120 L${x0+82},84 Q${x0+82},64 ${x0+86},62 Q${x0+90},64 ${x0+90},84 L${x0+90},120Z`,"purple");
-  [[8,18],[22,22],[34,0]].forEach(()=>{});
-  [8,14,20,60,66,72].forEach(o=>{ b+=`<line x1="${x0+o}" y1="64" x2="${x0+o+3}" y2="54" stroke="#5fc4b0" stroke-width="1.6" stroke-linecap="round"/>`; });
-  b+=T(x0+50,142,"Pseudostratified","h","middle")+T(x0+50,156,"ciliated columnar","h","middle")+T(x0+50,172,"Trachea, bronchi,","m","middle")+T(x0+50,185,"back of nose","m","middle");
-  // 5 stratified squamous
-  x0=432; b+=base(x0);
-  [84,93,102,111].forEach((y,i)=>{ [0,32,64].forEach(o=>{ const xx=x0+o+(i%2?-12:2); if(xx>=x0-2&&xx+28<=x0+98) b+=RC(xx,y,28,9,"purple",3)+nuc(xx+14,y+4.5); }); });
-  b+=T(x0+48,142,"Stratified","h","middle")+T(x0+48,156,"squamous","h","middle")+T(x0+48,172,"front of nose,","m","middle")+T(x0+48,185,"laryngopharynx","m","middle");
-  b+=T(8,14,"Basement membrane = thick gray line.  Cell nuclei = small gray dots.","m");
-  return SV(540,196,b);
+function labs(items,side,lx,gap){
+  items.forEach(i=>{ if(i.y==null) i.y=i.py; });
+  items.sort((a,b)=>a.y-b.y);
+  for(let i=1;i<items.length;i++){ const g=(items[i].s||items[i-1].s)?Math.max(gap,38):gap; if(items[i].y<items[i-1].y+g) items[i].y=items[i-1].y+g; }
+  return items.map((i,k)=>lab(i.px,i.py,side,lx,i.y,i.m,i.s,i.c,k%4)).join("");
 }
+// copies of the old helper style for reused body outlines
 
-function acinusPic(){
-  let b="";
-  b+=RC(84,14,206,206,"o",12).replace('class="o"','class="o" style="stroke-dasharray:5 4"');
-  b+='<line x1="10" y1="115" x2="90" y2="115" stroke="#5fc4b0" stroke-width="12" stroke-linecap="round"/>';
-  b+='<line x1="90" y1="115" x2="160" y2="72" stroke="#a99bf0" stroke-width="9" stroke-linecap="round"/>';
-  b+='<line x1="90" y1="115" x2="160" y2="158" stroke="#a99bf0" stroke-width="9" stroke-linecap="round"/>';
-  [[160,72,220,38],[160,72,220,92],[160,158,220,138],[160,158,220,192]].forEach(l=>{ b+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="#6aa7e8" stroke-width="7" stroke-linecap="round"/>`; });
-  [[124,92],[124,138]].forEach(p=>{ b+=CI(p[0],p[1]-0,5,"coral"); });
-  [38,92,138,192].forEach(y=>{ b+=cluster(246,y); });
-  const lg=[["teal","Terminal bronchiole","end of the conducting zone"],["purple","Respiratory bronchioles","a few alveoli in their walls"],["blue","Alveolar ducts","passages lined with alveoli"],["coral","Alveolar sacs","grape-like clusters of alveoli"]];
-  lg.forEach((r,i)=>{ const y=40+i*40; b+=RC(308,y-9,12,12,r[0],2)+T(328,y,r[1],"h")+T(328,y+14,r[2],"m"); });
-  b+=T(308,196,"Dashed box = the acinus","m")+T(308,210,"(start of the respiratory zone)","m");
-  return SV(540,230,b);
-}
+const P2={};
 
-const PICS = {
- lungs:{cap:"Front view. Patient's right is on your left.",svg:SV(440,236,
-  `<g clip-path="url(#cRL)">${RC(40,20,160,86,"teal")}${RC(40,106,160,44,"blue")}${RC(40,150,160,60,"purple")}</g>`+
-  `<g clip-path="url(#cLL)"><g transform="translate(440,0) scale(-1,1)"><polygon class="teal" points="40,20 200,20 200,162 40,112"/><polygon class="purple" points="40,112 200,162 200,210 40,210"/></g></g>`+
-  PA(RLD,"o")+PA(RLD,"o",'transform="translate(440,0) scale(-1,1)"')+
-  '<line class="tube" x1="220" y1="12" x2="220" y2="70" stroke-width="14"/><line class="tube" x1="220" y1="70" x2="172" y2="114" stroke-width="9"/><line class="tube" x1="220" y1="70" x2="268" y2="114" stroke-width="9"/>'+
-  T(112,76,"Upper","","middle")+T(112,132,"Middle","","middle")+T(112,182,"Lower","","middle")+
-  T(324,76,"Upper","","middle")+T(324,172,"Lower","","middle")+
-  T(116,226,"Right lung: 3 lobes","h","middle")+T(324,226,"Left lung: 2 lobes","h","middle")+T(234,26,"Trachea","m"))},
- airpath:{cap:"The path air takes, in order.",svg:(()=>{
-  const nm=["Nose, mouth","Pharynx","Larynx","Trachea","Bronchi","Bronchioles","Alveoli"],col=["teal","teal","gray","blue","blue","blue","coral"];let b="";
-  nm.forEach((n,i)=>{const x=6+i*78;b+=RC(x,44,68,38,col[i],6)+T(x+34,67,n,"","middle");if(i<6)b+=LN(x+70,63,x+77,63,"o",'marker-end="url(#aG)"');});
-  b+=PA("M6,38 V31 H152 V38","o")+T(79,22,"Upper airway","h","middle")+T(196,22,"dividing line","m","middle")+PA("M240,38 V31 H542 V38","o")+T(391,22,"Lower airway","h","middle");
-  b+=RC(6,98,458,30,"teal",6)+T(235,117,"Conducting zone: carries air, no gas exchange","","middle")+RC(474,98,68,30,"coral",6)+T(508,110,"Respiratory","","middle")+T(508,123,"zone","","middle");
-  b+=T(274,148,"Conducting zone ends at the terminal bronchioles. Gas exchange starts after.","m","middle");
-  return SV(548,158,b);})()},
- bvr:{cap:"Same air movement, different words.",svg:(()=>{
-  let b="";const px=[6,186,366];
-  px.forEach(x=>{b+=RC(x,8,168,206,"gray",12);});
-  const lungs=(cx)=>EL(cx-26,156,22,32,"teal")+EL(cx+26,156,22,32,"teal");
-  let cx=90; b+=T(cx,34,"Breathing","h","middle")+T(cx,50,"Air moves in and out","m","middle")+'<line x1="'+cx+'" y1="72" x2="'+cx+'" y2="126" stroke="#8d8d8d" stroke-width="6" stroke-linecap="round"/>'+lungs(cx)+LN(cx-8,70,cx-8,104,"lead",'stroke="#5fc4b0" marker-end="url(#aT)"')+LN(cx+8,104,cx+8,70,"lead",'stroke="#e8956b" marker-end="url(#aC)"')+T(cx-14,90,"in","tt","end")+T(cx+14,90,"out","tc")+T(cx,204,"Airways and lungs","m","middle");
-  cx=270; b+=T(cx,34,"Ventilation","h","middle")+T(cx,50,"A machine moves the air","m","middle")+RC(cx-36,64,72,24,"coral",4)+T(cx,80,"Machine","","middle")+'<line x1="'+cx+'" y1="88" x2="'+cx+'" y2="126" stroke="#8d8d8d" stroke-width="6" stroke-linecap="round"/>'+lungs(cx)+LN(cx-8,92,cx-8,120,"lead",'stroke="#5fc4b0" marker-end="url(#aT)"')+LN(cx+8,120,cx+8,92,"lead",'stroke="#e8956b" marker-end="url(#aC)"')+T(cx-14,110,"in","tt","end")+T(cx+14,110,"out","tc")+T(cx,204,"Tube and ventilator","m","middle");
-  cx=450; b+=T(cx,34,"Respiration","h","middle")+T(cx,50,"Gas swap at the cells","m","middle")+RC(cx-60,66,120,24,"red",4)+T(cx,82,"Blood","","middle")+CI(cx,156,32,"purple")+T(cx,160,"Cell","","middle")+LN(cx-16,94,cx-16,120,"lead",'stroke="#5fc4b0" marker-end="url(#aT)"')+LN(cx+16,120,cx+16,94,"lead",'stroke="#e8956b" marker-end="url(#aC)"')+T(cx-22,110,"O2","tt","end")+T(cx+22,110,"CO2","tc")+T(cx,204,"Every cell in the body","m","middle");
-  return SV(540,222,b);})()},
- diaphragm:{cap:"Side-to-side view of the chest.",svg:SV(460,240,
-  RC(110,24,200,142,"o",44)+EL(162,90,40,56,"blue")+EL(258,90,40,56,"blue")+T(162,94,"Lung","","middle")+T(258,94,"Lung","","middle")+
-  PA("M112,170 Q210,110 308,170","o",'style="stroke-dasharray:5 4"')+PA("M112,182 Q210,168 308,182","tube",'stroke="#e8956b" stroke-width="5"')+
-  LN(210,4,210,46,"lead",'stroke="#5fc4b0" stroke-width="2" marker-end="url(#aT)"')+T(222,16,"Air in","tt")+
-  LN(210,134,210,166,"lead",'stroke="#e8956b" stroke-width="2" marker-end="url(#aC)"')+
-  PA("M100,10 C96,70 108,130 120,172","tube",'stroke="#6aa7e8" stroke-width="3"')+T(86,48,"Phrenic nerve","tb","end")+T(86,62,"roots C3, C4, C5","m","end")+
-  T(320,156,"Relaxed: dome","m")+T(320,186,"Contracted: flat","tc")+
-  T(230,224,"Diaphragm contracts, the chest space grows, air flows in.","m","middle"))},
- nose:{cap:"Side view of the inside of the nose.",svg:(()=>{
+/* ---------- 1. lungs ---------- */
+P2.lungs={cap:"Front view. Patient's right is on your left.",svg:(()=>{
+  const RLd="M282,76 C262,58 222,62 186,94 C146,130 126,198 128,252 C130,292 152,314 192,316 L272,316 C286,262 288,140 282,76Z";
+  const LLd="M318,76 C338,58 378,62 414,94 C454,130 474,198 472,252 C470,292 448,314 408,316 L346,316 C340,298 352,278 356,264 C338,248 318,228 320,190 C322,140 322,104 318,76Z";
+  let b=`<defs><clipPath id="l2R"><path d="${RLd}"/></clipPath><clipPath id="l2L"><path d="${LLd}"/></clipPath></defs>`;
+  b+=`<g clip-path="url(#l2R)"><polygon class="teal" points="100,40 300,40 300,172 100,172"/><polygon class="blue" points="100,172 300,172 300,202 100,262"/><polygon class="purple" points="100,262 300,202 300,330 100,330"/></g>`;
+  b+=`<g clip-path="url(#l2L)"><polygon class="teal" points="310,40 500,40 500,250 310,170"/><polygon class="purple" points="310,170 500,250 500,330 310,330"/></g>`;
+  b+=pa(RLd,"o")+pa(LLd,"o");
+  b+=ln(300,24,300,96,TEAL,14)+ln(300,96,236,150,TEAL,9)+ln(300,96,364,150,TEAL,9);
+  [[236,150,204,138],[236,150,214,174],[236,150,248,216],[364,150,398,134],[364,150,394,184]].forEach(l=>{b+=ln(l[0],l[1],l[2],l[3],TEAL,4);});
+  b+=tx(200,112,"Upper lobe","","middle")+tx(184,208,"Middle lobe","","middle")+tx(196,288,"Lower lobe","","middle");
+  b+=tx(412,112,"Upper lobe","","middle")+tx(414,285,"Lower lobe","","middle");
+  b+=lab(307,48,"r",340,48,"Trachea");
+  b+=tx(200,348,"Right lung: 3 lobes","h","middle")+tx(400,348,"Left lung: 2 lobes","h","middle")+tx(400,367,"has a notch where the heart sits","m","middle");
+  return S2(600,376,b);})()};
+
+/* ---------- 2. air path ---------- */
+P2.airpath={cap:"The path air takes, in order.",svg:(()=>{
+  const rows=[["Nose and mouth","warm, filter, moisten the air","teal"],["Pharynx","throat: air and food share it","teal"],["Larynx","voice box","gray"],["Trachea","windpipe","blue"],["Bronchi","branch into the two lungs","blue"],["Bronchioles","small airways, no cartilage","blue"],["Alveoli","gas exchange happens here","coral"]];
+  let b=""; const y0=14,p=62,h=50;
+  rows.forEach((r,i)=>{ const y=y0+i*p; b+=rc(20,y,260,h,r[2],8)+tx(36,y+22,r[0],"h")+tx(36,y+40,r[1],"m"); if(i<6) b+=ln(150,y+h+2,150,y+p-2,"#9a9a9a",2,AR.G); });
+  const br=(x,a,c)=>stroke(`M${x-9},${a} H${x} V${c} H${x-9}`,"#9a9a9a",2);
+  b+=br(304,y0,y0+2*p+h)+tx(318,y0+p+h/2-4,"Upper airway","h")+tx(318,y0+p+h/2+14,"nose to larynx","m");
+  b+=br(304,y0+3*p,y0+6*p+h)+tx(318,y0+4.5*p+h/2-4,"Lower airway","h")+tx(318,y0+4.5*p+h/2+14,"trachea to alveoli","m");
+  b+=br(448,y0,y0+5*p+h)+tx(462,y0+2.5*p+h/2-14,"Conducting zone","h")+tx(462,y0+2.5*p+h/2+4,"carries air only,","m")+tx(462,y0+2.5*p+h/2+21,"no gas exchange","m");
+  b+=br(448,y0+6*p,y0+6*p+h)+tx(462,y0+6*p+h/2-2,"Respiratory zone","h")+tx(462,y0+6*p+h/2+16,"gas exchange","m");
+  b+=tx(300,y0+6*p+h+30,"The conducting zone ends at the terminal bronchioles. Gas exchange starts after.","m","middle");
+  return S2(600,y0+6*p+h+48,b);})()};
+
+/* ---------- 3. breathing vs ventilation vs respiration ---------- */
+P2.bvr={cap:"Same air movement, different words.",svg:(()=>{
+  let b=""; const xs=[5,205,405];
+  xs.forEach(x=>{ b+=rc(x,6,190,326,"gray",14); });
+  const lungs=(cx,y)=>el(cx-38,y,30,46,"teal")+el(cx+38,y,30,46,"teal");
+  const head=(cx,a,l1,l2)=>tx(cx,36,a,"h","middle")+tx(cx,58,l1,"m","middle")+tx(cx,76,l2,"m","middle");
+  const airArrows=(cx,y1,y2)=>ln(cx-22,y1,cx-22,y2,TEAL,3.5,AR.T)+ln(cx+22,y2,cx+22,y1,CORAL,3.5,AR.C)+tx(cx-32,(y1+y2)/2+5,"in","tt","end")+tx(cx+32,(y1+y2)/2+5,"out","tc");
+  let cx=100;
+  b+=head(cx,"Breathing","Air moves","in and out")+ln(cx,106,cx,206,GRAY,9)+ln(cx,206,cx-34,222,GRAY,7)+ln(cx,206,cx+34,222,GRAY,7)+lungs(cx,258)+airArrows(cx,116,190)+tx(cx,318,"Airways and lungs","m","middle");
+  cx=300;
+  b+=head(cx,"Ventilation","A machine","moves the air")+rc(cx-48,92,96,34,"coral",6)+tx(cx,115,"Machine","","middle")+ln(cx,126,cx,206,GRAY,9)+ln(cx,206,cx-34,222,GRAY,7)+ln(cx,206,cx+34,222,GRAY,7)+lungs(cx,258)+airArrows(cx,136,190)+tx(cx,318,"Tube and ventilator","m","middle");
+  cx=500;
+  b+=head(cx,"Respiration","Gas swap","at the cells")+rc(cx-74,100,148,36,"red",18)+tx(cx,123,"Blood","","middle")+ci(cx,250,46,"purple")+tx(cx,256,"Cell","","middle")+ln(cx-24,142,cx-24,196,TEAL,3.5,AR.T)+ln(cx+24,196,cx+24,142,CORAL,3.5,AR.C)+tx(cx-34,174,"O₂","tt","end")+tx(cx+34,174,"CO₂","tc")+tx(cx,318,"Every cell in the body","m","middle");
+  return S2(600,338,b);})()};
+
+/* ---------- 4. diaphragm ---------- */
+P2.diaphragm={cap:"Side-to-side view of the chest.",svg:(()=>{
   let b="";
-  b+=PA("M70,100 C74,78 100,64 140,60 L300,56 L300,160 L110,160 C84,160 68,140 70,100Z","gray");
-  b+=EL(150,36,34,16,"teal",'style="stroke-dasharray:4 3;fill-opacity:.15"')+EL(262,36,28,14,"teal",'style="stroke-dasharray:4 3;fill-opacity:.15"');
-  b+=RC(300,56,58,110,"blue");
-  b+=LN(86,158,88,146,"o")+LN(96,158,98,144,"o")+LN(106,158,108,146,"o")+LN(84,124,90,134,"o");
-  b+='<path d="M296,78 C262,80 244,84 232,92" class="tube" stroke-width="8"/><path d="M296,100 C250,102 214,106 188,116" class="tube" stroke-width="8"/><path d="M296,126 C248,128 206,134 160,144" class="tube" stroke-width="8"/>';
-  b+=PA("M90,160 H300","o",'style="stroke:#e8956b;stroke-width:4"');
-  b+=LN(84,198,90,166,"lead",'stroke="#5fc4b0" stroke-width="2" marker-end="url(#aT)"')+T(98,208,"Air in","tt");
-  b+=NUM(232,92,1)+NUM(188,116,2)+NUM(160,144,3)+NUM(100,134,4)+NUM(124,150,5)+NUM(150,36,6)+NUM(262,36,7)+NUM(329,110,8)+NUM(210,160,9);
-  const lg=["Superior concha","Middle concha","Inferior concha (largest)","Vibrissae (nose hairs)","Nasal vestibule","Frontal sinus","Sphenoid sinus","Nasopharynx","Hard palate (floor)"];
-  lg.forEach((s,i)=>{const y=24+i*22; b+=NUM(384,y,i+1)+T(400,y+4,s);});
-  return SV(560,232,b);})()},
- pharynx:{cap:"Side view, face pointing left.",svg:SV(470,252,
-  RC(70,44,120,32,"teal",10)+RC(70,96,120,34,"blue",10)+EL(125,121,46,10,"gray")+
-  RC(190,40,46,48,"teal")+RC(190,88,46,46,"blue")+RC(190,134,46,44,"coral")+
-  PA("M70,86 H160","o",'style="stroke-width:3"')+PA("M160,82 L190,84 L190,92 L172,96 L160,90Z","gray")+EL(176,102,4,8,"gray")+
-  EL(231,52,5,11,"purple")+PA("M190,132 C208,134 210,152 194,158Z","purple")+
-  RC(186,178,30,20,"red",4)+RC(188,198,24,46,"teal")+RC(218,178,20,66,"gray")+
-  T(62,68,"Nasal cavity","","end")+T(62,90,"Hard palate","m","end")+T(62,119,"Oral cavity","","end")+
-  T(146,150,"Uvula","","end")+LN(148,146,172,108)+
-  T(182,172,"Epiglottis","","end")+LN(184,168,196,156)+
-  T(182,192,"Larynx","","end")+T(182,226,"Trachea (air)","","end")+
-  T(246,62,"Nasopharynx","h")+T(246,76,"adenoids, Eustachian tubes","m")+
-  T(246,108,"Oropharynx","h")+T(246,122,"soft palate to top of epiglottis","m")+
-  T(246,154,"Laryngopharynx","h")+T(246,168,"to bottom of cricoid","m")+
-  T(246,214,"Esophagus (food)","")).replace('viewBox="0 0 470 252"','viewBox="0 32 470 220"')},
- larynx:{cap:"Front view (left) and back view (right).",svg:SV(500,236,
-  PA("M100,10 C126,14 126,48 100,56 C74,48 74,14 100,10Z","purple")+
-  PA("M60,66 L100,60 L140,66 L134,116 L100,124 L66,116Z","teal")+LN(100,60,100,124,"o")+
-  RC(66,128,68,18,"coral",7)+RC(70,150,60,10,"gray",4)+RC(70,164,60,10,"gray",4)+RC(70,178,60,10,"gray",4)+
-  LN(120,34,148,31)+T(152,35,"Epiglottis (single)")+LN(138,92,148,89)+T(152,93,"Thyroid (single, largest)")+
-  LN(134,137,148,135)+T(152,139,"Cricoid (single, only full ring)")+LN(130,170,148,168)+T(152,172,"Trachea rings","m")+
-  T(100,204,"Front view","m","middle")+
-  T(400,20,"Back view","m","middle")+RC(370,104,60,46,"coral",8)+
-  '<polygon class="teal" points="376,104 392,104 384,78"/><polygon class="teal" points="408,104 424,104 416,78"/>'+
-  CI(384,72,4.5,"purple")+CI(416,72,4.5,"purple")+
-  T(400,48,"Corniculates (paired)","","middle")+T(364,96,"Arytenoids","","end")+T(400,168,"Cricoid back plate","m","middle")+
-  T(250,226,"Cuneiforms (paired): small rods at the edge of the aryepiglottic folds","m","middle"))},
- vocalcords:{cap:"Looking down at the larynx from above. Front is at the top.",svg:(()=>{
+  const pan=(x0,con)=>{
+    let s=rc(x0+20,58,250,190,"o",46);
+    const cy=con?152:130, ry=con?70:52;
+    s+=el(x0+95,cy,38,ry,"blue")+el(x0+195,cy,38,ry,"blue")+tx(x0+95,cy+5,"Lung","","middle")+tx(x0+195,cy+5,"Lung","","middle");
+    s+=stroke(con?`M${x0+40},234 Q${x0+145},224 ${x0+250},234`:`M${x0+40},234 Q${x0+145},150 ${x0+250},234`,CORAL,6);
+    s+=ln(x0+145,6,x0+145,54,TEAL,3.5,AR.T)+tx(x0+160,26,"Air in","tt");
+    s+=tx(x0+145,266,"abdomen below","m","middle");
+    s+=tx(x0+145,292,con?"Contracted: flat":"Relaxed: dome","h","middle")+tx(x0+145,312,con?"more room, so air flows in":"less room in the chest","m","middle");
+    return s; };
+  b+=pan(5,false)+pan(305,true);
+  b+=rc(5,330,590,44,"gray",10)+tx(300,358,"The phrenic nerve (roots C3, C4, C5) tells the diaphragm to contract.","","middle");
+  return S2(600,384,b);})()};
+
+/* ---------- 5. nose ---------- */
+P2.nose={cap:"Side view of the inside of the nose.",svg:(()=>{
+  let b="";
+  b+=stroke("M196,176 C190,130 196,84 216,54 C234,28 266,16 304,14","#6d6d6d",2)+pa("M190,176 C194,140 222,118 262,114 L430,110 L430,252 L240,252 C212,252 186,222 190,176Z","gray");
+  b+=el(280,70,44,22,"teal",'style="stroke-dasharray:5 4;fill-opacity:.15"')+el(396,72,34,20,"teal",'style="stroke-dasharray:5 4;fill-opacity:.15"');
+  b+=rc(430,110,60,142,"blue",4);
+  [[206,246,212,230],[220,249,226,232],[234,250,240,234],[200,222,212,228]].forEach(l=>{b+=ln(l[0],l[1],l[2],l[3],"#bdbdbd",2.6);});
+  b+=stroke("M430,136 C380,138 334,142 296,154","#5fc4b0",11)+stroke("M430,172 C380,174 322,178 262,192","#5fc4b0",11)+stroke("M430,210 C380,212 310,218 240,228","#5fc4b0",11);
+  b+=stroke("M205,252 H430",CORAL,5);
+  b+=ln(176,312,196,262,TEAL,3,AR.T)+tx(208,308,"Air in","tt");
+  b+=tx(280,34,"Frontal sinus","","middle")+tx(410,34,"Sphenoid sinus","","middle");
+  b+=lab(296,154,"l",160,148,"Superior concha")+lab(262,192,"l",160,186,"Middle concha")+lab(240,228,"l",160,224,"Inferior concha","the largest");
+  b+=lab(206,222,"l",160,272,"Nasal vestibule","has nose hairs (vibrissae)")+lab(260,252,"l",160,330,"Hard palate","floor of the nose");
+  b+=lab(490,181,"r",506,181,"Nasopharynx");
+  return S2(600,352,b);})()};
+
+/* ---------- 6. pharynx ---------- */
+P2.pharynx={cap:"Side view, face pointing left.",svg:(()=>{
+  let b="";
+  b+=rc(150,56,100,46,"teal",12)+rc(150,128,100,52,"blue",12)+el(200,160,40,14,"gray");
+  b+=rc(250,52,90,64,"teal")+rc(250,116,90,80,"blue")+rc(250,196,90,76,"coral");
+  b+=stroke("M150,114 H238",GRAY,3)+pa("M236,110 L250,114 L250,134 L240,142 L234,126Z","purple")+el(243,146,6,14,"purple");
+  b+=pa("M250,204 C270,200 272,226 256,242Z","purple");
+  b+=rc(250,276,42,18,"red",4)+rc(252,294,38,70,"teal")+rc(298,276,42,88,"gray");
+  b+=tx(142,84,"Nasal cavity","","end")+tx(142,119,"Hard palate","","end")+tx(142,158,"Oral cavity","","end");
+  b+=lab(243,160,"l",142,204,"Soft palate + uvula");
+  b+=lab(252,226,"l",142,248,"Epiglottis");
+  b+=lab(252,284,"l",142,292,"Larynx");
+  b+=lab(270,330,"l",142,336,"Trachea","air goes here");
+  b+=lab(340,84,"r",366,84,"Nasopharynx","adenoids, Eustachian tubes");
+  b+=lab(340,156,"r",366,156,"Oropharynx","soft palate to top of epiglottis");
+  b+=lab(340,234,"r",366,234,"Laryngopharynx","to the bottom of the cricoid");
+  b+=lab(340,330,"r",366,330,"Esophagus","food goes here");
+  return S2(600,384,b);})()};
+
+/* ---------- 7. larynx ---------- */
+P2.larynx={cap:"Front view (left) and back view (right).",svg:(()=>{
+  let b="";
+  // FRONT (center x=200)
+  b+=pa("M200,24 C240,24 242,70 214,94 L186,94 C158,70 160,24 200,24Z","purple");
+  b+=pa("M146,104 L192,96 L200,108 L208,96 L254,104 L246,196 L200,214 L154,196Z","teal")+ln(200,108,200,212,GRAY,1.6);
+  b+=rc(152,222,96,32,"coral",14);
+  [264,284,304].forEach(y=>{b+=rc(158,y,84,14,"gray",5);});
+  b+=lab(168,60,"l",118,60,"Epiglottis","single")+lab(158,150,"l",118,150,"Thyroid","single, largest")+lab(154,238,"l",118,238,"Cricoid","single, only full ring")+lab(160,291,"l",118,300,"Trachea rings");
+  b+=tx(200,344,"Front view","h","middle");
+  // BACK (center x=410)
+  b+=pa("M410,26 C440,26 444,64 428,88 L392,88 C376,64 380,26 410,26Z","purple",'style="fill-opacity:.12;stroke-opacity:.5"');
+  b+=rc(346,112,14,112,"teal",5,'style="fill-opacity:.15"')+rc(460,112,14,112,"teal",5,'style="fill-opacity:.15"');
+  b+=stroke("M394,88 L388,146",PURPLE,2,'stroke-dasharray="4 3"')+stroke("M426,88 L432,146",PURPLE,2,'stroke-dasharray="4 3"');
+  b+=ln(392,108,389,124,GRAY,6)+ln(428,108,431,124,GRAY,6);
+  b+=pa("M366,176 L454,176 L468,262 L352,262Z","coral");
+  b+=`<polygon class="teal" points="372,176 400,176 388,142"/><polygon class="teal" points="420,176 448,176 432,142"/>`;
+  b+=ci(388,138,6,"purple")+ci(432,138,6,"purple");
+  b+=lab(432,108,"r",494,100,"Cuneiforms","paired")+lab(438,138,"r",494,146,"Corniculates","paired")+lab(448,166,"r",494,196,"Arytenoids","paired")+lab(462,230,"r",494,250,"Cricoid","back plate");
+  b+=tx(410,344,"Back view","h","middle");
+  b+=tx(300,376,"Cuneiforms are small rods in the folds that run from the epiglottis to the arytenoids.","m","middle");
+  return S2(600,388,b);})()};
+
+/* ---------- 8. vocal cords ---------- */
+P2.vocalcords={cap:"Looking down at the larynx from above. Front is at the top.",svg:(()=>{
   let b="";
   const view=(cx,open)=>{
-    let s=PA(`M${cx-40},34 Q${cx},6 ${cx+40},34 Q${cx},22 ${cx-40},34Z`,"purple");
-    if(open){ s+=`<polygon points="${cx},54 ${cx-22},148 ${cx+22},148" fill="#0e0e0e" stroke="none"/>`+LN(cx,52,cx-26,150,"o",'style="stroke:#5fc4b0;stroke-width:8"')+LN(cx,52,cx+26,150,"o",'style="stroke:#5fc4b0;stroke-width:8"')+EL(cx-26,158,10,8,"coral")+EL(cx+26,158,10,8,"coral")+T(cx+34,100,"Glottis","m")+T(cx+34,113,"(open)","m"); }
-    else { s+=LN(cx-3,52,cx-8,150,"o",'style="stroke:#5fc4b0;stroke-width:8"')+LN(cx+3,52,cx+8,150,"o",'style="stroke:#5fc4b0;stroke-width:8"')+EL(cx-9,158,10,8,"coral")+EL(cx+9,158,10,8,"coral")+T(cx+30,100,"Glottis","m")+T(cx+30,113,"(closed)","m"); }
-    return s+T(cx+50,22,"Front","m")+T(cx+36,172,"Back","m");
-  };
-  b+=view(120,true)+view(360,false);
-  b+=T(120,192,"OPEN: breathing","h","middle")+T(120,206,"posterior cricoarytenoid opens it","m","middle");
-  b+=T(360,192,"CLOSED: swallowing, voice","h","middle")+T(360,206,"lateral cricoarytenoid + transverse","m","middle")+T(360,219,"arytenoid close it","m","middle");
-  return SV(480,228,b);})()},
- trachearing:{cap:"Cross-section of the trachea, seen from above.",svg:SV(420,212,
-  '<path d="M124.6,128.7 A48,48 0 1 1 175.4,128.7" fill="none" stroke="#5fc4b0" stroke-width="12" stroke-linecap="round"/>'+
-  '<path d="M124.6,128.7 Q150,121 175.4,128.7" fill="none" stroke="#e8956b" stroke-width="7" stroke-linecap="round"/>'+
-  EL(150,160,24,13,"gray")+T(150,92,"Air","m","middle")+
-  T(150,16,"Front (anterior)","m","middle")+T(150,200,"Back (posterior)","m","middle")+
-  LN(192,64,226,58)+T(230,62,"C-shaped hyaline cartilage")+
-  LN(176,126,226,126)+T(230,130,"Trachealis muscle (smooth)")+
-  LN(174,160,226,160)+T(230,164,"Esophagus (right behind)","m")+
-  T(112,152,"Open at the back","m","end"))},
- carina:{cap:"Front view. Patient's right is on your left.",svg:SV(470,240,
-  LN(230,92,230,152,"lead",'stroke-dasharray="3 3"')+
-  '<line class="tube" x1="230" y1="14" x2="230" y2="92" stroke-width="20"/>'+
-  '<line x1="230" y1="92" x2="204" y2="146" stroke="#e8956b" stroke-width="18" stroke-linecap="round"/>'+
-  '<line x1="230" y1="92" x2="292" y2="144" stroke="#6aa7e8" stroke-width="11" stroke-linecap="round"/>'+
-  CI(230,92,4,"red")+
-  T(248,40,"Trachea","h")+T(252,86,"Carina (about T5)")+
-  T(184,128,"Right main stem","tc","end")+T(184,143,"wider, shorter, steeper","","end")+T(184,158,"20-30 degrees from vertical","m","end")+
-  T(302,164,"Left main stem","tb")+T(302,179,"narrower, longer")+T(302,194,"45-55 degrees from vertical","m")+
-  T(235,216,"Patient's right is on your left.","m","middle")+T(235,230,"Tubes and aspirated material tend to go right.","m","middle"))},
- tree:{cap:"Each level splits in two. Not to scale.",svg:treePic()},
- acinus:{cap:"Schematic of one acinus.",svg:acinusPic()},
- alveolus:{cap:"Two neighboring alveoli, cut open.",svg:SV(540,236,
-  '<path d="M110.4,197.7 A84,84 0 0 1 42.3,129.6" fill="none" stroke="rgba(224,106,106,.5)" stroke-width="13" stroke-linecap="round"/>'+
-  [[89.5,191.1],[65.6,174.4],[48.9,150.5]].map(p=>EL(p[0],p[1],6,4,"red")).join("")+
-  CI(265,115,70,"o",'style="opacity:.55;stroke-width:3.5"')+CI(125,115,70,"o",'style="stroke-width:3.5"')+
-  '<circle cx="125" cy="115" r="63" fill="none" stroke="#5fc4b0" stroke-width="2" stroke-dasharray="3 3"/>'+
-  CI(168,53,11,"coral")+CI(164,50,2,"teal")+CI(171,50,2,"teal")+CI(168,57,2,"teal")+
-  EL(112,96,17,11,"purple")+CI(108,96,3,"red")+CI(195,115,5,"teal")+
-  LN(98,148,88,178,"lead",'stroke="#5fc4b0" stroke-width="2" marker-end="url(#aT)"')+T(104,168,"O2","tt")+
-  LN(54,152,80,138,"lead",'stroke="#e8956b" stroke-width="2" marker-end="url(#aC)"')+T(88,134,"CO2","tc")+
-  [["gray","Type I cell: thin flat wall","gas exchange, about 95%"],["coral","Type II cell","makes surfactant"],["teal","Surfactant film (dashed)","keeps the alveolus open"],["purple","Alveolar macrophage","eats bacteria and debris"],["red","Capillary + red blood cells","where gas goes to or from"],["teal","Pore of Kohn","links neighboring alveoli"]].map((r,i)=>{const y=34+i*32;return RC(356,y-9,12,12,r[0],2)+T(376,y,r[1],"h")+T(376,y+14,r[2],"m");}).join(""))},
- epithelium:{cap:"Five lining types. Tough where there is wear, thin where gas must cross.",svg:epiPic()},
- mucociliary:{cap:"Cross-section of the airway lining.",svg:(()=>{
+    let s=pa(`M${cx-50},58 Q${cx},14 ${cx+50},58 Q${cx},40 ${cx-50},58Z`,"purple");
+    s+=tx(cx,16,"FRONT","m","middle")+tx(cx,262,"BACK","m","middle");
+    const a=open?[-36,36]:[-8,8];
+    if(open) s+=`<polygon points="${cx},82 ${cx-34},222 ${cx+34},222" fill="#0b0b0b" stroke="none"/>`;
+    s+=ln(cx,76,cx+a[0],224,TEAL,10)+ln(cx,76,cx+a[1],224,TEAL,10)+el(cx+a[0]-4,236,13,10,"coral")+el(cx+a[1]+4,236,13,10,"coral");
+    return s; };
+  b+=view(150,true)+view(450,false);
+  b+=lab(124,150,"l",70,150,"Vocal","cords")+lab(150,160,"r",200,128,"Glottis","(open)");
+  b+=lab(442,150,"l",386,150,"Vocal","cords")+lab(450,170,"r",486,170,"Glottis","(slit)");
+  b+=lab(112,240,"l",70,262,"Arytenoids");
+  b+=tx(150,296,"OPEN: breathing","h","middle")+tx(150,316,"posterior cricoarytenoid","m","middle")+tx(150,333,"opens it","m","middle");
+  b+=tx(450,296,"CLOSED: swallowing, voice","h","middle")+tx(450,316,"lateral cricoarytenoid +","m","middle")+tx(450,333,"transverse arytenoid close it","m","middle");
+  return S2(600,350,b);})()};
+
+/* ---------- 9. trachea ring ---------- */
+P2.trachearing={cap:"Cross-section of the trachea, seen from above.",svg:(()=>{
   let b="";
-  b+=RC(8,88,320,32,"coral").replace('class="coral"','class="coral" style="fill-opacity:.14;stroke:none"');
-  b+=RC(8,120,320,36,"teal").replace('class="teal"','class="teal" style="fill-opacity:.12;stroke:none"');
-  [[40,100],[96,108],[150,96],[210,106],[260,98],[300,110],[70,112],[230,92]].forEach(p=>{ b+=CI(p[0],p[1],3,"gray"); });
-  for(let i=0;i<7;i++){const x=16+i*44;
-    if(i===3){ b+=PA(`M${x+6},186 L${x+6},166 Q${x-2},158 ${x+4},152 L${x+36},152 Q${x+42},158 ${x+34},166 L${x+34},186Z`,"purple"); [[x+14,146],[x+24,140],[x+30,148]].forEach(p=>{b+=CI(p[0],p[1],3,"purple");}); }
-    else { b+=RC(x,156,40,30,"blue",2); [8,20,32].forEach(o=>{ b+=`<line x1="${x+o}" y1="156" x2="${x+o+6}" y2="126" stroke="#5fc4b0" stroke-width="2" stroke-linecap="round"/>`; }); }
+  b+=stroke("M190,219.3 A80,80 0 1 1 270,219.3",TEAL,18)+stroke("M190,219.3 Q230,207 270,219.3",CORAL,10);
+  b+=el(230,266,38,20,"gray");
+  b+=tx(230,156,"Air","","middle");
+  b+=tx(230,24,"Front (anterior)","m","middle")+tx(230,330,"Back (posterior)","m","middle");
+  b+=lab(298,100,"r",380,84,"C-shaped hyaline cartilage","keeps the airway open")+lab(256,214,"r",380,174,"Trachealis muscle","smooth muscle, closes the C")+lab(266,270,"r",380,270,"Esophagus","right behind the trachea");
+  return S2(600,340,b);})()};
+
+/* ---------- 10. carina ---------- */
+P2.carina={cap:"Front view. Patient's right is on your left.",svg:(()=>{
+  let b="";
+  b+=ln(300,152,300,262,GRAY,1.6,'stroke-dasharray="4 4"');
+  b+=ln(300,28,300,152,TEAL,26);
+  b+=ln(300,152,258,246,CORAL,22)+ln(300,152,392,244,BLUE,14);
+  b+=ci(300,152,5,"red");
+  b+=lab(314,130,"r",346,100,"Carina","about T5")+lab(300,50,"r",346,44,"Trachea");
+  b+=tx(236,222,"Right main stem","h","end")+tx(236,242,"wider, shorter, steeper","","end")+tx(236,262,"20-30° from vertical","m","end");
+  b+=tx(408,278,"Left main stem","h")+tx(408,298,"narrower, longer","")+tx(408,318,"45-55° from vertical","m");
+  b+=tx(300,356,"Tubes and aspirated material tend to go right.","","middle");
+  return S2(600,374,b);})()};
+
+/* ---------- 11. tree ---------- */
+P2.tree={cap:"Each level splits in two. Not to scale.",svg:(()=>{
+  let b=""; const W=[13,9,6,4,2.6], pitch=64, y0=16;
+  (function br(x,d,sp){
+    const y=y0+d*pitch, y2=y+pitch-8;
+    if(d===0){ b+=ln(x,y,x,y2,TEAL,W[0]); br(x,1,70); return; }
+    [-1,1].forEach(s=>{
+      const x2=x+s*sp; b+=ln(x,y,x2,y2,TEAL,W[d]);
+      if(d===4) b+=ci(x2,y2+10,7,"coral");
+      else br(x2,d+1,sp/2);
+    });
+  })(150,0,0);
+  const rows=[["Trachea","16-20 C-rings"],["Main stem bronchi","carina = generation 1"],["Lobar, segmental, subsegmental","still have cartilage"],["Bronchioles","gen 10-15, no cartilage"],["Terminal bronchioles","gen 16-19, end of conducting zone"],["Respiratory bronchioles, ducts, sacs","gen 20-28, gas exchange"]];
+  rows.forEach((r,i)=>{ const y=y0+i*pitch+(pitch/2)-6; b+=tx(318,y,r[0],"h")+tx(318,y+19,r[1],"m"); });
+  b+=ln(304,y0+4,304,y0+5*pitch-10,TEAL,3)+ln(304,y0+5*pitch-2,304,y0+6*pitch-12,CORAL,3);
+  b+=tx(20,y0+6*pitch+22,"Teal = conducting zone (air only).   Coral = respiratory zone (gas exchange).","m");
+  return S2(600,y0+6*pitch+36,b);})()};
+
+/* ---------- 12. acinus ---------- */
+P2.acinus={cap:"Schematic of one acinus.",svg:(()=>{
+  let b="";
+  const cl=(cx,cy)=>[[0,0],[-14,-12],[14,-12],[-14,12],[14,12]].map(d=>ci(cx+d[0],cy+d[1],11,"coral")).join("");
+  b+=rc(104,12,246,300,"o",14).replace('class="o"','class="o" style="stroke-dasharray:6 5"');
+  b+=ln(10,162,112,162,TEAL,15)+ln(112,162,190,106,PURPLE,11)+ln(112,162,190,218,PURPLE,11);
+  [[190,106,260,58],[190,106,260,124],[190,218,260,198],[190,218,260,266]].forEach(l=>{b+=ln(l[0],l[1],l[2],l[3],BLUE,8);});
+  b+=ci(150,134,6,"coral")+ci(150,190,6,"coral");
+  [58,124,198,266].forEach(y=>{b+=cl(290,y);});
+  const lg=[["teal","Terminal bronchiole","end of the conducting zone"],["purple","Respiratory bronchioles","a few alveoli in their walls"],["blue","Alveolar ducts","passages lined with alveoli"],["coral","Alveolar sacs","grape-like clusters of alveoli"]];
+  lg.forEach((r,i)=>{ const y=48+i*60; b+=rc(384,y-12,16,16,r[0],3)+tx(408,y,r[1],"h")+tx(408,y+19,r[2],"m"); });
+  b+=tx(384,276,"Dashed box = the acinus","h")+tx(384,295,"(start of the respiratory zone)","m");
+  return S2(600,326,b);})()};
+
+/* ---------- 13. alveolus ---------- */
+P2.alveolus={cap:"Two neighboring alveoli, cut open.",svg:(()=>{
+  let b="";
+  b+=ci(270,170,80,"o",'style="opacity:.55;stroke-width:3.5"')+ci(120,170,80,"o",'style="stroke-width:3.5"');
+  b+=`<circle cx="120" cy="170" r="72" fill="none" stroke="${TEAL}" stroke-width="2.4" stroke-dasharray="4 4"/>`;
+  b+=`<path d="M83.7,262.6 A94,94 0 0 1 27.4,153.7" fill="none" stroke="rgba(224,106,106,.5)" stroke-width="15" stroke-linecap="round"/>`;
+  [[60,255],[34,226],[27,190]].forEach(p=>{b+=el(p[0],p[1],8,5,"red");});
+  b+=ci(172,112,12,"coral")+ci(168,109,2.4,"teal")+ci(176,109,2.4,"teal")+ci(172,117,2.4,"teal");
+  b+=el(112,150,19,12,"purple")+ci(108,150,3.4,"red");
+  b+=ci(195,170,6,"teal");
+  b+=ln(96,214,70,246,TEAL,3,AR.T)+tx(100,236,"O₂","tt");
+  b+=ln(44,216,74,198,CORAL,3,AR.C)+tx(80,192,"CO₂","tc");
+  const lg=[["gray","Type I cell","thin flat wall, ~95% of the surface"],["coral","Type II cell","makes surfactant"],["teal","Surfactant film","dashed ring, keeps it open"],["purple","Alveolar macrophage","eats bacteria and debris"],["red","Capillary, red blood cells","gas goes to or from here"],["teal","Pore of Kohn","links neighboring alveoli"]];
+  lg.forEach((r,i)=>{ const y=36+i*50; b+=rc(372,y-12,16,16,r[0],3)+tx(396,y,r[1],"h")+tx(396,y+18,r[2],"m"); });
+  return S2(600,322,b);})()};
+
+/* ---------- 14. epithelium ---------- */
+P2.epithelium={cap:"Five lining types. Tough where there is wear, thin where gas must cross.",svg:(()=>{
+  let b=""; const rowH=76, top=8;
+  const base=(y)=>ln(16,y,236,y,GRAY,4);
+  const nuc=(x,y)=>el(x,y,6,3.6,"gray");
+  const info=(i,name,where)=>tx(262,top+i*rowH+28,name,"h")+tx(262,top+i*rowH+48,where,"m");
+  let y=top+0*rowH+62; b+=base(y); [18,92,166].forEach(x=>{b+=rc(x,y-16,60,16,"blue",3)+nuc(x+30,y-8);}); b+=info(0,"Simple squamous","alveoli: thin so gas can cross");
+  y=top+1*rowH+62; b+=base(y); [18,92,166].forEach(x=>{b+=rc(x,y-34,60,34,"teal",3)+ci(x+30,y-17,5,"gray");}); b+=info(1,"Simple cuboidal","terminal bronchioles");
+  y=top+2*rowH+62; b+=base(y); [18,92,166].forEach(x=>{b+=rc(x,y-52,60,52,"coral",3)+el(x+30,y-12,6,4,"gray");}); b+=info(2,"Simple columnar","taller than wide");
+  y=top+3*rowH+62; b+=base(y);
+  b+=rc(16,y-52,50,52,"blue",3)+el(41,y-38,6,4,"gray")+rc(72,y-34,50,34,"blue",3)+el(97,y-18,6,4,"gray")+rc(128,y-52,50,52,"blue",3)+el(153,y-22,6,4,"gray");
+  b+=pa(`M186,${y} L186,${y-40} Q186,${y-56} 196,${y-56} Q206,${y-56} 206,${y-40} L206,${y}Z`,"purple");
+  [26,38,50,136,148,160].forEach(x=>{b+=ln(x,y-52,x+4,y-66,TEAL,2.4);});
+  b+=info(3,"Pseudostratified ciliated columnar","trachea, bronchi, back of nose");
+  y=top+4*rowH+62; b+=base(y);
+  [0,1,2,3].forEach(r=>{ [0,1,2,3,4].forEach(c=>{ const xx=18+c*44+(r%2?-22:0); if(xx>=14&&xx+44<=240) b+=rc(xx,y-14-r*11+0,42,10,"purple",3)+nuc(xx+21,y-9-r*11); }); });
+  b+=info(4,"Stratified squamous","front of nose, laryngopharynx");
+  b+=tx(16,top+5*rowH+22,"Thick gray line = basement membrane.   Gray dots = cell nuclei.","m");
+  return S2(600,top+5*rowH+34,b);})()};
+
+/* ---------- 15. mucociliary escalator ---------- */
+P2.mucociliary={cap:"Cross-section of the airway lining.",svg:(()=>{
+  let b="";
+  b+=rc(12,104,392,40,"coral").replace('class="coral"','class="coral" style="fill-opacity:.16;stroke:none"');
+  b+=rc(12,144,392,50,"teal").replace('class="teal"','class="teal" style="fill-opacity:.14;stroke:none"');
+  [[44,118],[110,128],[170,114],[236,126],[300,116],[356,130],[82,132],[270,134]].forEach(p=>{b+=ci(p[0],p[1],3.8,"gray");});
+  for(let i=0;i<8;i++){ const x=16+i*48;
+    if(i===4){ b+=pa(`M${x+6},262 L${x+6},232 Q${x-4},222 ${x+4},212 L${x+36},212 Q${x+44},222 ${x+34},232 L${x+34},262Z`,"purple"); [[x+14,204],[x+24,196],[x+30,206]].forEach(p=>{b+=ci(p[0],p[1],3.6,"purple");}); }
+    else { b+=rc(x,212,40,50,"blue",3); [8,20,32].forEach(o=>{ b+=ln(x+o,212,x+o+6,170,TEAL,2.6); }); }
   }
-  b+=LN(40,72,300,72,"lead",'stroke="#e8956b" stroke-width="2" marker-end="url(#aC)"')+T(170,62,"Mucus rides up and out, toward the throat","tc","middle");
-  b+=LN(330,104,346,104)+T(352,100,"Gel layer","h")+T(352,114,"sticky mucus, traps debris","m");
-  b+=LN(330,138,346,138)+T(352,134,"Sol layer","h")+T(352,148,"watery; the cilia beat here","m");
-  b+=T(60,204,"Ciliated cells","m","middle")+T(168,204,"Goblet cell makes mucus","","middle");
-  return SV(540,216,b);})()},
- ett:{cap:"Side view of a tube in the trachea.",svg:SV(520,236,
-  '<line class="lead" x1="170" y1="18" x2="170" y2="172" stroke="#8d8d8d" stroke-width="2"/><line class="lead" x1="230" y1="18" x2="230" y2="172" stroke="#8d8d8d" stroke-width="2"/>'+
-  '<line x1="200" y1="176" x2="160" y2="222" stroke="#6d6d6d" stroke-width="14" stroke-linecap="round"/><line x1="200" y1="176" x2="248" y2="218" stroke="#6d6d6d" stroke-width="14" stroke-linecap="round"/>'+
-  '<polygon points="170,46 190,54 170,62" fill="rgba(232,149,107,.5)" stroke="#e8956b"/><polygon points="230,46 210,54 230,62" fill="rgba(232,149,107,.5)" stroke="#e8956b"/>'+
-  RC(190,0,20,124,"teal",3)+RC(186,0,28,12,"gray",2)+EL(200,100,28,9,"blue")+EL(209,116,3.5,6,"hole")+CI(200,176,4,"red")+
-  LN(210,24,296,24,"o")+EL(306,24,10,7,"purple")+T(322,28,"Pilot balloon")+T(222,11,"15 mm connector","m")+
-  LN(228,54,246,54)+T(250,58,"Vocal cords")+
-  LN(228,100,256,100)+T(260,104,"Cuff seals the airway")+
-  LN(214,118,246,122)+T(250,126,"Murphy eye (backup hole)")+
-  LN(206,176,252,170)+T(256,174,"Carina")+
-  PA("M150,124 V176 M144,124 H156 M144,176 H156","o")+T(138,154,"4-6 cm","tt","end"))},
-};
+  b+=ln(40,72,380,72,CORAL,3.5,AR.C)+tx(210,60,"Mucus rides up and out, toward the throat","tc","middle");
+  b+=lab(404,124,"r",432,124,"Gel layer","sticky mucus, traps debris")+lab(404,170,"r",432,178,"Sol layer","watery; the cilia beat here");
+  b+=tx(80,290,"Ciliated cells","","middle")+tx(262,290,"Goblet cell makes mucus","","middle");
+  return S2(600,304,b);})()};
 
-
-
-// ---------- in-body views (original drawings): head & neck slice, chest from the front, chest slice ----------
-function headPic(){
+/* ---------- 16. endotracheal tube ---------- */
+P2.ett={cap:"Side view of a tube in the trachea.",svg:(()=>{
   let b="";
-  const NUM=(x,y,n)=>CI(x,y,6.5,"gray")+`<text class="h" x="${x}" y="${y+3.2}" text-anchor="middle" style="font-size:9px">${n}</text>`;
-  const SK="fill:rgba(140,140,140,.10);stroke:#6d6d6d;stroke-width:1.6";
-  // skin outline (face points left)
-  b+=`<path style="${SK}" d="M186,540 L188,440 C186,420 190,404 176,392 C160,396 142,392 128,378 C116,372 112,362 114,350 C108,344 106,334 110,326 C104,320 104,310 106,302 C102,296 100,288 104,284 C92,284 84,276 84,270 C90,258 104,244 112,224 C116,210 112,196 112,178 C112,120 160,40 244,34 C334,32 394,96 392,186 C392,240 384,262 380,300 C378,330 376,350 376,380 L386,540Z"/>`;
-  // brain
-  b+=`<path style="fill:rgba(169,155,240,.12);stroke:#6d6d6d;stroke-width:1.2" d="M140,170 C140,100 190,60 256,58 C330,58 372,100 370,180 C370,228 340,250 304,254 L250,246 L150,236 C142,214 140,192 140,170Z"/>`;
-  b+=T(256,150,"Brain","m","middle");
-  // spine: vertebral bodies + spinous processes
-  for(let i=0;i<7;i++){const y=262+i*38; b+=RC(316,y,28,32,"gray",6)+LN(344,y+16,366,y+22,"o",'style="stroke-width:5"');}
-  b+=T(372,252,"Spine","m","end");
-  // frontal + sphenoid sinuses
-  b+=EL(126,200,11,20,"teal",'style="stroke-dasharray:4 3;fill-opacity:.2"')+EL(232,240,17,11,"teal",'style="stroke-dasharray:4 3;fill-opacity:.2"');
-  // nasal cavity (air space) + conchae
-  b+=`<path class="teal" style="fill-opacity:.12;stroke:#5fc4b0" d="M100,284 C112,268 130,256 150,252 L236,256 L248,262 L250,306 L112,306 C104,300 98,292 100,284Z"/>`;
-  b+=PA("M168,262 Q200,252 234,262 Q200,271 168,262Z","coral")+PA("M156,275 Q198,262 238,277 Q198,286 156,275Z","coral")+PA("M138,293 Q190,278 242,295 Q190,303 138,293Z","coral");
-  // vibrissae
-  b+=LN(106,290,114,282,"o")+LN(112,294,120,284,"o");
-  // pharynx regions
-  b+=RC(248,262,60,68,"teal")+RC(262,330,46,66,"blue")+RC(266,396,42,76,"coral");
-  b+=EL(301,284,6,14,"purple")+CI(282,300,3,"hole"); // adenoids, Eustachian opening
-  // hard palate + soft palate + uvula
-  b+=RC(108,304,128,8,"gray",3)+PA("M232,306 C248,306 260,316 264,334 L252,336 C246,324 240,316 232,313Z","purple")+EL(256,346,5,10,"purple");
-  // teeth
-  b+=RC(110,310,7,18,"o",2).replace('class="o"','style="fill:#e6e6e6;stroke:#9a9a9a"')+RC(113,338,7,16,"o",2).replace('class="o"','style="fill:#e6e6e6;stroke:#9a9a9a"');
-  // tongue
-  b+=PA("M124,354 C130,334 170,328 214,334 C244,340 264,364 260,398 L248,406 C220,402 190,394 168,388 C142,384 126,372 124,354Z","coral");
-  // hyoid
-  b+=EL(232,416,5,10,"purple");
-  // air column: larynx + trachea
-  b+=RC(264,424,24,116,"teal").replace('class="teal"','class="teal" style="fill-opacity:.4"');
-  // epiglottis
-  b+=PA("M252,440 C248,420 252,402 264,394 C270,404 270,424 268,444Z","purple");
-  // thyroid cartilage (front wall of larynx)
-  b+=PA("M218,420 L246,420 L262,450 L262,472 L246,472 L224,442Z","teal");
-  // vocal cords
-  b+=PA("M264,444 L276,448 L264,452Z","purple")+PA("M288,444 L278,448 L288,452Z","purple");
-  // cricoid: arch in front, plate behind
-  b+=RC(252,476,10,16,"coral",3)+RC(288,462,12,30,"coral",3);
-  // tracheal rings (front) + trachealis (back)
-  [502,516,530].forEach(y=>{b+=RC(250,y,12,8,"teal",3);});
-  b+=LN(289,494,289,540,"o",'style="stroke:#e8956b;stroke-width:3"');
-  // esophagus
-  b+=RC(296,472,16,68,"gray",7);
-  // airway arrows
-  b+=PA("M88,290 C150,292 214,290 256,302 C274,318 276,380 276,430 L276,536","lead",'stroke="#5fc4b0" stroke-width="2.4" marker-end="url(#aT)"');
-  b+=PA("M118,330 C168,326 226,330 270,362 C290,386 298,430 304,470 L304,536","lead",'stroke="#e8956b" stroke-width="2.4" marker-end="url(#aC)"');
-  // numbers
-  b+=NUM(114,276,1)+NUM(196,285,2)+NUM(126,200,3)+NUM(232,240,4)+NUM(170,308,5)+NUM(250,324,6)+NUM(190,358,7)+NUM(276,274,8)+NUM(286,362,9)+NUM(298,420,10)+NUM(258,414,11)+NUM(236,446,12)+NUM(276,436,13)+NUM(240,486,14)+NUM(276,516,15)+NUM(304,505,16);
-  b+=T(84,20,"FRONT","m")+T(392,20,"BACK","m","end");
-  const lg=["Nasal vestibule (nostril)","Conchae (turbinates)","Frontal sinus","Sphenoid sinus","Hard palate","Soft palate + uvula","Tongue","Nasopharynx (adenoids)","Oropharynx","Laryngopharynx","Epiglottis","Thyroid cartilage","Vocal cords (glottis)","Cricoid cartilage","Trachea (C-rings)","Esophagus"];
-  lg.forEach((s,i)=>{const y=24+i*25; b+=CI(430,y,8,"gray")+T(430,y+4,i+1,"h","middle")+T(446,y+4,s);});
-  b+=LN(424,452,462,452,"lead",'stroke="#5fc4b0" stroke-width="2.4" marker-end="url(#aT)"')+T(470,456,"Air path","tt");
-  b+=LN(424,474,462,474,"lead",'stroke="#e8956b" stroke-width="2.4" marker-end="url(#aC)"')+T(470,478,"Food path","tc");
-  b+=T(424,504,"Slice straight down the middle of the head,","m")+T(424,518,"seen from the side. Face points left.","m");
-  return SV(660,540,b);
-}
+  b+=ln(180,28,180,296,GRAY,3)+ln(300,28,300,296,GRAY,3);
+  b+=ln(240,296,196,368,"#6d6d6d",18)+ln(240,296,286,364,"#6d6d6d",18);
+  b+=`<polygon points="180,86 214,98 180,112" fill="rgba(232,149,107,.5)" stroke="${CORAL}" stroke-width="1.6"/><polygon points="300,86 266,98 300,112" fill="rgba(232,149,107,.5)" stroke="${CORAL}" stroke-width="1.6"/>`;
+  b+=rc(222,28,36,222,"teal",4)+rc(216,16,48,16,"gray",3)+el(240,204,52,13,"blue")+el(252,230,4.5,8,"hole");
+  b+=ci(240,296,5,"red");
+  b+=stroke("M262,34 H420",PURPLE,2)+el(436,34,14,9,"purple");
+  b+=lab(268,22,"r",340,12,"15 mm connector")+tx(436,66,"Pilot balloon","","middle");
+  b+=lab(300,98,"r",340,104,"Vocal cords")+lab(292,204,"r",340,170,"Cuff seals the airway")+lab(256,230,"r",340,236,"Murphy eye","backup hole")+lab(246,296,"r",340,302,"Carina");
+  b+=stroke("M148,252 V296 M140,252 H156 M140,296 H156",TEAL,2)+tx(138,280,"4-6 cm","tt","end");
+  return S2(600,388,b);})()};
 
-function torsoPic(){
+/* ---------- 17. head, slice down the middle ---------- */
+P2.headsag=(()=>{
+  const T=(x,y,s,c,a)=>`<text class="${c||""}" x="${x}" y="${y}" text-anchor="${a||"start"}">${s}</text>`;
+  const LN=(x1,y1,x2,y2,c,x)=>{const s=x&&x.includes('stroke="');return `<line class="${s?"":(c||"lead")}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${s&&!x.includes('stroke-width')?'stroke-width="1.8" stroke-linecap="round" ':''}${x||""}/>`;};
+  const RC=rc,CI=ci,EL=el;
+  const PA=(d,c,x)=>{const s=x&&x.includes('stroke="');return `<path class="${s?"":c}" d="${d}" ${s?'fill="none" stroke-linecap="round" ':''}${x||""}/>`;};
   let g="";
-  const SK="fill:rgba(140,140,140,.10);stroke:#6d6d6d;stroke-width:1.5";
+  const SK="fill:rgba(140,140,140,.10);stroke:#6d6d6d;stroke-width:1.8";
+  g+=`<path style="${SK}" d="M186,540 L188,440 C186,420 190,404 176,392 C160,396 142,392 128,378 C116,372 112,362 114,350 C108,344 106,334 110,326 C104,320 104,310 106,302 C102,296 100,288 104,284 C92,284 84,276 84,270 C90,258 104,244 112,224 C116,210 112,196 112,178 C112,120 160,40 244,34 C334,32 394,96 392,186 C392,240 384,262 380,300 C378,330 376,350 376,380 L386,540Z"/>`;
+  g+=`<path style="fill:rgba(169,155,240,.12);stroke:#6d6d6d;stroke-width:1.2" d="M140,170 C140,100 190,60 256,58 C330,58 372,100 370,180 C370,228 340,250 304,254 L250,246 L150,236 C142,214 140,192 140,170Z"/>`;
+  g+=T(256,150,"Brain","m","middle");
+  for(let i=0;i<7;i++){const y=262+i*38; g+=RC(316,y,28,32,"gray",6)+LN(344,y+16,366,y+22,"o",'style="stroke-width:5"');}
+  g+=EL(126,200,11,20,"teal",'style="stroke-dasharray:4 3;fill-opacity:.2"')+EL(232,240,17,11,"teal",'style="stroke-dasharray:4 3;fill-opacity:.2"');
+  g+=`<path class="teal" style="fill-opacity:.12;stroke:#5fc4b0" d="M100,284 C112,268 130,256 150,252 L236,256 L248,262 L250,306 L112,306 C104,300 98,292 100,284Z"/>`;
+  g+=PA("M168,262 Q200,252 234,262 Q200,271 168,262Z","coral")+PA("M156,275 Q198,262 238,277 Q198,286 156,275Z","coral")+PA("M138,293 Q190,278 242,295 Q190,303 138,293Z","coral");
+  g+=LN(106,290,114,282,"o")+LN(112,294,120,284,"o");
+  g+=RC(248,262,60,68,"teal")+RC(262,330,46,66,"blue")+RC(266,396,42,76,"coral");
+  g+=EL(301,284,6,14,"purple")+CI(282,300,3,"hole");
+  g+=RC(108,304,128,8,"gray",3)+PA("M232,306 C248,306 260,316 264,334 L252,336 C246,324 240,316 232,313Z","purple")+EL(256,346,5,10,"purple");
+  g+=RC(110,310,7,18,"o",2).replace('class="o"','style="fill:#e6e6e6;stroke:#9a9a9a"')+RC(113,338,7,16,"o",2).replace('class="o"','style="fill:#e6e6e6;stroke:#9a9a9a"');
+  g+=PA("M124,354 C130,334 170,328 214,334 C244,340 264,364 260,398 L248,406 C220,402 190,394 168,388 C142,384 126,372 124,354Z","coral");
+  g+=EL(232,416,5,10,"purple");
+  g+=RC(264,424,24,116,"teal").replace('class="teal"','class="teal" style="fill-opacity:.4"');
+  g+=PA("M252,440 C248,420 252,402 264,394 C270,404 270,424 268,444Z","purple");
+  g+=PA("M218,420 L246,420 L262,450 L262,472 L246,472 L224,442Z","teal");
+  g+=PA("M264,444 L276,448 L264,452Z","purple")+PA("M288,444 L278,448 L288,452Z","purple");
+  g+=RC(252,476,10,16,"coral",3)+RC(288,462,12,30,"coral",3);
+  [502,516,530].forEach(y=>{g+=RC(250,y,12,8,"teal",3);});
+  g+=LN(289,494,289,540,"o",'style="stroke:#e8956b;stroke-width:3"');
+  g+=RC(296,472,16,68,"gray",7);
+  g+=PA("M88,290 C150,292 214,290 256,302 C274,318 276,380 276,430 L276,536","lead",'stroke="#5fc4b0" stroke-width="2.6" marker-end="url(#aT)"');
+  g+=PA("M118,330 C168,326 226,330 270,362 C290,386 298,430 304,470 L304,536","lead",'stroke="#e8956b" stroke-width="2.6" marker-end="url(#aC)"');
+  const k=1.1, ox=38, oy=-136; let b=`<g transform="translate(${ox},${oy}) scale(${k})">${g}</g>`;
+  const L=(x,y,yy,m,s)=>({px:Math.round(ox+k*x),py:Math.round(oy+k*y),y:Math.round(oy+k*yy),m,s});
+  b+=labs([L(126,200,196,"Frontal sinus"),L(160,283,250,"Conchae"),L(108,290,286,"Nasal vestibule"),L(150,308,324,"Hard palate"),L(170,350,364,"Tongue"),L(258,418,410,"Epiglottis"),L(262,470,458,"Larynx"),L(256,516,504,"Trachea")],"l",128,34);
+  b+=labs([L(232,240,226,"Sphenoid sinus"),L(284,292,284,"Nasopharynx","adenoids"),L(256,346,334,"Soft palate","+ uvula"),L(285,362,386,"Oropharynx"),L(286,430,432,"Laryngopharynx"),L(304,500,486,"Esophagus","(food)")],"r",476,34);
+  return {cap:"Slice down the middle of the head and neck. Face points left. Teal arrow = air path, coral arrow = food path.",svg:S2(600,470,b)};
+})();
+
+/* ---------- 17b. neck zoom: larynx and trachea from the side ---------- */
+P2.neck={cap:"Zoom on the neck, cut down the middle. Face points left. Air column in teal.",svg:(()=>{
+  let b="";
+  b+=rc(250,20,64,430,"teal",6,'style="fill-opacity:.12"');
+  b+=rc(318,200,44,250,"gray",14);
+  b+=pa("M232,56 C226,78 230,108 252,132 L262,132 C264,100 262,74 252,52Z","purple");
+  b+=pa("M196,128 L246,124 L252,252 L224,246Z","teal");
+  b+=pa("M250,192 L284,196 L250,206Z","purple")+pa("M314,192 L282,196 L314,206Z","purple");
+  b+=rc(232,262,22,44,"coral",8)+rc(308,236,12,70,"coral",4);
+  [324,350,376,402].forEach(y=>{b+=rc(236,y,18,20,"teal",5);});
+  b+=stroke("M312,314 V450",CORAL,4);
+  b+=ln(280,28,280,160,TEAL,3,AR.T);
+  b+=labs([{px:240,py:92,y:92,m:"Epiglottis"},{px:214,py:178,y:178,m:"Thyroid cartilage",s:"front wall of the larynx"},{px:243,py:284,y:284,m:"Cricoid cartilage",s:"front arch, only full ring"},{px:245,py:362,y:362,m:"Tracheal rings",s:"C-shaped"}],"l",176,36);
+  b+=labs([{px:290,py:60,y:56,m:"Laryngopharynx"},{px:312,py:198,y:176,m:"Vocal cords",s:"gap between them = glottis"},{px:314,py:272,y:266,m:"Cricoid plate",s:"the back of the ring"},{px:340,py:330,y:336,m:"Esophagus",s:"food goes here"},{px:313,py:400,y:410,m:"Trachealis muscle",s:"closes the back of the C"}],"r",392,36);
+  return S2(600,466,b);})()};
+
+/* ---------- 18. torso ---------- */
+P2.torso=(()=>{
+  const T=(x,y,s,c,a)=>`<text class="${c||""}" x="${x}" y="${y}" text-anchor="${a||"start"}">${s}</text>`;
+  const RC=rc,CI=ci,EL=el,PA=(d,c,x)=>`<path class="${c}" d="${d}" ${x||""}/>`;
+  let g="";
+  const SK="fill:rgba(140,140,140,.10);stroke:#6d6d6d;stroke-width:1.6";
   g+=`<ellipse cx="190" cy="46" rx="30" ry="38" style="${SK}"/>`;
-  g+=`<path style="${SK}" d="M172,112 C140,118 100,126 90,148 L88,200 L100,196 L104,470 L276,470 L280,196 L292,200 L290,148 C280,126 240,118 208,112 L208,80 L172,80Z"/>`;
+  g+=`<path style="${SK}" d="M172,112 C140,118 100,126 90,148 L88,200 L100,196 L104,385 L276,385 L280,196 L292,200 L290,148 C280,126 240,118 208,112 L208,80 L172,80Z"/>`;
   g+=CI(180,40,2,"gray")+CI(200,40,2,"gray")+PA("M190,44 L187,54 L192,54","o")+PA("M181,64 Q190,69 199,64","o");
-  // ribs + sternum
-  for(let i=0;i<6;i++){const y=142+i*26; g+=`<path d="M185,${y} C150,${y-6} 116,${y+4} 106,${y+34}" fill="none" stroke="#505050" stroke-width="3"/><path d="M195,${y} C230,${y-6} 264,${y+4} 274,${y+34}" fill="none" stroke="#505050" stroke-width="3"/>`;}
+  for(let i=0;i<6;i++){const y=142+i*26; g+=`<path d="M185,${y} C150,${y-6} 116,${y+4} 106,${y+34}" fill="none" stroke="#585858" stroke-width="3.2"/><path d="M195,${y} C230,${y-6} 264,${y+4} 274,${y+34}" fill="none" stroke="#585858" stroke-width="3.2"/>`;}
   g+=`<rect x="185" y="132" width="10" height="100" rx="4" fill="rgba(140,140,140,.35)" stroke="#8d8d8d"/>`;
-  // lungs with lobes
   const RL="M184,138 C170,124 140,126 124,150 C108,184 106,240 114,284 C128,304 170,306 184,292Z";
   const LL="M196,142 C212,126 242,128 258,152 C272,188 272,244 264,288 C250,306 214,304 196,294 L196,240 C206,222 206,196 196,182Z";
-  g+=`<clipPath id="tR"><path d="${RL}"/></clipPath><clipPath id="tL"><path d="${LL}"/></clipPath>`;
-  g+=`<g clip-path="url(#tR)">${RC(100,120,100,70,"teal")}${RC(100,190,100,42,"blue")}${RC(100,232,100,90,"purple")}</g>`;
-  g+=`<g clip-path="url(#tL)"><polygon class="teal" points="190,120 290,120 290,214 190,178"/><polygon class="purple" points="190,178 290,214 290,320 190,320"/></g>`;
+  g+=`<clipPath id="t2R"><path d="${RL}"/></clipPath><clipPath id="t2L"><path d="${LL}"/></clipPath>`;
+  g+=`<g clip-path="url(#t2R)">${RC(100,120,100,70,"teal")}${RC(100,190,100,42,"blue")}${RC(100,232,100,90,"purple")}</g>`;
+  g+=`<g clip-path="url(#t2L)"><polygon class="teal" points="190,120 290,120 290,214 190,178"/><polygon class="purple" points="190,178 290,214 290,320 190,320"/></g>`;
   g+=PA(RL,"o")+PA(LL,"o");
-  g+=T(146,170,"Upper","m","middle")+T(146,216,"Middle","m","middle")+T(146,272,"Lower","m","middle")+T(240,168,"Upper","m","middle")+T(246,272,"Lower","m","middle");
-  // heart
   g+=`<g transform="rotate(-25 196 240)"><ellipse cx="196" cy="240" rx="26" ry="38" class="red"/></g>`;
-  // airway: throat, trachea, bronchi, small branches
-  g+=`<line class="tube" x1="190" y1="62" x2="190" y2="176" stroke-width="8"/>`;
-  g+=`<line x1="190" y1="176" x2="150" y2="214" stroke="#5fc4b0" stroke-width="7" stroke-linecap="round"/><line x1="190" y1="176" x2="236" y2="206" stroke="#5fc4b0" stroke-width="6" stroke-linecap="round"/>`;
-  [[150,214,126,196],[150,214,130,240],[150,214,150,266],[236,206,256,188],[236,206,250,238]].forEach(l=>{g+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="#5fc4b0" stroke-width="3" stroke-linecap="round"/>`;});
-  // diaphragm
-  g+=PA("M104,298 C130,276 172,278 190,294 C208,276 252,278 278,300","o",'style="stroke:#e8956b;stroke-width:4"');
-  g+=T(190,350,"Abdomen","m","middle")+T(190,366,"(liver, stomach, ...)","m","middle");
-  let b=`<g transform="translate(150,0)">${g}</g>`;
-  const R=(y,xs,s)=>LN(xs+150,y,462,y,"lead")+T(470,y+4,s);
-  const L=(y,xs,s)=>LN(xs+150,y,208,y,"lead")+T(200,y+4,s,"","end");
-  b+=R(50,214,"Nose and mouth")+R(78,198,"Pharynx (throat)")+R(98,198,"Larynx (voice box)")+R(138,194,"Trachea")+R(172,192,"Carina")+R(204,238,"Left main stem bronchus")+R(232,218,"Heart")+R(262,266,"Left lung: 2 lobes")+R(298,270,"Diaphragm");
-  b+=L(140,185,"Sternum (breastbone)")+L(176,118,"Right lung: 3 lobes")+L(210,156,"Right main stem bronchus")+L(262,108,"Ribs");
-  b+=T(20,20,"Front view of the body.","m")+T(20,34,"Patient's right is on your left.","m");
-  return SV(680,480,b);
-}
+  g+=`<line x1="190" y1="62" x2="190" y2="176" stroke="${TEAL}" stroke-width="8" stroke-linecap="round"/>`;
+  g+=`<line x1="190" y1="176" x2="150" y2="214" stroke="${TEAL}" stroke-width="7" stroke-linecap="round"/><line x1="190" y1="176" x2="236" y2="206" stroke="${TEAL}" stroke-width="6" stroke-linecap="round"/>`;
+  [[150,214,126,196],[150,214,130,240],[150,214,150,266],[236,206,256,188],[236,206,250,238]].forEach(l=>{g+=`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${TEAL}" stroke-width="3" stroke-linecap="round"/>`;});
+  g+=PA("M104,298 C130,276 172,278 190,294 C208,276 252,278 278,300","",`fill="none" stroke="${CORAL}" stroke-width="4" stroke-linecap="round"`);
+  g+=T(190,345,"Abdomen","m","middle");
+  const ox=104, oy=26, k=1.12; let b=`<g transform="translate(${ox},${oy}) scale(${k})">${g}</g>`;
+  const L=(x,y,m,s)=>({px:Math.round(ox+k*x),py:Math.round(oy+k*y),m,s});
+  b+=labs([L(190,50,"Nose and mouth"),L(190,80,"Pharynx (throat)"),L(190,100,"Larynx (voice box)"),L(190,140,"Trachea"),L(190,176,"Carina"),L(236,206,"Left main stem","bronchus"),L(214,240,"Heart"),L(262,262,"Left lung: 2 lobes"),L(270,298,"Diaphragm")],"r",446,28);
+  b+=labs([L(190,140,"Sternum","breastbone"),L(138,178,"Right lung: 3 lobes"),L(150,214,"Right main stem","bronchus"),L(108,262,"Ribs")],"l",196,30);
+  b+=tx(300,16,"Front view of the body. Patient's right is on your left.","m","middle");
+  return {cap:"Where the airway and lungs sit inside the body.",svg:S2(600,478,b)};
+})();
 
-function axialPic(){
+/* ---------- 19. axial chest slice ---------- */
+P2.axial=(()=>{
   let b="";
-  const SK="fill:rgba(140,140,140,.10);stroke:#6d6d6d;stroke-width:1.6";
-  b+=`<ellipse cx="210" cy="190" rx="160" ry="130" style="${SK}"/>`;
-  b+=`<ellipse cx="210" cy="190" rx="144" ry="114" fill="none" stroke="#505050" stroke-width="3" stroke-dasharray="14 8"/>`;
-  b+=EL(124,180,56,84,"blue")+EL(296,186,54,78,"blue");
-  b+=PA("M80,150 Q130,168 176,150","o",'style="stroke-dasharray:4 3;opacity:.6"');
-  // sternum, great vessels
-  b+=RC(190,74,40,9,"gray",4)+CI(180,134,11,"blue")+CI(214,128,18,"red")+CI(248,132,14,"purple");
-  // trachea at the carina: two lumens in one ring
-  b+=EL(210,178,26,17,"teal")+EL(199,178,9,11,"hole")+EL(221,178,9,11,"hole")+LN(210,166,210,190,"o");
-  // esophagus, aorta, vertebra, spinal canal
-  b+=EL(210,210,13,7,"gray")+CI(240,236,13,"red")+EL(210,254,26,19,"gray")+CI(210,286,9,"hole")+LN(210,295,210,316,"o",'style="stroke-width:7"');
-  b+=T(210,50,"FRONT","m","middle")+T(210,344,"BACK","m","middle")+T(32,196,"R","h","middle")+T(388,196,"L","h","middle");
-  b+=NUM(210,98,1)+NUM(212,129,2)+NUM(210,178,3)+NUM(210,210,4)+NUM(112,180,5)+NUM(296,186,6)+NUM(242,236,7)+NUM(210,254,8)+NUM(210,286,9)+NUM(70,100,10);
-  const lg=["Sternum (breastbone)","Heart's great vessels (aorta, vena cava, pulmonary artery)","Trachea splitting at the carina","Esophagus (behind the trachea)","Right lung","Left lung","Descending aorta","Vertebra (spine)","Spinal canal","Ribs (chest wall)"];
-  lg.forEach((s,i)=>{const y=30+i*26; b+=NUM(446,y,i+1)+T(462,y+4,s.length>34?s.slice(0,s.indexOf("(")).trim():s);});
-  b+=T(462,30+26+17,"aorta, vena cava, pulmonary artery","m");
-  // slice-level inset
-  b+=`<g transform="translate(450,290)"><circle cx="40" cy="12" r="10" style="${SK}"/><path style="${SK}" d="M20,26 L60,26 L66,44 L62,110 L18,110 L14,44Z"/><ellipse cx="30" cy="62" rx="8" ry="20" class="blue"/><ellipse cx="50" cy="62" rx="8" ry="20" class="blue"/><line x1="4" y1="56" x2="76" y2="56" stroke="#e8956b" stroke-width="2.5" stroke-dasharray="5 3"/></g>`;
-  b+=T(540,330,"This slice cuts across","m")+T(540,344,"the chest at the carina","m");
-  b+=T(210,372,"Seen from the feet, like a CT scan: the patient's right is on your left.","m","middle");
-  return SV(700,386,b);
-}
-
-PICS.headsag={cap:"Slice down the middle of the head and neck. Face points left.",svg:headPic().replace('<svg ','<svg class="big" ')};
-PICS.torso={cap:"Where the airway and lungs sit inside the body.",svg:torsoPic().replace('<svg ','<svg class="big" ')};
-PICS.axial={cap:"A horizontal slice across the chest at the carina.",svg:axialPic().replace('<svg ','<svg class="big" ')};
+  const ox=92, oy=34, k=1.0;
+  let g="";
+  const SK="fill:rgba(140,140,140,.10);stroke:#6d6d6d;stroke-width:1.8";
+  g+=`<ellipse cx="210" cy="190" rx="160" ry="130" style="${SK}"/>`;
+  g+=`<ellipse cx="210" cy="190" rx="144" ry="114" fill="none" stroke="#585858" stroke-width="3.2" stroke-dasharray="14 8"/>`;
+  g+=el(124,180,56,84,"blue")+el(296,186,54,78,"blue");
+  g+=rc(190,74,40,9,"gray",4)+ci(180,134,11,"blue")+ci(214,128,18,"red")+ci(248,132,14,"purple");
+  g+=el(210,178,26,17,"teal")+el(199,178,9,11,"hole")+el(221,178,9,11,"hole")+ln(210,166,210,190,GRAY,1.6);
+  g+=el(210,210,13,7,"gray")+ci(240,236,13,"red")+el(210,254,26,19,"gray")+ci(210,286,9,"hole")+ln(210,295,210,316,GRAY,7);
+  b+=`<g transform="translate(${ox},${oy}) scale(${k})">${g}</g>`;
+  const L=(x,y,m,s)=>({px:Math.round(ox+k*x),py:Math.round(oy+k*y),m,s});
+  b+=labs([L(210,78,"Sternum","breastbone"),L(214,128,"Great vessels","aorta, vena cava"),L(221,178,"Trachea","at the carina"),L(210,210,"Esophagus","behind the trachea"),L(318,150,"Left lung"),L(240,236,"Descending aorta"),L(210,254,"Vertebra","spine"),L(210,286,"Spinal canal")],"r",480,30);
+  b+=labs([L(124,180,"Right lung"),L(68,150,"Ribs","chest wall")],"l",132,30);
+  b+=tx(ox+210*k,oy-10,"FRONT","m","middle")+tx(ox+210*k,oy+k*330+18,"BACK","m","middle");
+  b+=tx(300,oy+k*330+64,"Seen from the feet, like a CT scan: the patient's right is on your left.","m","middle");
+  return {cap:"A horizontal slice across the chest at the carina.",svg:S2(600,oy+k*330+84,b)};
+})();
+return P2;
+})();
 
 const PICLINKS = {
  lungs:["Lobe"],
@@ -960,7 +1024,7 @@ const LESSONS = [
  ["p","The <b>larynx</b> (voice box) is the transition point from the upper to the lower airway. It sits in the <b>front of the neck</b>, <b>below the hyoid bone</b>, between vertebrae <b>C3 and C6</b>."],
  ["t",{h:["The larynx's 3 functions","How"],r:[["Protects the airway during swallowing","The larynx rises, the epiglottis covers the opening, and the vocal cords close"],["Keeps the airway open (patency)","The cartilage framework holds it open"],["Supports vocalization (voice)","Air passing over the vocal cords makes them vibrate"]]}],
  ["p","The opening into the larynx is the <b>aditus</b>. Its borders: the <b>epiglottis</b> in front, the <b>aryepiglottic folds</b> on each side, and the <b>interarytenoid fold</b> at the back and bottom."],
- ["pic","headsag"],
+ ["pic","neck"],
  ["h","The cartilages: 3 single, 3 paired"],
  ["t",{h:["Cartilage","Single or paired","Details"],r:[
   ["Thyroid","Single","LARGEST. Two rectangular plates (laminae) fused in the front midline; the bump is the Adam's apple"],
@@ -1600,7 +1664,14 @@ function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.c
 function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function mkQ(n, it) { const raw = it.slice(1, -1); const opts = (raw.length === 2 && raw.includes("True")) ? ["True", "False"] : shuffleArr(raw); return {q: it[0], opts, a: opts.indexOf(it[1]), correct: it[1], e: it[it.length - 1], o: n}; }
 function allQ(n) { return QUIZ[n - 1].map(it => mkQ(n, it)); }
-function picBox(key) { const b = h("div", "pic"); b.innerHTML = PICS[key].svg; b.appendChild(h("div", "cap", PICS[key].cap + " Original schematic, not to scale.")); return b; }
+function picBox(key) { const b = h("div", "pic v2"); b.innerHTML = PICS[key].svg; const sv = b.querySelector("svg"); if (sv) { sv.addEventListener("click", () => zoomPic(key)); } b.appendChild(h("div", "cap", PICS[key].cap + " Original schematic, not to scale. Tap the picture to enlarge.")); return b; }
+function zoomPic(key) {
+  const o = h("div", "zoom"); const inner = h("div", "pic v2"); inner.innerHTML = PICS[key].svg; o.appendChild(inner);
+  const x = h("button", "zx", "Close"); o.appendChild(x);
+  const close = () => { o.remove(); document.removeEventListener("keydown", esc); };
+  const esc = (e) => { if (e.key === "Escape") close(); };
+  o.addEventListener("click", close); document.addEventListener("keydown", esc); document.body.appendChild(o);
+}
 function idOf(c) { return c[0] + "|" + c[1]; }
 function deckFor(n) { const m = CARD_MAP[n]; const out = []; CARDS.forEach((c, i) => { if (m.cats.includes(c[0]) || m.terms.includes(c[1])) out.push(i); }); return out; }
 function go(hash) { location.hash = hash; }
